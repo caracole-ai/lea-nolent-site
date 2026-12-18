@@ -1,27 +1,54 @@
 #!/usr/bin/env bash
-# Prépare le Mac de Léa pour publier son site. Une fois, lancé par Claude (docs/CONTENU.md, « Installer chez Léa ») :
+# Installe le site sur le Mac de Léa, pour qu'elle le mette à jour et le publie avec Claude.
+# Lancé par Claude, sur son Mac (docs/CONTENU.md, « Installer chez Léa ») :
 #
-#   bash deploy/installer.sh https://www.domaine.fr [adresse-du-service-de-contact]
+#   curl -fsSL https://raw.githubusercontent.com/caracole-ai/lea-nolent-site/main/deploy/installer.sh \
+#     | bash -s -- https://www.domaine.fr [adresse-du-service-de-contact]
+#
+# ou, une fois le site sur le Mac :   bash deploy/installer.sh https://www.domaine.fr [...]
 #
 # Avant : le jeton d'API Hostinger de Léa dans ~/.config/lea-nolent/hostinger.token.
-# Le script installe Node si besoin (dans le dossier de Léa, sans mot de passe), les dépendances du site,
-# crée une clé de publication et la fait accepter par le VPS grâce au jeton, puis écrit
-# deploy/.env.publication. Rien n'est écrit dans ~/.ssh. On peut le relancer sans risque.
-# Plusieurs VPS sur le compte : préciser lequel avec VPS_ID=<id>.
+# Le script : récupère le site dans ~/Sites/lea-nolent-site (hors d'iCloud), installe Node si besoin
+# (dans le dossier de Léa, sans mot de passe) et les dépendances, crée la clé de publication, la fait
+# accepter par le VPS grâce au jeton, écrit deploy/.env.publication, puis vérifie les deux accès :
+# le VPS (envoi des pages) et GitHub (sauvegarde). Rien n'est écrit dans ~/.ssh.
+# Il se relance sans risque, autant de fois qu'il faut. Plusieurs VPS sur le compte : VPS_ID=<id>.
 set -euo pipefail
-cd "$(dirname "$0")/.."
 
 SITE_URL="${1:?Adresse du site manquante (ex. https://www.domaine.fr)}"
 CONTACT_ENDPOINT="${2:-}"
+DEPOT="https://github.com/caracole-ai/lea-nolent-site.git"
+DEST="$HOME/Sites/lea-nolent-site"
 CONFIG_DIR="$HOME/.config/lea-nolent"
 TOKEN_FILE="$CONFIG_DIR/hostinger.token"
-CLE="$CONFIG_DIR/vps"
+CLE="$CONFIG_DIR/cle"
 KNOWN_HOSTS="$CONFIG_DIR/known_hosts"
+SSH_CMD="ssh -i $CLE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN_HOSTS -o ConnectTimeout=15"
 NODE_MAJEUR=22
 NODE_DIR="$HOME/.local/node"
 # API publique de Hostinger ; HOSTINGER_API_URL ne sert qu'aux essais du script.
 API="${HOSTINGER_API_URL:-https://developers.hostinger.com}"
 ENV_FILE=deploy/.env.publication
+
+# 0. Lancé depuis internet (pas encore de site sur ce Mac) : le récupérer, puis continuer depuis lui.
+ICI="${BASH_SOURCE[0]:-}"
+if [[ -z "$ICI" || ! -f "$(dirname "$ICI")/publier.sh" ]]; then
+  if ! xcode-select -p >/dev/null 2>&1; then
+    xcode-select --install >/dev/null 2>&1 || true
+    echo "macOS propose d'installer les « outils de développement en ligne de commande » (pour git) :" >&2
+    echo "cliquer Installer, attendre la fin (10 à 20 minutes), puis relancer cette même commande." >&2
+    exit 2
+  fi
+  if [[ -d "$DEST/.git" ]]; then
+    git -C "$DEST" pull --rebase --quiet || echo "Site déjà présent dans $DEST (non mis à jour)." >&2
+  else
+    mkdir -p "$(dirname "$DEST")"
+    git clone --quiet "$DEPOT" "$DEST"
+    echo "Site récupéré dans $DEST"
+  fi
+  exec bash "$DEST/deploy/installer.sh" "$@"
+fi
+cd "$(dirname "$ICI")/.."
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -53,14 +80,30 @@ if ! node_ok; then
 fi
 echo "Node $(node -v)"
 
-# 2. Dépendances du site, et un nom pour les enregistrements (ils restent sur ce Mac)
-npm ci --no-audit --no-fund --loglevel=error
+# 2. Dépendances du site (refaites seulement si elles ont changé), et un nom pour les enregistrements
+MARQUE=node_modules/.installe
+if [[ "$(shasum package-lock.json)" != "$(cat "$MARQUE" 2>/dev/null)" ]]; then
+  npm ci --no-audit --no-fund --loglevel=error
+  shasum package-lock.json > "$MARQUE"
+fi
 git config user.name >/dev/null || git config user.name "Léa Nolent"
 git config user.email >/dev/null || git config user.email "lea@$(hostname -s).local"
 
-# 3. Le VPS, trouvé avec le jeton
-[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : $TOKEN_FILE" >&2; exit 1; }
+# 3. La clé de publication : une seule, pour le VPS (envoi des pages) et pour GitHub (sauvegarde).
+#    Le site se lit sur GitHub sans compte (https) ; seul l'envoi passe par la clé.
+mkdir -p "$CONFIG_DIR"
 chmod 700 "$CONFIG_DIR"
+if [[ ! -f "$CLE" ]]; then
+  ssh-keygen -q -t ed25519 -N "" -C "site-lea-nolent@$(hostname -s)" -f "$CLE"
+fi
+LECTURE="$(git remote get-url origin)"
+if [[ "$LECTURE" == https://github.com/* ]]; then
+  git remote set-url --push origin "git@github.com:${LECTURE#https://github.com/}"
+fi
+git config core.sshCommand "$SSH_CMD"
+
+# 4. Le VPS, trouvé avec le jeton ; la clé y est ajoutée si elle n'y est pas déjà
+[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : $TOKEN_FILE" >&2; exit 1; }
 chmod 600 "$TOKEN_FILE"
 # le jeton passe par un fichier d'en-tête, pas par la ligne de commande (visible des autres processus)
 printf 'Authorization: Bearer %s\n' "$(tr -d '[:space:]' < "$TOKEN_FILE")" > "$TMP/auth"
@@ -83,10 +126,6 @@ read -r VM_ID VM_IP <<< "$VM"
 [[ "$VM_IP" != "?" ]] || { echo "Le VPS $VM_ID n'a pas d'adresse IPv4." >&2; exit 1; }
 echo "VPS $VM_ID ($VM_IP)"
 
-# 4. La clé de publication, ajoutée au VPS si elle n'y est pas déjà
-if [[ ! -f "$CLE" ]]; then
-  ssh-keygen -q -t ed25519 -N "" -C "publication-site-lea-nolent@$(hostname -s)" -f "$CLE"
-fi
 CLES_URL="$API/api/vps/v1/virtual-machines/$VM_ID/ssh-keys"
 if api "$CLES_URL" | CLE_PUB="$(cat "$CLE.pub")" node -e '
   const j = JSON.parse(require("fs").readFileSync(0, "utf8"))
@@ -104,23 +143,39 @@ fi
 # 5. Réglages de publication
 {
   echo "DEPLOY_HOST=root@$VM_IP"
-  echo "DEPLOY_SSH=\"ssh -i $CLE -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN_HOSTS -o ConnectTimeout=15\""
+  echo "DEPLOY_SSH=\"$SSH_CMD\""
   echo "NUXT_PUBLIC_SITE_URL=$SITE_URL"
   [[ -z "$CONTACT_ENDPOINT" ]] || echo "NUXT_PUBLIC_CONTACT_ENDPOINT=$CONTACT_ENDPOINT"
 } > "$ENV_FILE"
 chmod 600 "$ENV_FILE"
 
-# 6. Essai de connexion (la clé peut mettre quelques secondes à arriver sur le VPS)
-set -a
-# shellcheck disable=SC1090
-source "$ENV_FILE"
-set +a
-for i in $(seq 1 12); do
-  if $DEPLOY_SSH "$DEPLOY_HOST" 'test -d /var/www/lea-nolent' 2>/dev/null; then
-    echo "Connexion au VPS : OK. Le Mac de Léa peut publier (npm run publier)."
-    exit 0
-  fi
+# 6. Les deux accès (la clé peut mettre quelques secondes à arriver sur le VPS)
+VPS_OK=non
+for _ in $(seq 1 12); do
+  if $SSH_CMD "root@$VM_IP" 'test -d /var/www/lea-nolent' 2>/dev/null; then VPS_OK=oui; break; fi
   sleep 5
 done
-echo "Le VPS refuse la connexion, ou /var/www/lea-nolent n'existe pas (VPS pas encore préparé : docs/RENDEZ-VOUS.md §3)." >&2
-exit 1
+GITHUB_OK=non
+# vers une branche qui n'existe pas, et sans rien envoyer : seul le droit d'écrire est vérifié
+if git push --dry-run --quiet origin HEAD:refs/heads/essai-acces 2>/dev/null; then GITHUB_OK=oui; fi
+
+echo
+if [[ ! -d "/Applications/Google Chrome.app" && ! -d "$HOME/Applications/Google Chrome.app" ]]; then
+  echo "À installer : Google Chrome (https://www.google.com/chrome/). Claude s'en sert pour regarder les pages avant de les montrer."
+fi
+if [[ "$VPS_OK" == oui ]]; then
+  echo "Serveur du site : accès OK."
+else
+  echo "Serveur du site : accès refusé, ou /var/www/lea-nolent n'existe pas (VPS pas encore préparé : docs/RENDEZ-VOUS.md §3)."
+fi
+if [[ "$GITHUB_OK" == oui ]]; then
+  echo "Sauvegarde GitHub : accès OK."
+else
+  echo "Sauvegarde GitHub : ce Mac n'est pas encore autorisé. Envoyer cette ligne au développeur :"
+  echo
+  cat "$CLE.pub"
+  echo
+  echo "Quand il a répondu que c'est fait, relancer cette même commande."
+fi
+[[ "$VPS_OK" == oui && "$GITHUB_OK" == oui ]] || exit 3
+echo "Installation terminée : ce Mac peut publier le site (npm run publier)."

@@ -45,6 +45,8 @@ et propose-lui un court message à lui envoyer, qui décrit le besoin ou l'erreu
    publication réessaiera. Un conflit : ne force rien, arrête-toi et propose le message au développeur.
 3. `npm run contenu -- dossier`. S'il n'est pas configuré, c'est la première fois : lis
    [reference/installation.md](reference/installation.md).
+   Si `npm` est introuvable (« command not found »), demande à Léa de quitter complètement Claude
+   (Cmd+Q) et de le rouvrir sur ce dossier ; si ça persiste, c'est pour son développeur.
 4. `npm run contenu -- etat` : la liste de ce qui a changé dans son dossier depuis la dernière publication.
 
 Si elle demande un changement sans passer par son dossier (un prix, une phrase de l'accueil),
@@ -142,7 +144,8 @@ Règles communes à toutes les rubriques :
 3. Enregistre : `git add -A`, puis `git commit` avec un message en français qui dit ce qui change
    sur le site (« Nouveau projet Loft Endoume ; prix de la visite à 180 € »).
 4. `npm run publier` : il récupère le code du développeur, génère le site, le vérifie page par page
-   (`tools/check-site.mjs`), puis l'envoie. Si la vérification signale un problème dans une page que tu as
+   (`tools/check-site.mjs`), l'envoie, puis en garde une copie sur GitHub. S'il affiche « Sauvegarde
+   GitHub : NON FAITE », le site est quand même en ligne : dis-le à Léa et propose le message au développeur. Si la vérification signale un problème dans une page que tu as
    touchée, corrige, enregistre de nouveau et relance. Pour une page que tu n'as pas touchée, ou une erreur
    de connexion, d'accès ou de configuration : ne tente rien, explique à Léa et propose le message au développeur.
 5. Arrête le serveur `npm run dev`. Dis à Léa ce qui est en ligne, avec les adresses des pages.

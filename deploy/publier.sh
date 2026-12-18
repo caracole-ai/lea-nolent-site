@@ -3,8 +3,8 @@
 # recette, envoi sur le VPS. Ne touche ni au service de rendez-vous ni à nginx : pour eux, deploy/deploy.sh.
 # Lancé par Claude (skill maj-contenu), après le « oui » de Léa :   npm run publier
 #
-# Le Mac de Léa est seul à publier les pages : ses enregistrements (commits) restent chez elle, le
-# développeur pousse son code sur GitHub, d'où ce script le récupère avant chaque envoi.
+# Le Mac de Léa est seul à publier les pages. Avant l'envoi, ce script récupère sur GitHub le code du
+# développeur ; après, il y envoie ce que Léa vient de publier (sauvegarde, et copie pour le développeur).
 # Réglages écrits par deploy/installer.sh dans deploy/.env.publication (jamais versionné) :
 #   DEPLOY_HOST=root@<ip-du-vps>
 #   DEPLOY_SSH="ssh -i <clé> …"
@@ -57,3 +57,13 @@ node tools/check-site.mjs "http://127.0.0.1:$PORT"
 
 rsync -a --delete -e "$DEPLOY_SSH" .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"
 curl -fsS -o /dev/null -w "En ligne : %{http_code} sur $NUXT_PUBLIC_SITE_URL/\n" "$NUXT_PUBLIC_SITE_URL/"
+
+# Sauvegarde sur GitHub. Le site est déjà en ligne : un échec ici ne l'annule pas, il se rattrape
+# à la publication suivante, mais il faut le signaler au développeur.
+if git remote get-url origin >/dev/null 2>&1; then
+  if git push --quiet origin HEAD; then
+    echo "Sauvegarde GitHub : faite."
+  else
+    echo "Sauvegarde GitHub : NON FAITE (le site, lui, est bien en ligne). À signaler au développeur." >&2
+  fi
+fi
