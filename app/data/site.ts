@@ -29,6 +29,22 @@ export const SITE = {
     region: 'Provence-Alpes-Côte d’Azur',
     country: 'FR',
   },
+  // mentions légales, fournies par Léa le 18 décembre 2026 ; le n° de contrat d'assurance n'est pas publié (choix de Léa)
+  legal: {
+    ordreNumber: '094745',
+    legalForm: 'Entreprise individuelle',
+    siret: '131 073 926 00019',
+    vat: 'non assujettie',
+    insurer: 'Mutuelle des Architectes Français (MAF)',
+    // hébergeur : entité contractante pour l'UE, conditions générales Hostinger (révisées le 15/12/2026) ; aucun téléphone publié
+    host: {
+      name: 'Hostinger International Limited',
+      address: '61 Lordou Vironos Street, 6023 Larnaca, Chypre',
+      web: 'www.hostinger.fr',
+    },
+    // durée choisie par Claude, Léa n'ayant pas de préférence : recommandation de la CNIL pour les contacts commerciaux
+    retention: '3\u00A0ans après notre dernier échange',
+  },
   priceRange: 'dès 150 €',
   copyrightYear: 2026,
 } as const

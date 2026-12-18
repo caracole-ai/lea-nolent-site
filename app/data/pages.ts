@@ -118,14 +118,14 @@ export const PAGES = {
     title: 'Contact et rendez-vous découverte | Léa Nolent, architecte à Aix',
     description: 'Une question, un projet de rénovation à Aix-en-Provence, Marseille ou aux Pennes-Mirabeau ? Réservez un rendez-vous découverte ou demandez un devis gratuit.',
     maquette: 'Page-Contact',
-    updated: '2026-12-17',
+    updated: '2026-12-18',
   },
   mentions: {
     path: '/mentions-legales/',
     title: 'Mentions légales | Léa Nolent Architecture',
     description: 'Éditeur, hébergement, propriété intellectuelle et données personnelles : mentions légales du site de Léa Nolent Architecture.',
     maquette: 'Page-MentionsLegales',
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     priority: 0.1,
   },
   seoAix: {

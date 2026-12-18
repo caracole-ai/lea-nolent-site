@@ -20,7 +20,7 @@ usePageSeo('contact', { breadcrumb: crumb })
           <PageCrumb :items="crumb" />
           <p class="eyeb">Questions et rendez-vous</p>
           <h1 class="ttl hero-title">Un projet&nbsp;? <span class="u">Parlons-en.</span></h1>
-          <p class="lead">Une question, un projet, l’envie de vous lancer&nbsp;: écrivez-moi ou réservez un rendez-vous découverte. Je vous réponds sous 48&nbsp;h <span class="todo">[à valider]</span>.</p>
+          <p class="lead">Une question, un projet, l’envie de vous lancer&nbsp;: écrivez-moi ou réservez un rendez-vous découverte.</p>
         </div>
       </div>
     </section>
