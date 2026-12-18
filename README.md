@@ -37,7 +37,7 @@ Le service de rendez-vous a ses propres variables (`CAL_API_KEY`, `CAL_EVENT_TYP
 DEPLOY_HOST=root@<ip-du-vps> NUXT_PUBLIC_SITE_URL=https://www.domaine.fr deploy/deploy.sh
 ```
 
-Le script refuse de partir si des modifications ne sont pas enregistrées, ou si la copie est en retard sur le serveur git (`deploy/git-a-jour.sh`). Il n'envoie les pages qu'à la première mise en ligne : ensuite, elles partent du Mac de Léa (`npm run publier`), qui récupère votre code sur GitHub à chaque publication (`docs/CONTENU.md`).
+Le script refuse de partir si des modifications ne sont pas enregistrées, ou si la copie est en retard sur le serveur git (`deploy/git-a-jour.sh`). Il n'envoie les pages qu'à la première mise en ligne : ensuite, elles partent du Mac de Léa (`npm run publier`), qui récupère votre code sur GitHub à chaque publication et y envoie ses pages (`docs/CONTENU.md`). Avant de travailler, `git pull --rebase`.
 
 Préparation du VPS (une fois), certificat et clés du service : `docs/RENDEZ-VOUS.md`. Le script génère le site, l'envoie, reconstruit le conteneur du service et installe le vhost nginx (`deploy/nginx.conf`, `deploy/headers.conf`), qui règle déjà les points ci-dessous.
 
@@ -60,7 +60,7 @@ Préparation du VPS (une fois), certificat et clés du service : `docs/RENDEZ-VO
 | `npm run booking:check` | Types du service (le typecheck du site ne couvre pas `booking/`) |
 | `npm run booking:probe -- <adresse>` | Sonde sur le vrai compte cal.com : réserve puis annule deux rendez-vous |
 | `npm run contenu -- <commande>` | Outil de contenu : compare le dossier de Léa à ce qui est publié, lit ses textes, importe ses photos (`docs/CONTENU.md`) |
-| `npm run publier` | Publie les pages depuis le Mac de Léa (récupération du code, génération, recette, envoi) ; réglages écrits par `deploy/installer.sh` dans `deploy/.env.publication` |
+| `npm run publier` | Publie les pages depuis le Mac de Léa (récupération du code, génération, recette, envoi, sauvegarde sur GitHub) ; réglages écrits par `deploy/installer.sh` dans `deploy/.env.publication` |
 | `npm run images` | Recopie et renomme les images de la maquette dans `public/images/`, génère `app/data/images.json` (dimensions, photos du dossier de Léa comprises) et les fonds WebP |
 | `npm run maquettes` | Affiche les maquettes comme sur le canvas : http://127.0.0.1:4401/C-Pervenche.dc.html |
 

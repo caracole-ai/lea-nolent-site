@@ -17,6 +17,7 @@
       "Bash(npm ci)",
       "Bash(git remote get-url origin)",
       "Bash(open http://localhost:3000/*)",
+      "Bash(lsof -nP -iTCP:3000 -sTCP:LISTEN)",
       "Read(.cache/**)",
       "Edit(app/**)",
       "Edit(seo/**)",
