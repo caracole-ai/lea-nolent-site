@@ -46,7 +46,7 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 | `diff "<élément>"` | mots changés dans les textes (`git diff --word-diff`) |
 | `lire "<fichier>"` | texte d'un Word, RTF, ODT (`textutil`, macOS), txt ou md |
 | `apercus "<élément>"` | vignettes 800 px dans `.cache/contenu-apercus/`, pour que Claude regarde les photos |
-| `image "<fichier>" <nom> [--remplacer]` | import : orientation EXIF appliquée, 2 400 px de large au plus, métadonnées retirées (GPS compris), JPEG qualité 82 ; PNG gardé en PNG, GIF copié tel quel ; HEIC converti par `sips` (macOS) |
+| `image "<fichier>" <nom> [--remplacer] [--doublon]` | import (refusé si le fichier est identique à une image déjà publiée, sauf `--doublon`) : orientation EXIF appliquée, 2 400 px de large au plus, métadonnées retirées (GPS compris), JPEG qualité 82 ; PNG gardé en PNG, GIF copié tel quel ; HEIC converti par `sips` (macOS) |
 | `retirer-image <nom>` | retire une image importée (fichier et registres) |
 | `valider "<élément>" [--page cle]` | l'élément est publié : enregistre empreintes et textes ; la clé doit exister dans `app/data/pages.ts` |
 | `renommer "<ancien>" "<nouveau>"` | suit un dossier renommé, sans toucher au site |
