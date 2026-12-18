@@ -21,7 +21,7 @@
 /* ===================================================================== mobile ≤ 760 px */
 @media (max-width:760px){
   /* ---- appels à l'action (.btn.rdv de la maquette mobile) : pleine largeur, libellé centré, flèche ronde à droite */
-  #contenu.p-home .rdv-m{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;box-sizing:border-box;padding:0 48px;border-radius:999px;font-weight:600;font-size:16px;text-align:center;background:#4A362E;color:#F4EEE6}
+  #contenu.p-home .rdv-m{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;box-sizing:border-box;padding:0 48px;border-radius:999px;font-weight:600;font-size:17px;text-align:center;background:#4A362E;color:#F4EEE6}
   #contenu.p-home .rdv-m .ar{position:absolute;right:12px;top:50%;margin-top:-13px;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:14px;flex:none}
   #contenu.p-home .pr-cta{min-height:50px;font-size:15px}
   /* liens soulignés : 44 px de cible, le trait sous le texte seulement */
