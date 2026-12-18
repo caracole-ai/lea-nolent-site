@@ -17,4 +17,5 @@ au site sur cette machine.
    un dossier par page, on range puis on prévient Claude, rien n'est publié sans son accord.
 
 Si `npm run publier` répond que `deploy/.env.publication` manque, la mise en ligne n'a pas été configurée
-sur cette machine : c'est le travail du développeur (docs/CONTENU.md, « Installer chez Léa »).
+sur ce Mac : c'est `deploy/installer.sh`, avec le jeton Hostinger que donne le développeur
+(docs/CONTENU.md, « Installer chez Léa »).

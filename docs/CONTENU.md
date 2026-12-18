@@ -55,85 +55,72 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 
 ## Publier
 
-`npm run publier` (`deploy/publier.sh`) : contenu seulement. Il ne touche ni au service de rendez-vous ni
-à nginx (pour eux : `deploy/deploy.sh`).
+`npm run publier` (`deploy/publier.sh`), lancé par Claude après le « oui » de Léa. Pages seulement : ni le
+service de rendez-vous ni nginx (pour eux : `deploy/deploy.sh`, chez le développeur).
 
-1. `deploy/git-a-jour.sh` : tout est enregistré, et la copie est à jour avec `origin` s'il existe.
-   `deploy.sh` fait le même contrôle : le site part de deux machines, et l'envoi (`rsync --delete`)
-   remplace tout le site. Publier une copie en retard effacerait en ligne le travail de l'autre.
+**Le Mac de Léa est seul à publier les pages.** Ses enregistrements (commits) restent chez elle ; le
+développeur pousse son code sur GitHub, et chaque publication le récupère. Personne d'autre n'envoie les
+pages, donc l'envoi (`rsync --delete`) ne peut pas effacer le travail de Léa : `deploy.sh` ne les envoie
+qu'à la toute première mise en ligne.
+
+1. Tout est enregistré (la session de Claude fait le commit), puis `git pull --rebase` sur GitHub (dépôt
+   public, lu sans compte) ; `npm ci` si les dépendances ont changé. Pas de connexion ou un conflit : rien ne part.
 2. `npm run generate`, puis `tools/check-site.mjs` sur le site généré servi en local. Au moindre problème,
    rien ne part. Tant que les mentions entre crochets (`[à compléter]`) restent, la publication est bloquée.
-3. `rsync` vers `/var/www/lea-nolent/`, contrôle de l'accueil en ligne, `git push` si `origin` existe.
+3. `rsync` vers `/var/www/lea-nolent/`, puis contrôle de l'accueil en ligne.
 
 ## Installer chez Léa
 
-Une fois, par le développeur, sur la machine de Léa (macOS : `sips` et `textutil` sont fournis par le système).
-Léa n'a ni compte GitHub ni accès à l'hébergement : sa machine reçoit deux clés SSH, chacune limitée
-à une seule chose.
+Léa n'installe rien elle-même : Claude le fait sur son Mac, en une séance d'environ 20 minutes, avec le
+développeur à côté. Rien n'est demandé à GitHub (le dépôt est public, lu sans compte) et rien n'est écrit
+dans `~/.ssh`.
 
-| Clé | Donne accès à | Ne permet pas |
-|---|---|---|
-| `~/.ssh/lea-nolent-github` | écrire dans le dépôt `caracole-ai/lea-nolent-site` (clé de déploiement) | aucun autre dépôt, ni le compte, ni ses réglages |
-| `~/.ssh/lea-nolent-vps` | remplacer les pages du site, sous l'utilisateur `publication` du VPS | nginx, le service de rendez-vous, le système, le compte Hostinger |
+**Avant** : le VPS est préparé et le site déjà mis en ligne une fois (`docs/RENDEZ-VOUS.md`), et le
+développeur a le jeton d'API Hostinger de Léa (hPanel, profil, « API »).
 
-Le jeton d'API Hostinger reste chez le développeur : il sert à préparer le VPS, le domaine et le certificat
-(`docs/RENDEZ-VOUS.md` §3), jamais à publier.
+1. Installer l'application Claude (claude.ai/download) et s'y connecter avec le compte de Léa.
+2. Dans Claude, onglet **Code**, choisir le dossier **Documents**, puis coller :
+   > Clone https://github.com/caracole-ai/lea-nolent-site.git ici, puis suis la partie « Installer chez Léa »
+   > de docs/CONTENU.md, à partir de l'étape 3.
 
-1. **Outils** : Node 22 ou plus, git, Google Chrome (facultatif : captures et contrôles de Claude),
-   Claude Code (application Claude, onglet Code, ou CLI) connecté au compte de Léa.
-2. **Les clés**, sur la machine de Léa :
+   Si macOS propose d'installer les « outils de développement en ligne de commande » (pour git) :
+   cliquer Installer, attendre, puis redemander à Claude de continuer.
+3. *(Claude)* Demander le jeton Hostinger, l'écrire dans `~/.config/lea-nolent/hostinger.token`
+   (`chmod 600`), puis lancer, dans le dépôt cloné :
    ```bash
-   ssh-keygen -t ed25519 -N "" -C "machine-de-lea github" -f ~/.ssh/lea-nolent-github
-   ssh-keygen -t ed25519 -N "" -C "machine-de-lea vps" -f ~/.ssh/lea-nolent-vps
-   cat >> ~/.ssh/config <<'EOF'
-
-   Host github-lea-nolent
-     HostName github.com
-     User git
-     IdentityFile ~/.ssh/lea-nolent-github
-     IdentitiesOnly yes
-
-   Host lea-nolent-vps
-     HostName <ip-du-vps>
-     User publication
-     IdentityFile ~/.ssh/lea-nolent-vps
-     IdentitiesOnly yes
-   EOF
+   bash deploy/installer.sh https://www.domaine.fr [adresse-du-service-de-contact]
    ```
-3. **Autoriser les clés**, depuis la machine du développeur :
-   - GitHub : `gh repo deploy-key add lea-nolent-github.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Machine de Léa"` ;
-   - VPS : `lea-nolent-vps.pub` dans `/home/publication/.ssh/authorized_keys` (`docs/RENDEZ-VOUS.md` §3, étape 5).
-   Pour retirer l'accès d'une machine perdue ou changée : `gh repo deploy-key delete`, et la ligne de
-   `authorized_keys`.
-4. **Le dépôt** :
-   ```bash
-   git clone git@github-lea-nolent:caracole-ai/lea-nolent-site.git ~/Sites/lea-nolent-site
-   cd ~/Sites/lea-nolent-site && npm install
-   git config user.name "Léa Nolent" && git config user.email "<son adresse>"
-   ```
-5. **La publication** : `deploy/.env.publication` (jamais versionné) :
-   ```
-   DEPLOY_HOST=lea-nolent-vps
-   NUXT_PUBLIC_SITE_URL=https://www.domaine.fr
-   NUXT_PUBLIC_CONTACT_ENDPOINT=…   (si configuré, même valeur que pour deploy.sh)
-   ```
-   Contrôle : `ssh lea-nolent-vps true` ne doit rien afficher, et `git push --dry-run` doit passer.
-6. **Le dossier** : ouvrir Claude Code dans le dépôt et dire « installe mon dossier de contenu ».
-   Le skill lance `initialiser` (conseiller un dossier synchronisé : iCloud Drive ou Google Drive).
-7. **Essai** : modifier une phrase d'un `texte.txt`, demander à Claude de mettre à jour le site, vérifier
-   l'aperçu, puis annuler la modification dans le dossier.
+   Le script installe Node 22 dans `~/.local/node` si besoin (sans mot de passe), lance `npm ci`, crée la
+   clé de publication `~/.config/lea-nolent/vps`, la fait ajouter au VPS par l'API Hostinger, écrit
+   `deploy/.env.publication` et vérifie la connexion. Il peut être relancé sans risque. Plusieurs VPS sur
+   le compte : `VPS_ID=<id>` (le script les liste).
+4. *(Claude)* Dire à Léa de rouvrir Claude, onglet Code, sur le dossier **Documents/lea-nolent-site** :
+   c'est là que le skill `maj-contenu` existe. Désormais elle ouvre toujours ce dossier.
+5. *(Léa, dans cette nouvelle session)* « Installe mon dossier de contenu ». Le skill lance `initialiser`
+   (conseiller un dossier iCloud Drive, qui en garde une copie).
+6. **Essai** : Léa modifie une phrase d'un `texte.txt`, dit « mets à jour le site », regarde l'aperçu, puis
+   publie ou annule.
 
-Les autorisations courantes de la session (outil de contenu, `git add`/`commit`, `npm run dev`, aperçus)
-sont accordées dans `.claude/settings.json`. `npm run publier` et `git push` ne le sont pas :
-Claude Code demande à Léa de confirmer, ce qui double son « oui ».
+Le jeton Hostinger reste sur le Mac de Léa (c'est son compte) ; il ne sert qu'à faire accepter la clé
+par le VPS. Mac perdu ou changé : refaire l'installation sur le nouveau, puis retirer l'ancienne clé dans
+hPanel (VPS, « Clés SSH »). Sur le nouveau Mac, les pages que Léa avait ajoutées n'existent pas encore
+(elles n'étaient que sur l'ancien) : `npm run contenu -- etat` les montre comme nouvelles, et Claude les refait
+à partir de son dossier avant la première publication.
 
-Le dépôt est public : tout ce qui y entre (textes, photos, `contenu/etat.json`) est lisible par tous.
-Les photos de Léa n'y entrent qu'après sa validation, puisqu'elles sont publiées sur le site au même moment.
+Les autorisations courantes de la session (outil de contenu, `git add`/`commit`/`pull`, `npm run dev`,
+aperçus) sont accordées dans `.claude/settings.json`. `npm run publier` ne l'est pas : Claude Code demande
+à Léa de confirmer, ce qui double son « oui ».
+
+Le dépôt GitHub est public, mais le travail de Léa n'y va pas : il reste sur son Mac et sur le site en ligne.
+Sa sauvegarde, c'est son dossier de contenu (iCloud Drive) et Time Machine.
 
 ## Côté développeur
 
-- Dépôt : https://github.com/caracole-ai/lea-nolent-site (public). Avant de travailler : `git pull --rebase`,
-  pour récupérer ce que Léa a publié.
+- Dépôt : https://github.com/caracole-ai/lea-nolent-site (public). Votre code y part par `git push` ; Léa le
+  récupère à sa publication suivante. Pour le mettre en ligne tout de suite, demander à Léa de dire à
+  Claude « publie le site ».
+- Ne pas modifier sur GitHub les fichiers que Léa fait évoluer (`app/pages/`, `app/data/`, `seo/llms.txt`,
+  `contenu/`) sans prévenir : sa copie en a sa propre version, et un conflit bloque sa publication.
 - Un changement de structure d'une fiche (nouveau bloc, nouveau champ de `Projet`) se reporte dans
   `.claude/skills/maj-contenu/reference/`, qui sert de catalogue à Claude.
 - Ajouter une rubrique (par exemple « Prestations ») : `RUBRIQUES` dans `tools/contenu/config.mjs`,

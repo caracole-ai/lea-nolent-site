@@ -89,19 +89,6 @@ VPS Hostinger de Léa, Ubuntu 24.04. Les commandes sont à lancer en `root` sur 
    nano /opt/lea-nolent-booking/booking/.env    # contenu : booking/.env.example, rempli
    chmod 600 /opt/lea-nolent-booking/booking/.env
    ```
-5. **L'utilisateur de publication** : la machine de Léa publie les pages (`npm run publier`) sous un
-   utilisateur sans droits d'administration, propriétaire du seul dossier du site. Sa clé ne peut ni
-   toucher à nginx, ni au service, ni au système (`docs/CONTENU.md`, « Installer chez Léa ») :
-   ```bash
-   adduser --disabled-password --gecos "" publication
-   chown -R publication:publication /var/www/lea-nolent
-   install -d -m 700 -o publication -g publication /home/publication/.ssh
-   # clé publique de la machine de Léa (~/.ssh/lea-nolent-vps.pub), sans redirection ni terminal :
-   echo 'no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… machine-de-lea' \
-     >> /home/publication/.ssh/authorized_keys
-   chown publication:publication /home/publication/.ssh/authorized_keys
-   chmod 600 /home/publication/.ssh/authorized_keys
-   ```
 
 ## 4. Vérifier le compte (la sonde)
 
@@ -123,7 +110,7 @@ Consigner les réponses réelles (statut d'un créneau déjà pris, forme du lie
 DEPLOY_HOST=root@<ip-du-vps> NUXT_PUBLIC_SITE_URL=https://www.domaine.fr deploy/deploy.sh
 ```
 
-Le script lance les tests du service, génère le site, l'envoie, reconstruit le conteneur `lea-nolent-booking`, installe le vhost et les en-têtes (`nginx -t` avant tout rechargement), puis vérifie que `/api/booking/health` répond, sur le VPS puis de l'extérieur. Si `NUXT_PUBLIC_CONTACT_ENDPOINT` est défini, son origine est ajoutée à la CSP (`form-action`).
+Le script lance les tests du service, génère le site et l'envoie (à la première mise en ligne seulement : ensuite les pages partent du Mac de Léa, `docs/CONTENU.md`), reconstruit le conteneur `lea-nolent-booking`, installe le vhost et les en-têtes (`nginx -t` avant tout rechargement), puis vérifie que `/api/booking/health` répond, sur le VPS puis de l'extérieur. Si `NUXT_PUBLIC_CONTACT_ENDPOINT` est défini, son origine est ajoutée à la CSP (`form-action`).
 
 **Après la première mise en ligne**, faire un vrai rendez-vous de bout en bout depuis le site avec l'adresse de test : événement dans l'agenda, notes, e-mails, lien Meet. L'annuler ensuite par le lien de la confirmation. Puis forcer une alerte : mettre une clé fausse dans le `.env` du VPS, `docker compose up -d`, attendre l'e-mail de healthchecks.io, remettre la bonne clé.
 

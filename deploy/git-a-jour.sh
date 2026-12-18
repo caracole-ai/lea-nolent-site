@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Garde-fou commun à deploy.sh et publier.sh : le site part de deux machines (Léa met à jour le contenu,
-# le développeur le code). Publier une copie en retard effacerait en ligne le travail de l'autre,
-# puisque l'envoi remplace tout le site (rsync --delete). On exige donc :
+# Garde-fou de deploy.sh, sur la machine du développeur. On exige :
 #   - aucune modification non enregistrée (git status vide) ;
 #   - si le dépôt a un serveur « origin » : être à jour avec lui.
+# Les pages de Léa ne passent pas par là : elles partent de son Mac (deploy/publier.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -41,7 +41,8 @@ et propose-lui un court message à lui envoyer, qui décrit le besoin ou l'erreu
 1. `git status` : si des modifications traînent, c'est une session précédente inachevée. Regarde
    `git diff` et dis à Léa où on en était, avant toute autre chose.
 2. Si le dépôt a un serveur git (`git remote get-url origin`), récupère le travail du développeur :
-   `git pull --rebase`. Un conflit : ne force rien, arrête-toi et propose le message au développeur.
+   `git pull --rebase`, puis `npm ci` si `package-lock.json` a changé. Pas de connexion : continue, la
+   publication réessaiera. Un conflit : ne force rien, arrête-toi et propose le message au développeur.
 3. `npm run contenu -- dossier`. S'il n'est pas configuré, c'est la première fois : lis
    [reference/installation.md](reference/installation.md).
 4. `npm run contenu -- etat` : la liste de ce qui a changé dans son dossier depuis la dernière publication.
@@ -140,8 +141,11 @@ Règles communes à toutes les rubriques :
 2. `npm run contenu -- etat` : il ne doit rester que ce que Léa a choisi de laisser de côté.
 3. Enregistre : `git add -A`, puis `git commit` avec un message en français qui dit ce qui change
    sur le site (« Nouveau projet Loft Endoume ; prix de la visite à 180 € »).
-4. `npm run publier` : il génère le site, le vérifie page par page (`tools/check-site.mjs`), l'envoie, puis
-   envoie l'historique au serveur git. Si la vérification signale un problème dans une page que tu as
+4. `npm run publier` : il récupère le code du développeur, génère le site, le vérifie page par page
+   (`tools/check-site.mjs`), puis l'envoie. Si la vérification signale un problème dans une page que tu as
    touchée, corrige, enregistre de nouveau et relance. Pour une page que tu n'as pas touchée, ou une erreur
    de connexion, d'accès ou de configuration : ne tente rien, explique à Léa et propose le message au développeur.
 5. Arrête le serveur `npm run dev`. Dis à Léa ce qui est en ligne, avec les adresses des pages.
+
+Si Léa demande seulement de « publier le site » (souvent à la demande du développeur, pour mettre en ligne
+son code), sans rien changer : `git status` vide, puis `npm run publier` après son accord.

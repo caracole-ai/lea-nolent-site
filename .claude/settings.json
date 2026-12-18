@@ -14,6 +14,7 @@
       "Bash(git add -A)",
       "Bash(git commit:*)",
       "Bash(git pull --rebase)",
+      "Bash(npm ci)",
       "Bash(git remote get-url origin)",
       "Bash(open http://localhost:3000/*)",
       "Read(.cache/**)",

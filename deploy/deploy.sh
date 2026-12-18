@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Met le site de Léa Nolent en ligne sur son VPS Hostinger : build statique, envoi des fichiers,
+# Met le site de Léa Nolent en ligne sur son VPS Hostinger : pages (première mise en ligne seulement),
 # service de rendez-vous (Docker), puis vhost et en-têtes nginx. nginx n'est rechargé qu'après un
 # `nginx -t` réussi. Préparation du VPS (une fois) et certificat : docs/RENDEZ-VOUS.md, « Le VPS ».
 #
@@ -23,14 +23,19 @@ if [[ -n "${NUXT_PUBLIC_CONTACT_ENDPOINT:-}" ]]; then
   FORM_ACTION="$FORM_ACTION $ENDPOINT_ORIGIN"
 fi
 
-# Copie à jour et tout enregistré : sinon on effacerait en ligne ce que Léa a publié (deploy/git-a-jour.sh).
+# Copie à jour et tout enregistré (deploy/git-a-jour.sh).
 bash deploy/git-a-jour.sh
 
 npm run booking:test
-npm run generate
-rsync -a --delete .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"
-# les pages appartiennent à l'utilisateur de publication, qui doit pouvoir les remplacer (npm run publier)
-ssh "$DEPLOY_HOST" 'chown -R publication:publication /var/www/lea-nolent'
+
+# Les pages : envoyées d'ici à la première mise en ligne seulement. Ensuite, elles partent du Mac de Léa
+# (npm run publier), seul à avoir ses mises à jour : les renvoyer d'ici les effacerait en ligne.
+if ssh "$DEPLOY_HOST" 'test -f /var/www/lea-nolent/index.html'; then
+  echo "Pages déjà en ligne : non renvoyées (elles sont publiées depuis le Mac de Léa)."
+else
+  npm run generate
+  rsync -a --delete .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"
+fi
 
 # Le service de rendez-vous : sources seulement ; le .env vit sur le VPS, déposé une fois à la main
 # (docs/RENDEZ-VOUS.md) — sans lui, le déploiement s'arrête ici.
