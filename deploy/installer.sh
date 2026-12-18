@@ -74,7 +74,8 @@ trap 'rm -rf "$TMP"' EXIT
 export PATH="$NODE_DIR/bin:$PATH"
 node_ok() { command -v node >/dev/null && [[ "$(node -p 'process.versions.node.split(".")[0]')" -ge "$NODE_MAJEUR" ]]; }
 if ! node_ok; then
-  echo "Installation de Node $NODE_MAJEUR dans $NODE_DIR…"
+  # Accolades : le bash de macOS (3.2) colle un caractère accentué au nom de la variable qui le précède.
+  echo "Installation de Node $NODE_MAJEUR dans ${NODE_DIR}…"
   case "$(uname -m)" in
     arm64) ARCH=arm64 ;;
     x86_64) ARCH=x64 ;;

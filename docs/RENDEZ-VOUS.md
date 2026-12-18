@@ -64,9 +64,11 @@ Le contrôle `event_type` existe parce que `/slots` et `/bookings` de cal.com so
 
 ## 3. Le VPS (une fois)
 
-VPS Hostinger de Léa, Ubuntu 24.04. Les commandes sont à lancer en `root` sur le VPS.
+VPS Hostinger de Léa (KVM 1, Ubuntu 26.04), préparé le 2026-12-18 pour `www.leanolentarchi.fr`. Les commandes sont à lancer en `root` sur le VPS.
 
-1. **DNS** : chez le registrar, enregistrements `A` (et `AAAA`) du domaine et de `www` vers l'IP du VPS.
+L'accès `root` passe par une clé SSH, ajoutée avec le jeton d'API de Léa (`POST /api/vps/v1/virtual-machines/<id>/ssh-keys`, comme `deploy/installer.sh`). La connexion par mot de passe est fermée (`/etc/ssh/sshd_config.d/00-lea-nolent.conf`, `PasswordAuthentication no`) ; la console du panneau Hostinger reste un accès de secours.
+
+1. **DNS** : chez le registrar, enregistrements `A` (et `AAAA`) du domaine et de `www` vers l'IP du VPS. Un domaine `.fr` tout juste réservé met quelques minutes à exister sur internet : le certificat attend ce moment.
 2. **Logiciels** :
    ```bash
    apt update && apt install -y nginx certbot rsync docker.io docker-compose-v2
@@ -82,6 +84,7 @@ VPS Hostinger de Léa, Ubuntu 24.04. Les commandes sont à lancer en `root` sur 
    certbot certonly --webroot -w /var/www/lea-nolent-acme -d www.domaine.fr -d domaine.fr \
      --deploy-hook "systemctl reload nginx"
    ```
+   Sans question posée ni adresse de contact : ajouter `--non-interactive --agree-tos --register-unsafely-without-email`.
    Le nom du dossier du certificat (`/etc/letsencrypt/live/www.domaine.fr/`) doit être le domaine de `NUXT_PUBLIC_SITE_URL` : `deploy/nginx.conf` le cherche là.
 4. **Les clés du service** :
    ```bash

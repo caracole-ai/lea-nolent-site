@@ -18,7 +18,7 @@ Date de rédaction : 17 décembre 2026.
   - les blocs « Guides » et « Où j'interviens » des pages SEO ;
   - le bloc « À lire aussi » des guides ;
   - les FAQ en `<details>`.
-- **Domaine final** : inconnu à ce jour. Partout, `https://www.DOMAINE.fr` est à remplacer.
+- **Domaine final** : `www.leanolentarchi.fr`, depuis le 2026-12-18. Dans ce document et dans `seo/`, `https://www.DOMAINE.fr` le désigne ; la génération le remplace par `NUXT_PUBLIC_SITE_URL`.
 
 ## 1. Bloquants avant la mise en ligne
 
