@@ -7,7 +7,7 @@ les lui montre, puis les publie avec son accord.
 ## Le principe
 
 ```
-Site Léa Nolent/                 ← le dossier de Léa, sur sa machine (hors dépôt)
+Mon contenu/                     ← le dossier de Léa, dans le dossier du site (ignoré par git)
   LISEZ-MOI.txt                  ← son mode d'emploi (contenu/modele-dossier/)
   _Modèle projet/  _Modèle guide/  _Modèle témoignage/
   Projets/<nom>/                 ← une fiche dans Réalisations : infos.txt, texte, photos
@@ -51,7 +51,7 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 | `valider "<élément>" [--page cle]` | l'élément est publié : enregistre empreintes et textes ; la clé doit exister dans `app/data/pages.ts` |
 | `renommer "<ancien>" "<nouveau>"` | suit un dossier renommé, sans toucher au site |
 | `oublier "<élément>"` | retire de l'état un dossier supprimé, sans toucher au site |
-| `initialiser "<chemin>"` | relie le dossier à la machine et le remplit (LISEZ-MOI, modèles, un dossier par page publiée) sans rien écraser |
+| `initialiser ["<chemin>"]` | crée « Mon contenu » dans le dossier du site (ou relie le dossier donné, s'il est ailleurs) et le remplit (LISEZ-MOI, modèles, un dossier par page publiée) sans rien écraser |
 
 ## Publier
 
@@ -115,7 +115,8 @@ corrige ici, il récupère la correction (`git pull --rebase`) et relance.
    gh repo deploy-key add /tmp/lea.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Ordinateur de Léa"
    ```
    Elle dit à Claude que c'est fait : l'installation se termine, puis Claude crée avec elle son dossier
-   de contenu (conseiller iCloud Drive ou OneDrive, qui en garde une copie).
+   de contenu : « Mon contenu », dans le dossier du site (choix du 2026-12-18 : un seul dossier à connaître).
+   Git l'ignore, ses originaux ne partent donc pas sur GitHub ; rien ne le sauvegarde non plus.
 5. Elle **quitte complètement Claude** (Mac : Cmd+Q ; PC : clic droit sur l'icône Claude près de l'horloge,
    Quitter) et le rouvre sur le même dossier : c'est ce qui permet à
    Claude de trouver Node par la suite. Elle rouvrira toujours ce dossier.
@@ -135,7 +136,7 @@ Rien n'est écrit dans `~/.ssh`. Plusieurs VPS sur le compte : `VPS_ID=<id>` dev
 | `~/.config/lea-nolent/cle` | le VPS en `root`, et l'écriture dans ce seul dépôt GitHub (clé de déploiement) |
 
 Ordinateur perdu ou changé : `gh repo deploy-key delete`, retirer la clé dans hPanel (VPS, « Clés SSH »), puis
-refaire un paquet et l'installation sur le nouveau. Ses pages reviennent avec le dépôt, son contenu avec iCloud ou OneDrive.
+refaire un paquet et l'installation sur le nouveau. Ses pages reviennent avec le dépôt (textes et photos publiés compris) ; ses originaux et ses brouillons de « Mon contenu », seulement si elle en a gardé une copie.
 
 Les autorisations courantes de la session (outil de contenu, `git add`/`commit`/`pull`, `npm run dev`,
 aperçus) sont accordées dans `.claude/settings.json`. `npm run publier` ne l'est pas : Claude demande

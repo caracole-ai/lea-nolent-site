@@ -2,7 +2,7 @@
 // Seule source de ces règles : le skill (.claude/skills/maj-contenu), docs/CONTENU.md et le LISEZ-MOI
 // du dossier (contenu/modele-dossier/) s'y réfèrent.
 import { readFile } from 'node:fs/promises'
-import { join, dirname } from 'node:path'
+import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -23,6 +23,11 @@ export const PAGES_FILE = join(ROOT, 'app', 'data', 'pages.ts')
 export const MODELE_DIR = join(CONTENU_DIR, 'modele-dossier')
 /** chemin du dossier de Léa sur sa machine ; propre à chaque machine, jamais versionné */
 export const LOCAL_FILE = join(CONTENU_DIR, 'dossier.local.json')
+/**
+ * Le dossier de Léa par défaut : dans le dossier du site, pour qu'elle n'en ait qu'un à connaître.
+ * Ignoré par git (.gitignore) : ses originaux ne partent pas sur GitHub, qui est public.
+ */
+export const DOSSIER_DEFAUT = 'Mon contenu'
 /** vignettes à regarder avant de nommer les photos ; jetables */
 export const APERCUS_DIR = join(ROOT, '.cache', 'contenu-apercus')
 
@@ -75,8 +80,9 @@ export async function dossierLea() {
     conf = JSON.parse(await readFile(LOCAL_FILE, 'utf8'))
   }
   catch {
-    throw new Error(`Dossier de contenu non configuré sur cette machine : lancer \`npm run contenu -- initialiser "<chemin du dossier>"\` (crée ${LOCAL_FILE}).`)
+    throw new Error(`Dossier de contenu non configuré sur cette machine : lancer \`npm run contenu -- initialiser\` (crée ${LOCAL_FILE}, et le dossier « ${DOSSIER_DEFAUT} » dans celui du site).`)
   }
   if (!conf.dossier) throw new Error(`${LOCAL_FILE} : clé « dossier » manquante.`)
-  return conf.dossier
+  // relatif au dossier du site (le dossier par défaut), ou absolu (un dossier ailleurs sur la machine)
+  return resolve(ROOT, conf.dossier)
 }

@@ -11,14 +11,15 @@
 //   npm run contenu -- valider "Projets/Loft" [--page cle]     l'élément est intégré : enregistre son état
 //   npm run contenu -- renommer "<ancien>" "<nouveau>"          suit un dossier renommé
 //   npm run contenu -- oublier "Projets/Loft"        retire de l'état un élément supprimé du dossier
-//   npm run contenu -- initialiser "<chemin>"        configure le dossier sur cette machine et le remplit
+//   npm run contenu -- initialiser ["<chemin>"]      configure le dossier sur cette machine et le remplit ;
+//                                                    sans chemin : « Mon contenu », dans le dossier du site
 //   npm run contenu -- dossier                       affiche le chemin configuré
 import { readFile, writeFile, mkdir, rm, cp, readdir, copyFile, stat } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { join, dirname, isAbsolute, resolve, extname } from 'node:path'
+import { join, dirname, isAbsolute, relative, resolve, extname } from 'node:path'
 import {
-  APERCUS_DIR, IMAGES_PUBLIC_DIR, LOCAL_FILE, MODELE_DIR, PAGES_FILE, RUBRIQUES, TEXTES_DIR, dossierLea,
+  APERCUS_DIR, DOSSIER_DEFAUT, IMAGES_PUBLIC_DIR, LOCAL_FILE, MODELE_DIR, PAGES_FILE, ROOT, RUBRIQUES, TEXTES_DIR, dossierLea,
 } from './config.mjs'
 import { comparer, ecrireEtat, empreinte, fichiersDe, genre, inventaire, lireEtat, lireTexte, nfc } from './fichiers.mjs'
 import { NOM_VALIDE, imagesContenu, importer, retirer, vignette } from './images.mjs'
@@ -257,10 +258,16 @@ const commandes = {
    * N'écrase jamais un fichier existant.
    */
   async initialiser() {
-    exiger(1, 'initialiser "<chemin du dossier>"')
-    const dossier = resolve(positionnels[0])
+    const dossier = positionnels[0] ? resolve(positionnels[0]) : join(ROOT, DOSSIER_DEFAUT)
+    // dans le dossier du site, un seul nom est permis : celui que git ignore
+    const dansLeSite = relative(ROOT, dossier)
+    const interne = !dansLeSite.startsWith('..') && !isAbsolute(dansLeSite)
+    if (interne && dansLeSite !== DOSSIER_DEFAUT) {
+      throw new Error(`Dans le dossier du site, le dossier de contenu s'appelle « ${DOSSIER_DEFAUT} » : lancer \`npm run contenu -- initialiser\` sans chemin.`)
+    }
     await mkdir(dossier, { recursive: true })
-    await writeFile(LOCAL_FILE, JSON.stringify({ dossier }, null, 2) + '\n')
+    // chemin relatif pour le dossier par défaut : le dossier du site peut être déplacé
+    await writeFile(LOCAL_FILE, JSON.stringify({ dossier: interne ? dansLeSite : dossier }, null, 2) + '\n')
     let crees = 0
     async function poser(cible, ecrire) {
       if (await existe(cible)) return

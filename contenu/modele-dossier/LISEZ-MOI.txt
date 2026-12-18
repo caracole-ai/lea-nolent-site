@@ -78,5 +78,6 @@ QUELQUES CONSEILS
 -----------------
 
 - Ne publiez que des photos que vous avez le droit de montrer, et des chiffres que le client accepte.
-- Gardez une copie de ce dossier (iCloud, Google Drive ou un disque) : c'est la source de votre site.
+- Gardez une copie de ce dossier de temps en temps (clé USB, disque, OneDrive ou iCloud) : c'est la source
+  de votre site, et il n'est sauvegardé nulle part ailleurs.
 - Les dossiers qui commencent par « _ » (les modèles) ne sont jamais publiés.

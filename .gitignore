@@ -14,3 +14,5 @@ tools/.shots
 contenu/dossier.local.json
 deploy/.env.publication
 paquet
+# le dossier de Léa (textes et photos d'origine), quand il est dans le dossier du site
+/Mon contenu/
