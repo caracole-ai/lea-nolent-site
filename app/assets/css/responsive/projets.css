@@ -1,0 +1,91 @@
+/* Adaptations responsives — Réalisations : la page des projets et les 4 fiches projet.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px) */
+
+/* ===== Toutes tailles
+   SiteImg pose width et height réels sur l'image : les plans, dont la maquette ne bornait que la
+   largeur et la hauteur maximales, doivent garder leurs proportions (la maquette n'avait pas d'attribut height). */
+.pjx .plan img{height:auto}
+
+/* ===================================================================== mobile ≤ 760 px
+   Les règles @media (max-width:900px) de la maquette passent déjà les grilles en une colonne ;
+   ici : marges, tailles de texte, carrousels à faire glisser (motif .rail de la maquette mobile). */
+@media (max-width:760px){
+  /* sections : 64 px en haut, 56 px en bas, marges de 20 px */
+  .pjx .pjsec{padding:64px 20px 56px}
+  .pjx .pjhead{gap:14px;margin-bottom:32px}
+  .pjx .pjhead > div{gap:12px}
+  .pjx .pjhead > p{font-size:16px}
+
+  /* en-tête de fiche */
+  .pjx .pjh{gap:28px}
+  .pjx .pjh h1{font-size:46px;line-height:.98}
+  .pjx .pjh .cover{border-radius:24px;box-shadow:0 24px 50px rgba(74,54,46,.16)}
+  .pjx .facts > div{padding:14px 0}
+  .pjx .facts > div:nth-child(odd):not(.full){padding-right:16px}
+  .pjx .facts dd{font-size:20px}
+  .pjx .facts dd small{font-size:14px}
+
+  /* textes */
+  .pjx .story{gap:24px}
+  .pjx .story .big{margin-bottom:18px;font-size:23px}
+  .pjx .story p{font-size:17px}
+  /* le surtitre de .story hérite de « .story p » sur desktop (maquette) ; sur mobile, la taille des autres surtitres */
+  .pjx .story .eyeb{font-size:11.5px}
+  .pjx .pairs{gap:44px}
+  .pjx .pairs > div > h3{margin-bottom:16px;font-size:26px}
+  .pjx .duo{gap:48px}
+  .pjx .duo h3{margin-bottom:18px}
+  .pjx .ck.pj li{font-size:17px}
+  .pjx .gest > div{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0}
+  .pjx .gest b{font-size:36px}
+  .pjx .gest span{font-size:21px}
+  .pjx .chosen{padding:16px 20px;font-size:16px}
+  .pjx .chosen b{font-size:34px}
+  .pjx .fig .ph,.pjx .idea .ph{border-radius:20px}
+  .pjx .idea h3{font-size:25px}
+  .pjx .idea p{font-size:16px}
+
+  /* plans : en pleine largeur, l'un sous l'autre */
+  .pjx .plan{padding:16px;border-radius:20px}
+  .pjx .plan .ph{min-height:0}
+  .pjx .plan img{max-height:440px}
+
+  /* scénarios (Le Garbin) : la vue 3D garde ses proportions sous la vue de dessus */
+  .pjx .scen .fig .ph{aspect-ratio:4 / 3;height:auto}
+
+  /* carrousels : avant / après, galeries, planches, idées clés ; la carte suivante dépasse de 16 % */
+  .pjx :is(.pair,.gal,.boards,.ideas){display:flex;gap:12px;margin:0 -20px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .pjx :is(.pair,.gal,.boards,.ideas)::-webkit-scrollbar{display:none}
+  .pjx :is(.pair,.gal,.boards,.ideas) > *{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .pjx .duo .boards{margin-top:8px}
+
+  /* rien ne dépend du survol */
+  .pjx .fig:hover .ph img,.pjx .idea:hover .ph img,.pjx .selb:hover .im img{transform:none}
+  .pjx .selb:hover{border-radius:6px}
+  .pjx .pnav a:hover{transform:none}
+
+  /* projet précédent / suivant */
+  .pjx .pnav{gap:12px}
+  .pjx .pnav a{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:12px;border-radius:22px}
+  .pjx .pnav a.nx{grid-template-columns:minmax(0,1fr) 88px}
+  .pjx .pnav .ph{border-radius:14px}
+  .pjx .pnav .k{font-size:11px}
+  .pjx .pnav .n{margin-top:6px;font-size:24px}
+  .pjx .allp{margin-top:24px}
+  /* liens soulignés : cible tactile de 44 px sans déplacer le trait */
+  .pjx .allp .lnk{position:relative}
+  .pjx .allp .lnk::before{content:"";position:absolute;inset:-12px -6px}
+
+  /* page Réalisations : filtre qui défile, cartes en une colonne */
+  .pjx .chips{flex-wrap:nowrap;margin:0 -20px;padding:2px 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pjx .chips::-webkit-scrollbar{display:none}
+  .pjx .chips .chipf{flex:none;min-height:44px;padding:10px 16px;white-space:nowrap}
+  .pjx .count{margin-bottom:16px}
+  .pjx .sel{gap:16px}
+  .pjx .selb{min-height:0;border-radius:6px}
+  .pjx .selb .tx{gap:22px;padding:24px 22px 26px}
+  .pjx .selb h3{margin-bottom:12px;font-size:32px}
+  .pjx .selb p{font-size:16px}
+  .pjx .selb dl{gap:8px 16px;padding-top:18px;font-size:14.5px}
+  .pjx .selb .go{min-height:44px}
+}

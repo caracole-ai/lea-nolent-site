@@ -1,0 +1,33 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Tarifs : la carte des prestations de la landing */
+.pbcard{background:#F7F1EA;color:#4A362E;padding:64px 72px 52px}
+.pbcard .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:#86A6EA;margin:18px 0 0}
+.pbcard .orn i{display:block;width:56px;height:1px;background:currentColor}
+.pbcard .orn b{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.pbcard .menu{max-width:760px;margin:44px auto 0}
+.pbcard .grp + .grp{margin-top:36px}
+.pbcard .gh{display:flex;align-items:center;gap:14px;margin:0 0 8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.pbcard .gh::before,.pbcard .gh::after{content:"";flex:1;height:1px;background:rgba(134,166,234,.4)}
+.pbcard .it{display:block;padding:14px 0;color:#4A362E}
+.pbcard .it .l{display:flex;align-items:last baseline;gap:10px}
+.pbcard .it .n{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:1.15;font-variation-settings:"SOFT" 60}
+.pbcard .it .dots{flex:1;min-width:24px;border-bottom:2px dotted rgba(74,54,46,.35);transform:translateY(-5px);transition:border-color .3s}
+.pbcard .it .p{font-weight:700;font-size:17px;white-space:nowrap}
+.pbcard .it .p small{font-size:13px;font-weight:500}
+.pbcard .it .ds{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;font-style:italic;opacity:.72;max-width:560px}
+.pbcard .it:hover .dots{border-bottom-color:#86A6EA;border-bottom-style:solid}
+.pbcard .it:hover .n .u{color:#86A6EA}
+.pbcard .foot{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(74,54,46,.16)}
+.pbcard .foot .ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px}
+@media (prefers-reduced-motion:reduce){
+  #prestations *,#prestations *::before,#prestations *::after{transition:none !important;animation:none !important}
+}
+.art .pbcard{margin-top:24px;padding:40px 48px 34px;border-radius:30px}
+.art .pbcard .menu{margin:0 auto}
+.art .pbcard p{margin:0 0 8px}
+.art .pbcard a{border:0;font-weight:inherit}
+.art .pbcard .gh{color:#4564AC}
+.art .pbcard .it .n .u{text-decoration-color:#86A6EA}
+.art .pbcard .foot{margin-top:28px;padding-top:22px}
+.art .pbcard .foot p{margin:0;font-size:15px;font-style:italic;opacity:.75}

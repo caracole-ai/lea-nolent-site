@@ -1,0 +1,27 @@
+# robots.txt — Léa Nolent Architecture
+# Tout est ouvert, y compris aux robots des moteurs IA (pour être cité dans leurs réponses).
+# Remplacer https://www.DOMAINE.fr par le domaine final.
+
+User-agent: *
+Allow: /
+
+# Moteurs IA : autorisés explicitement (ne pas les bloquer, sinon pas de citation)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.DOMAINE.fr/sitemap.xml

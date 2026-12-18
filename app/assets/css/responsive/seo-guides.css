@@ -1,0 +1,105 @@
+/* Adaptations responsives — Pages locales (architecte à …), guides et page des guides.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px)
+   Portée : main.seo (pages locales), main.guide (guides et /guides/). Les marges des sections sont
+   dans le <style scoped> de chaque composant (app/components/seo, app/components/guides). */
+
+/* tableaux des guides : défilent dans leur conteneur plutôt que de déborder */
+.art .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ===================================================================== tablette ≤ 1100 px */
+@media (max-width:1100px){
+  .seo .seoh,.guide .seoh{gap:48px}
+  .seo .locg{gap:56px;align-items:start}
+  .seo .pb .hdb h2{font-size:64px}
+  .seo .qr{gap:56px}
+  .seo .selb h3{font-size:36px}
+  .seo .selb .tx{padding:40px 36px 36px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .guide .gart{grid-template-columns:230px minmax(0,1fr);gap:48px}
+}
+
+/* ===================================================================== mobile ≤ 760 px */
+@media (max-width:760px){
+  /* en-têtes : repères en colonne, photo moins arrondie */
+  .seo .seoh,.guide .seoh{gap:32px}
+  .seo .seoh .facts{flex-direction:column;gap:8px;padding-top:16px;font-size:14.5px}
+  .seofig{gap:10px}
+  .seofig img{border-radius:22px;box-shadow:0 20px 40px rgba(74,54,46,.14)}
+  .seofig figcaption{font-size:13.5px}
+  .gfig img{aspect-ratio:4 / 3}
+
+  /* « Rénover à … » : photo puis étapes */
+  .seo .locg{gap:32px}
+  .seo .locg .ph{aspect-ratio:4 / 3;border-radius:22px;box-shadow:0 24px 48px rgba(74,54,46,.14)}
+  .seo .locg .tx{gap:14px}
+  .seo .locg .steps2{margin-top:8px;gap:0}
+
+  /* cartes photo et cartes projet : carrousel à faire glisser, la carte suivante dépasse */
+  .seo :is(.ideas,.ideas.four,.seoprj){display:flex;gap:12px;margin:0 -20px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .seo :is(.ideas,.seoprj)::-webkit-scrollbar{display:none}
+  .seo :is(.ideas,.seoprj) > *{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .seo .idea{gap:10px}
+  .seo .idea .ph{border-radius:20px;margin-bottom:4px}
+  .seo .ideas:not(.four) .ph,.seo .ideas.four .ph{aspect-ratio:4 / 3}
+  .seo .idea h3{margin:4px 0 6px;font-size:25px}
+  .seo .idea p{font-size:16px}
+  .seo .credit{margin-top:20px;font-size:13px}
+  .seo .seoprj img{border-radius:18px}
+  .seo .seoprj .kk{font-size:11px}
+  .seo .seoprj .pt{font-size:23px}
+  .seo .seoprj .pd{font-size:15px}
+
+  /* fiches projet (.selb) : photo au-dessus, texte resserré, rien au survol */
+  .seo .sel{gap:16px}
+  .seo .selb{min-height:0;border-radius:6px}
+  .seo .selb:hover{border-radius:6px}
+  .seo .selb:hover .im img,.seo .idea:hover .ph img,.seo .seoprj a:hover img{transform:none}
+  .seo .selb .tx{gap:22px;padding:24px 22px 26px}
+  .seo .selb .kk{font-size:11px}
+  .seo .selb h3{margin-bottom:12px;font-size:30px}
+  .seo .selb p{font-size:16px}
+  .seo .selb dl{gap:8px 16px;padding-top:18px;font-size:14.5px}
+  .seo .selb .go{min-height:44px}
+
+  /* tarifs */
+  .seo .pb .hdb{align-items:flex-start}
+  .seo .pb .hdb h2{font-size:42px;line-height:1}
+
+  /* questions fréquentes */
+  .seo .qr{gap:32px}
+  .seo .qr .gcards{margin-top:14px;gap:10px}
+  .seo .qr .gcards a{padding:18px 20px;border-radius:20px}
+  .seo .qr .gcards .gt{font-size:20px}
+  .gcards a:hover{transform:none}
+  .seo .faq details{padding:0}
+  .seo .faq summary{min-height:44px;padding:18px 0;font-size:20px;line-height:1.25;gap:16px}
+  .seo .faq summary::after{font-size:26px}
+  .seo .faq details p{margin:0 0 20px;font-size:16px}
+  .seo .zones{gap:10px}
+  .seo .zones a,.seo .zones span{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 18px;font-size:14px}
+
+  /* guides : sommaire au-dessus, article lisible à 17 px */
+  .guide .gart{gap:28px}
+  .guide .gart .toc{font-size:14.5px}
+  .art h2{margin-top:44px;font-size:30px;line-height:1.12;scroll-margin-top:90px}
+  .art p,.art li{font-size:17px;line-height:1.6}
+  .art table{font-size:15px}
+  .art .tscroll table{min-width:520px}
+  .art th,.art td{padding:12px 12px 12px 0}
+  .bref{padding:20px 22px}
+  .bref p{font-size:17px}
+  .ctabox{margin-top:44px !important;padding:28px 22px;border-radius:22px}
+  .ctabox p{font-size:23px}
+  .art .pbcard{padding:26px 18px 20px;border-radius:24px}
+  .art .pbcard .gh{margin:20px 0 2px}
+  .art .pbcard .grp:first-child .gh{margin-top:0}
+  .art .note{font-size:15px}
+  .src li{font-size:14px !important}
+  .alire li a{display:inline-block;padding:6px 0}
+
+  /* page des guides */
+  .guides-index .gcards{gap:14px}
+  .guides-index .gcards a{padding:24px 22px;border-radius:22px}
+  .guides-index .gcards .gt{font-size:23px}
+}

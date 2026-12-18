@@ -1,0 +1,8 @@
+# Contexte de l'image du service de rendez-vous (booking/compose.yaml : context ..) :
+# seulement ce que copie booking/Dockerfile, jamais le .env ni node_modules.
+*
+!package.json
+!shared/booking/
+!booking/
+booking/.env
+**/*.test.ts

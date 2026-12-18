@@ -1,0 +1,9 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Les visuels passent au-dessus du grain du fond (le grain est en z-index 5) */
+.band a{z-index:6}
+.tcard .who img{position:relative;z-index:6}
+#instagram .igapp{position:relative;z-index:6}
+/* Pervenche : les mots en italique des titres passent au bleu du flyer */
+.ttl .u:not([class*="u--"]){color:#86A6EA}
+#apropos .ttl .u:not([class*="u--"]),#prestations .ttl .u:not([class*="u--"]),#pied .u:not([class*="u--"]){color:#86A6EA}

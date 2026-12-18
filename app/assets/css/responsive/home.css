@@ -1,0 +1,99 @@
+/* Adaptations responsives — Accueil : hero, qui suis-je, artisans, réalisations, méthode, témoignages, contact, Instagram.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px)
+   Seulement les classes globales des maquettes (.band, .pin, .m3, .tgrid, .tcard, .cline, .igapp…), sous .p-home
+   (le <main> de l'accueil). Les styles propres à chaque section vivent dans app/components/home/*.vue. */
+
+/* ===================================================================== grand écran ≥ 1680 px */
+@media (min-width:1680px){
+  .p-home .band{gap:20px}
+  .p-home .bio{max-width:540px}
+  .p-home .tgrid{gap:36px}
+  .p-home .tcard{gap:26px;padding:44px 42px 38px}
+  .p-home #instagram .iglayout{gap:128px}
+}
+
+/* ===================================================================== tablette 761 – 820 px */
+/* la règle ≤ 820 px de la maquette (hauteur fixe, défilement) visait un bandeau en flex : le bandeau reste en grille */
+@media (min-width:761px) and (max-width:820px){
+  .p-home .band{height:auto;overflow:visible}
+}
+
+/* ===================================================================== mobile ≤ 760 px */
+@media (max-width:760px){
+  /* ---- appels à l'action (.btn.rdv de la maquette mobile) : pleine largeur, libellé centré, flèche ronde à droite */
+  #contenu.p-home .rdv-m{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;box-sizing:border-box;padding:0 48px;border-radius:999px;font-weight:600;font-size:16px;text-align:center;background:#4A362E;color:#F4EEE6}
+  #contenu.p-home .rdv-m .ar{position:absolute;right:12px;top:50%;margin-top:-13px;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:14px;flex:none}
+  #contenu.p-home .pr-cta{min-height:50px;font-size:15px}
+  /* liens soulignés : 44 px de cible, le trait sous le texte seulement */
+  #contenu.p-home .lnk-m{display:inline-flex;align-items:center;min-height:44px;font-weight:600;border-bottom:0;padding-bottom:0}
+  #contenu.p-home .lnk-m > span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+
+  /* ---- réalisations : le bandeau devient un carrousel (.rail de la maquette mobile) */
+  .p-home .band{display:flex;gap:12px;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:6px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .p-home .band::-webkit-scrollbar{display:none}
+  .p-home .band > .pj{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .p-home .band a,.p-home .band a:hover{display:flex;flex-direction:column;gap:8px;aspect-ratio:auto;overflow:visible;border-radius:0;z-index:auto}
+  .p-home .band a:hover img{transform:none}
+  .p-home .band:hover a:not(:hover) img{filter:none}
+  .p-home .band .cap{opacity:1;transform:none}
+  /* repères visibles d'emblée, sans trait */
+  .p-home .pin{gap:6px}
+  .p-home .pin .line{display:none}
+  .p-home .pin.c{flex-direction:column;transform:translate(-50%,-7px)}
+  .p-home .pin .dot{transform:none;box-shadow:0 0 0 3px rgba(74,54,46,.35),0 4px 12px rgba(33,21,15,.3)}
+  .p-home .pin .dot::after{inset:-6px;animation:ripple 2.6s cubic-bezier(.2,.7,.2,1) var(--d,0s) infinite}
+  .p-home .pin .txt{clip-path:none;padding:4px 9px;font-size:11.5px;line-height:1.3;letter-spacing:normal;background:rgba(244,238,230,.95);box-shadow:0 4px 12px rgba(33,21,15,.16)}
+  /* quand une image arrive dans le carrousel, ses repères éclosent l'un après l'autre (navigateurs récents) */
+  @supports (animation-timeline:view()){
+    .p-home .band .pj{view-timeline:--carte inline}
+    .p-home .band .pin{animation:pinIn linear both;animation-timeline:--carte;animation-range:entry 55% contain 0%}
+  }
+
+  /* ---- méthode : l'escalier descend vers la droite (.m3m de la maquette mobile) */
+  .p-home .m3{display:flex;flex-direction:column}
+  .p-home .m3 li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;min-height:0;padding:18px 0 20px 14px;border-top:2px solid #4A362E;border-left:1px solid rgba(74,54,46,.35)}
+  .p-home .m3 li:hover{background:none}
+  .p-home .m3 li:nth-child(2){margin-left:14px}
+  .p-home .m3 li:nth-child(3){margin-left:28px}
+  .p-home .m3 li:nth-child(4){margin-left:42px}
+  .p-home .m3 li:nth-child(5){margin-left:56px;border-bottom:2px solid #4A362E}
+  .p-home .m3 .no{grid-row:span 3;font-size:44px;line-height:.85;-webkit-text-stroke:1.2px #4F6EB8}
+  .p-home .m3 h3{margin:0;font-size:26px}
+  .p-home .m3 .pr{font-size:15.5px;line-height:1.4}
+  .p-home .m3 .lv{margin:0;font-size:13.5px;line-height:1.4}
+  .p-home .m3 .lv .lk{margin-bottom:0;font-size:10.5px}
+
+  /* ---- témoignages : carrousel de cartes (.tc de la maquette mobile) */
+  .p-home .tgrid{display:flex;gap:12px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:6px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .p-home .tgrid::-webkit-scrollbar{display:none}
+  .p-home .tgrid > .tcard{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .p-home .tcard{gap:16px;padding:26px 22px 22px;border-radius:28px;box-shadow:0 16px 40px rgba(74,54,46,.08);transition:none}
+  .p-home .tcard:hover{transform:none;box-shadow:0 16px 40px rgba(74,54,46,.08)}
+  .p-home .tcard.dark,.p-home .tcard.dark:hover{box-shadow:0 16px 40px rgba(74,54,46,.08)}
+  .p-home .tcard .qm{font-size:72px;height:30px}
+  .p-home .tcard .tag{font-size:11px;padding:6px 12px}
+  .p-home .tcard .who{gap:12px;padding-top:16px;border-top-color:rgba(74,54,46,.14)}
+  .p-home .tcard.dark .who{border-top-color:rgba(244,238,230,.2)}
+  .p-home .tcard .who img{width:48px;height:48px}
+
+  /* ---- contact : une ligne = une action (.cl de la maquette mobile) */
+  .p-home #contact .cline{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:14px;min-height:68px;padding:0;border-top-color:rgba(74,54,46,.18);transition:none}
+  .p-home #contact .cline:hover{padding-left:0}
+  .p-home #contact .cline:active{background:rgba(74,54,46,.05)}
+
+  /* ---- Instagram : le texte, l'appli, puis le bouton du compte */
+  .p-home #instagram .iglayout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .p-home #instagram .igapp{border-radius:24px;box-shadow:0 26px 60px rgba(74,54,46,.14),0 2px 0 rgba(74,54,46,.04)}
+  .p-home #instagram .igapp:hover{transform:none}
+  .p-home #instagram .igbtn{min-height:40px;padding:0 14px}
+  .p-home #instagram .ighl{flex:none;gap:5px;font-size:11.5px}
+  .p-home #instagram .ighl .ighring{width:58px;height:58px}
+  .p-home #instagram .iggrid{gap:2px}
+  .p-home #instagram .igcta{display:flex;justify-content:space-between;gap:12px;min-height:54px;box-sizing:border-box;margin-top:4px;padding:0 14px 0 22px;font-size:16px}
+  .p-home #instagram .igcta .ig-cta-l{gap:10px}
+  .p-home #instagram .igcta .ar{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:14px;flex:none}
+}
+@keyframes pinIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){
+  .p-home .band .pin,.p-home .pin .dot::after{animation:none !important}
+}

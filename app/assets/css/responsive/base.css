@@ -1,0 +1,207 @@
+/* Adaptations responsives — Composants communs : header, footer, pré-footer, formules, prestations (colonnes et carte), boutons.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px) */
+
+/* ===== Formules (#formules) : fond de la section, repris du style en ligne de la maquette.
+   La bande beige du haut a la hauteur de l'en-tête .fhead. */
+#formules{position:relative;padding:0;background:linear-gradient(#EADFD2,#EADFD2) top / 100% 250px no-repeat,linear-gradient(90deg,#F4EEE6 50%,#3A2A22 50%)}
+/* « ou » sans hampe ni jambage : le centrage flex porte sur la boîte de ligne, le glyphe tombait trop bas.
+   On remonte le texte au centre de sa hauteur d'x (mesuré sur Fraunces italique). */
+#formules .ou > span,#formules .ou-m > span{transform:translateY(-.1em)}
+/* la bordure de 1,5 px n'entrait pas dans width/height : le rond débordait de la moitié de la bordure à droite et en bas de son centre */
+#formules .ou,#formules .ou-m,#formules .fork .mk{box-sizing:border-box}
+
+/* Formules, desktop : tailles réduites d'environ 20 % par rapport à la maquette (demande du 17/12),
+   et contenu tenu dans la largeur du site ; le partage du fond reste au milieu de l'écran. */
+@media (min-width:861px){
+  /* gouttière des sections voisines (bandeau artisans, header) : le cadre des formules s'arrête au même bord */
+  #formules .fsplit{max-width:1320px;margin:0 auto;padding:0 32px}
+  .fhalf{gap:14px;min-height:280px;padding:64px 56px}
+  .fhalf .ft{font-size:52px}
+  .fhalf .fd{font-size:16px;max-width:380px}
+  .fhalf .fgo{gap:12px;padding:14px 22px 14px 26px;font-size:15px}
+  #formules .ou{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:22px}
+  #formules .fhead{height:250px;padding-top:56px;gap:12px}
+  #formules .fhead h2{gap:14px;font-size:50px}
+  #formules .fhead .n2{font-size:108px}
+  /* la fourche vise le centre de chaque moitié, désormais dans la largeur du site */
+  #formules .fork{left:50%;right:auto;width:min(calc(100% - 64px),1320px);transform:translateX(-50%);height:50px}
+  #formules .fork .lg{height:30px}
+  #formules .fork .mk{bottom:-18px;width:36px;height:36px;margin-left:-18px;font-size:16px}
+
+  /* Contour de chaque formule (demande du 17/12) : un cadre à l'intérieur des bandeaux,
+     en retrait de --fi en haut, en bas et vers le centre, collé au bord du layout côté extérieur.
+     Le « ou » enjambe l'écart entre les deux cadres. */
+  #formules{--fi:14px;--fi-c:rgba(74,54,46,.2)}
+  .fhalf{box-shadow:inset 0 0 0 1px var(--fi-c);transition:box-shadow .6s,opacity .4s}
+  .fhalf.fa{margin:var(--fi) var(--fi) var(--fi) 0}
+  .fhalf.fb{--fi-c:rgba(244,238,230,.2);margin:var(--fi) 0 var(--fi) var(--fi)}
+  /* la fourche suit le centre des cadres, décalé de --fi/2 vers l'extérieur */
+  #formules .fork .br{left:calc(25% - var(--fi) / 2);right:calc(25% - var(--fi) / 2)}
+  #formules .fork .lg.a,#formules .fork .mk.a{left:calc(25% - var(--fi) / 2)}
+  #formules .fork .lg.b,#formules .fork .mk.b{left:calc(75% + var(--fi) / 2)}
+
+  /* Survol, dans l'esprit des colonnes prestations : un trait bleu part de la pastille
+     et court sur le haut du cadre, le titre se soulève, la flèche s'allonge,
+     la pastille et sa branche de fourche s'allument, l'autre formule s'efface. */
+  .fhalf::before{content:"";position:absolute;left:0;right:0;top:0;z-index:1;height:3px;background:#86A6EA;transform:scaleX(0);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+  .fhalf:hover::before,.fhalf:focus-visible::before{transform:scaleX(1)}
+  .fhalf:hover,.fhalf:focus-visible{--fi-c:rgba(134,166,234,.6)}
+  #formules .fsplit:has(.fhalf:hover) .fhalf:not(:hover){opacity:.55}
+  .fhalf .ft{transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+  .fhalf:hover .ft,.fhalf:focus-visible .ft{transform:translateY(-5px)}
+  .fhalf .fgo i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .fhalf:hover .fgo i,.fhalf:focus-visible .fgo i{width:40px;transform:none}
+  #formules .fork .lg,#formules .fork .mk{transition:background .5s,color .5s,border-color .5s}
+  #formules:has(.fa:hover,.fa:focus-visible) .fork .lg.a,#formules:has(.fb:hover,.fb:focus-visible) .fork .lg.b{background:#86A6EA}
+  #formules:has(.fa:hover,.fa:focus-visible) .fork .mk.a,#formules:has(.fb:hover,.fb:focus-visible) .fork .mk.b{background:#86A6EA;border-color:#86A6EA;color:#F4EEE6}
+}
+@media (min-width:861px) and (prefers-reduced-motion:reduce){
+  .fhalf,.fhalf::before,.fhalf .ft,.fhalf .fgo i,#formules .fork .lg,#formules .fork .mk{transition:none !important}
+}
+
+/* ===================================================================== grand écran ≥ 1680 px */
+@media (min-width:1680px){
+  /* header */
+  .n1link{padding:11px 20px;font-size:16px}
+  /* footer */
+  #pied .wordmark{font-size:clamp(88px,17vw,276px)}
+
+  /* formules : un cran au-dessus du desktop, toujours réduites par rapport à la maquette 1920 */
+  #formules{background:linear-gradient(#EADFD2,#EADFD2) top / 100% 290px no-repeat,linear-gradient(90deg,#F4EEE6 50%,#3A2A22 50%)}
+  #formules .fsplit{max-width:1440px}
+  .fhalf{gap:16px;min-height:320px;padding:76px 64px}
+  .fhalf .fno{font-size:13px}
+  .fhalf .ft{font-size:60px}
+  .fhalf .fd{font-size:18px;max-width:440px}
+  .fhalf .fgo{gap:14px;padding:16px 26px 16px 30px;font-size:16px}
+  .fhalf .fgo i{width:24px}
+  .fhalf:hover .fgo i,.fhalf:focus-visible .fgo i{width:44px}
+  #formules{--fi:16px}
+  #formules .ou{width:72px;height:72px;margin:-36px 0 0 -36px;font-size:24px}
+  #formules .fhead{height:290px;padding-top:64px;gap:14px}
+  #formules .fkick{gap:16px;font-size:13px}
+  #formules .fkick::before,#formules .fkick::after{width:44px}
+  #formules .fhead h2{gap:18px;font-size:58px}
+  #formules .fhead .n2{font-size:128px;-webkit-text-stroke:1.6px #4F6EB8;transform:translateY(4px)}
+  #formules .fork{width:min(100%,1440px);height:56px}
+  #formules .fork .st{height:20px}
+  #formules .fork .br{top:20px}
+  #formules .fork .lg{top:20px;height:36px}
+  #formules .fork .dm{top:16px;width:8px;height:8px;margin-left:-4px}
+  #formules .fork .mk{bottom:-20px;width:40px;height:40px;margin-left:-20px;font-size:17px}
+
+  /* prestations : colonnes et carte */
+  .pb .hdb{gap:48px 112px;padding-bottom:52px}
+  .pbf{gap:16px;padding:56px 52px 64px}
+  .pbf .num b{font-size:190px}
+  .pbf .t{margin-top:32px;font-size:42px}
+  .pbf .d{font-size:19px;max-width:360px}
+  .pbf .inc{font-size:12.5px}
+  .pbf .go{font-size:14px}
+  .pbcard{padding:80px 88px 64px}
+  .pbcard .menu{max-width:920px;margin:52px auto 0}
+  .pbcard .gh{font-size:13px}
+  .pbcard .it .n{font-size:28px}
+  .pbcard .it .p{font-size:19px}
+  .pbcard .it .p small{font-size:14px}
+  .pbcard .it .ds{font-size:16px;max-width:700px}
+}
+
+/* ===================================================================== mobile ≤ 760 px */
+@media (max-width:760px){
+  /* le footer n'est pas dévoilé au scroll sur mobile (maquette 390 px) */
+  #pied{position:relative !important}
+  .grainy > main > section:last-of-type{box-shadow:none}
+  #pied .colh{margin:0 0 10px;font-size:11px}
+  #pied .wordmark{font-size:clamp(60px,22vw,96px);line-height:.85}
+  #pied .tag2{grid-column:1 / -1}
+
+  /* boutons pilule des maquettes desktop : pleine largeur et 54 px de haut quand ils portent l'action */
+  .cta{min-height:54px;box-sizing:border-box;justify-content:center}
+
+  /* ---- formules : les deux moitiés empilées, un trait, une pastille par formule */
+  /* !important : la maquette desktop force un fond uni sous 860 px */
+  #formules{background:linear-gradient(#EADFD2,#EADFD2) top / 100% 210px no-repeat,#F4EEE6 !important}
+  #formules .fhead{height:210px;padding:52px 20px 0;gap:12px}
+  #formules .fork,#formules .ou{display:none}
+  #formules .fkick{gap:10px;font-size:10.5px;letter-spacing:.2em}
+  #formules .fkick::before,#formules .fkick::after{width:24px}
+  #formules .fhead h2{gap:12px;font-size:30px}
+  #formules .fhead .n2{font-size:76px;-webkit-text-stroke:1.3px #4F6EB8;transform:translateY(3px)}
+  #formules .stem{display:block;position:absolute;left:50%;bottom:0;width:1px;height:40px;background:rgba(74,54,46,.45)}
+  #formules .stem::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:#4F6EB8;transform:rotate(45deg)}
+  #formules .fsplit{grid-template-columns:minmax(0,1fr)}
+  .fhalf,.fhalf + .fhalf{min-height:0;gap:12px;padding:0 24px 60px}
+  .fhalf + .fhalf{background:#3A2A22;padding-top:64px}
+  /* le grain de la maquette mobile couvre aussi la moitié sombre (une section à part dans la maquette) */
+  .fhalf + .fhalf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(/images/bg/texture-grain.webp);background-size:360px;background-repeat:repeat;mix-blend-mode:soft-light;opacity:var(--grain,.55)}
+  .fhalf::after{display:none}
+  .fhalf .fno{font-size:11px;letter-spacing:.2em}
+  .fhalf .ft{font-size:42px;line-height:1}
+  .fhalf .ft .u{white-space:nowrap}
+  .fhalf .fd{font-size:16px;max-width:320px}
+  .fhalf .fgo{margin-top:8px;gap:12px;min-height:50px;box-sizing:border-box;padding:0 22px 0 26px;font-size:15px}
+  .fhalf .fgo i{width:20px}
+  #formules .mk-m{display:flex;width:36px;height:36px;box-sizing:border-box;border-radius:50%;border:1.5px solid #86A6EA;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px}
+  #formules .fa .mk-m{position:relative;z-index:1;margin-top:-18px;background:#EADFD2}
+  #formules .ou-m{display:flex;position:absolute;z-index:2;left:50%;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:21px;color:#4A362E;pointer-events:none}
+
+  /* ---- prestations : colonnes empilées, des filets et aucune boîte */
+  .pb .hdb{display:flex;flex-direction:column;gap:12px;padding-bottom:26px}
+  .pb-cols{display:block}
+  .pbf{gap:8px;padding:28px 0 30px;border-bottom:1px solid rgba(244,238,230,.25)}
+  .pbf + .pbf{border-left:0}
+  .pbf::before,.pbf::after{display:none}
+  .pbf .num b{font-size:96px;-webkit-text-stroke:1px rgba(244,238,230,.5)}
+  .pbf .num .pic{margin-top:4px}
+  .pbf .t{margin-top:16px;font-size:29px}
+  .pbf .d{font-size:15.5px;line-height:1.45;max-width:none}
+  .pbf .inc{font-size:10.5px}
+  .pbf .go{margin-top:6px;padding-top:0;gap:10px;font-size:12px}
+
+  /* ---- la carte (.carte de la maquette mobile) */
+  .pbcard{border-radius:24px !important;padding:30px 20px 22px}
+  .pbcard .orn{gap:10px;margin:14px 0 6px}
+  .pbcard .orn i{width:40px}
+  .pbcard .orn b{width:6px;height:6px}
+  .pbcard .menu{margin:0 auto}
+  .pbcard .grp + .grp{margin-top:0}
+  .pbcard .gh{gap:10px;margin:22px 0 2px;font-size:10.5px;letter-spacing:.2em}
+  .pbcard .it{padding:10px 0}
+  .pbcard .it .l{gap:8px}
+  .pbcard .it .n{font-size:18px;line-height:1.2}
+  .pbcard .it .dots{min-width:16px;transform:translateY(-4px)}
+  .pbcard .it .p{font-size:14px}
+  .pbcard .it .p small{font-size:11px;opacity:.7;margin:0 2px}
+  .pbcard .it .ds{margin-top:3px;font-size:13px;line-height:1.45}
+  .pbcard .foot{align-items:stretch;gap:12px;margin-top:22px;padding-top:18px}
+  .pbcard .foot > p{text-align:center;font-size:13.5px !important}
+  .pbcard .foot .ctas{flex-direction:column;align-items:stretch;gap:4px}
+  .pbcard .foot .lnk{align-self:center;display:inline-flex;align-items:center;min-height:44px}
+
+  /* ---- pré-footer « L'invitation » : la carte crème empilée, le portrait au-dessus */
+  .pf3a{padding:56px 14px 64px}
+  .pf3a::after{width:640px;height:640px}
+  .pf3acard{grid-template-columns:minmax(0,1fr);gap:28px;padding:48px 24px 44px;box-shadow:inset 0 0 0 10px #F4EEE6,inset 0 0 0 11px rgba(46,33,27,.28),inset 0 0 0 14px #F4EEE6,inset 0 0 0 15px rgba(46,33,27,.16),0 30px 70px rgba(33,21,15,.22)}
+  .pf3acard .orn.tl,.pf3acard .orn.tr{top:20px}
+  .pf3acard .orn.bl,.pf3acard .orn.br{bottom:20px}
+  .pf3acard .orn.tl,.pf3acard .orn.bl{left:22px}
+  .pf3acard .orn.tr,.pf3acard .orn.br{right:22px}
+  .pf3apor{width:280px;height:280px}
+  .pf3apor .halo,.pf3apor .ph{inset:37px}
+  .pf3apor .halo{transform:translate(10px,9px)}
+  .pf3aseal{width:84px;height:84px;right:0;bottom:12px}
+  .pf3aseal i{font-size:17px}
+  .pf3aseal small{margin-bottom:3px;font-size:9px}
+  .pf3atx{align-items:center;text-align:center;gap:18px}
+  .pf3a h2{font-size:44px}
+  .pf3a .lead{font-size:16px}
+  .pf3asig{gap:12px}
+  .pf3asig span{font-size:19px}
+  .pf3asig b{font-size:52px}
+  .pf3asig svg{width:120px}
+  .pf3aplace{font-size:11.5px;line-height:1.6}
+  .pf3a .ctas{flex-direction:column;align-items:stretch;align-self:stretch;gap:4px}
+  .pf3a .cta{justify-content:center;padding:0 22px}
+  .pf3a .lnk{align-self:center;display:inline-flex;align-items:center;min-height:44px}
+}

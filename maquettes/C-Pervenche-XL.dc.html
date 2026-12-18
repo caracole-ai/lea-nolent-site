@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Architecte à Aix-en-Provence et Marseille, rénovation | Léa Nolent</title>
+<meta name="description" content="Rénovez votre maison ou votre appartement avec une architecte, à Aix-en-Provence et Marseille : conseil, plans, chantier. À la carte, dès 150 €. Devis gratuit.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A362E;text-decoration:none;transition:color .25s,background .25s}
+a:hover{color:#21150F}
+/* Grain : posé sur le fond de chaque section, toujours sous les textes et les photos */
+.grainy > section,.grainy > footer{isolation:isolate}
+/* Footer dévoilé au scroll : il reste fixé en bas, sous la page, qui glisse vers le haut pour le découvrir.
+   Seulement si la fenêtre est plus haute que le footer, sinon ses liens du haut seraient inatteignables. */
+@media (min-height: 880px){
+  #pied{position:sticky !important;bottom:0;z-index:0}
+  .grainy > section{position:relative;z-index:1}
+  .grainy > section:last-of-type{box-shadow:0 40px 70px -24px rgba(33,21,15,.5)}
+}
+.grainy > section{background-color:#EADFD2}
+.grainy > section::before,.grainy > footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(/_blob/9df2a91f3d50128b58d5c4293d3765e4);background-size:520px;background-repeat:repeat;mix-blend-mode:soft-light;opacity:var(--grain,.6)}
+.filigrane{background-image:url(/_blob/315a0139855b1c7c2b645c0f3b74a245);background-size:cover;background-position:center;mix-blend-mode:multiply;filter:grayscale(1) sepia(.55) contrast(.8)}
+.u{font-style:italic;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;transform:translate(0,0) rotate(0deg)}50%{border-radius:63% 37% 38% 62% / 55% 61% 39% 45%;transform:translate(26px,-20px) rotate(10deg)}}
+.blob{animation:morph 21s ease-in-out infinite}
+.blob.slow{animation-duration:29s;animation-direction:reverse}
+.cta{background:#4A362E;color:#F4EEE6;transition:background .25s}
+.cta:hover{background:#21150F;color:#F4EEE6}
+.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.band a{position:relative;display:block;aspect-ratio:1 / 1;min-width:0;overflow:hidden;border-radius:4px;transition:border-radius .45s}
+.band a img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.band a:hover{border-radius:32px}
+.band a:hover img{transform:scale(1.05)}
+.band a img{transition:transform .9s ease,filter .6s ease}
+.band:hover a:not(:hover) img{filter:saturate(.55) brightness(.92)}
+.pin{position:absolute;z-index:2;display:flex;align-items:center;pointer-events:none;transform:translate(-7px,-7px)}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-7px)}
+.pin .dot{position:relative;flex:none;width:14px;height:14px;border-radius:50%;background:#F4EEE6;box-shadow:0 0 0 3px rgba(74,54,46,.35),0 6px 16px rgba(33,21,15,.25);transform:scale(0);transition:transform .25s ease}
+.pin .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid #F4EEE6;opacity:0}
+.pin .line{flex:none;width:46px;height:1.5px;background:#F4EEE6;box-shadow:0 1px 4px rgba(33,21,15,.3);transform:scaleX(0);transform-origin:left center;transition:transform .2s ease}
+.pin.l .line{transform-origin:right center}
+.pin .txt{background:rgba(244,238,230,.94);backdrop-filter:blur(6px);color:#4A362E;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap;clip-path:inset(0 100% 0 0 round 999px);transition:clip-path .2s ease}
+.pin.l .txt{clip-path:inset(0 0 0 100% round 999px)}
+.band a:hover .pin .dot{transform:scale(1);transition:transform .55s cubic-bezier(.34,1.56,.64,1) var(--d)}
+.band a:hover .pin .dot::after{animation:ripple 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .2s) infinite}
+.band a:hover .pin .line{transform:scaleX(1);transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .18s)}
+.band a:hover .pin .txt{clip-path:inset(0 0 0 0 round 999px);transition:clip-path .65s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .38s)}
+@keyframes ripple{0%{transform:scale(.5);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+.band .cap{opacity:0;transform:translateY(8px);transition:opacity .35s .15s,transform .35s .15s}
+.band a:hover .cap,.band a:focus-visible .cap{opacity:1;transform:none}
+.row{transition:background .25s}
+.row:hover{background:rgba(74,54,46,.07)}
+input,textarea{font:inherit;color:#4A362E}
+@media (hover:none){.band .cap{opacity:1;transform:none}.pin .dot{transform:scale(1)}.pin .line{transform:scaleX(1)}.pin .txt{clip-path:inset(0 0 0 0 round 999px)}}
+@media (max-width:820px){.band{overflow-x:auto;height:440px}.band a{flex:0 0 74vw}.band a:hover{flex-grow:0}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.band a{transition:none}.band a:hover .pin .dot::after{animation:none}}
+.outline{color:#F4EEE6;-webkit-text-stroke:3px #86A6EA;paint-order:stroke fill}
+@keyframes kb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.1) translate(-1.5%,-1%)}}
+.kb{animation:kb 22s ease-in-out infinite alternate}
+.play{position:relative;width:128px;height:128px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#F4EEE6;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.play:hover{transform:scale(1.07)}
+.ring{position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(244,238,230,.85);animation:ring 3s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.ring.r2{animation-delay:1.5s}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+.pill{border:1px solid rgba(244,238,230,.5);border-radius:999px;padding:6px 14px;font-size:14px}
+.bio{grid-column:1;grid-row:2;justify-self:start;align-self:end;max-width:540px;display:flex;flex-direction:column;gap:14px}
+.bio-libre{text-shadow:0 1px 14px rgba(20,12,8,.45)}
+.q3grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:48px 56px}
+@media (max-width:900px){.q3grid{grid-template-columns:1fr;grid-template-rows:auto}.q3grid > *{justify-self:start !important}.bio{grid-column:auto !important;grid-row:auto !important}.q3quote{grid-column:auto !important;grid-row:auto !important;align-items:flex-start !important;text-align:left !important}}
+@media (prefers-reduced-motion:reduce){.kb,.ring{animation:none}}
+#contact .cta{display:inline-flex;align-items:center;gap:12px}
+#contact .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#contact .cta:hover .ar{transform:translateX(5px)}
+@keyframes kbArche{0%{transform:scale(1.02)}100%{transform:scale(1.12) translate(-2%,-1%)}}
+#contact .kbArche{animation:kbArche 20s ease-in-out infinite alternate}
+@keyframes spinArche{to{transform:rotate(360deg)}}
+#contact .spinArche{animation:spinArche 26s linear infinite}
+#contact .cline{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid rgba(74,54,46,.2);transition:padding .4s}
+#contact .cline:hover{padding-left:12px}
+#contact .cline .cic{width:44px;height:44px;border-radius:50%;background:#F4EEE6;display:flex;align-items:center;justify-content:center;flex:none;transition:background .35s}
+#contact .cline:hover .cic{background:#86A6EA}
+@media (prefers-reduced-motion:reduce){#contact .kbArche,#contact .spinArche{animation:none}}
+.tcard{position:relative;display:flex;flex-direction:column;gap:26px;padding:44px 42px 38px;border-radius:32px;background:#FBF7F2;box-shadow:0 20px 50px rgba(74,54,46,.08);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.tcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(74,54,46,.16)}
+.tcard .qm{font-size:96px;line-height:.6;height:40px;font-style:italic;color:#86A6EA}
+.tcard .who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(74,54,46,.15)}
+.tcard .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.tcard .tag{align-self:flex-start;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:7px 14px;border-radius:999px;background:#EADFD2}
+.tcard.dark{background:#4A362E;color:#F4EEE6;box-shadow:0 30px 60px rgba(74,54,46,.28)}
+.tcard.dark .who{border-top-color:rgba(244,238,230,.2)}
+.tcard.dark .tag{background:#5E4A40;color:#F4EEE6}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:center}
+@media (max-width:980px){.tgrid{grid-template-columns:1fr}}
+/* Footer — le grand logo (F1) */
+#pied a{color:#F4EEE6;text-decoration:none;transition:color .25s,opacity .25s}
+#pied a:hover{color:#86A6EA}
+#pied .colh{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+#pied .links{display:flex;flex-direction:column;gap:8px;font-size:17px}
+#pied .links a{display:inline-flex;align-items:center;gap:8px}
+#pied .links a .ar{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .links a:hover .ar{opacity:1;transform:none}
+#pied .wordmark{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(88px,17vw,276px);line-height:.82;letter-spacing:-0.045em;white-space:nowrap;font-variation-settings:"SOFT" 0,"opsz" 144}
+#pied .top{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(244,238,230,.5);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
+#pied .top:hover{background:#F4EEE6;border-color:#F4EEE6}
+#pied .top svg{stroke:#F4EEE6;transition:stroke .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .top:hover svg{stroke:#4A362E;transform:translateY(-3px)}
+#pied .tag2{grid-column:span 2}
+@media (max-width:700px){#pied .tag2{grid-column:auto}}
+/* Instagram — le fil (I1) */
+#instagram .igcta{display:inline-flex;align-items:center;gap:12px;background:#4A362E;color:#F4EEE6;transition:background .3s}
+#instagram .igcta:hover{background:#2E211B;color:#F4EEE6}
+#instagram .igcta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#instagram .igcta:hover .ar{transform:translate(3px,-3px)}
+#instagram .iglayout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:128px;align-items:center}
+@media (max-width:980px){#instagram .iglayout{grid-template-columns:1fr;gap:48px}}
+#instagram .igapp{background:#FFFDFB;border-radius:28px;box-shadow:0 40px 90px rgba(74,54,46,.16),0 2px 0 rgba(74,54,46,.04);overflow:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+#instagram .igapp:hover{transform:translateY(-6px);box-shadow:0 52px 110px rgba(74,54,46,.2),0 2px 0 rgba(74,54,46,.04)}
+#instagram .igbtn{display:flex;align-items:center;justify-content:center;flex:1;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:600;transition:background .25s}
+#instagram .igbtn.main{background:#4A362E;color:#F4EEE6}
+#instagram .igbtn.main:hover{background:#2E211B;color:#F4EEE6}
+#instagram .igbtn.sec{background:#EFE6DC;color:#4A362E}
+#instagram .igbtn.sec:hover{background:#E4D6C8}
+#instagram .ighl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#4A362E}
+#instagram .ighl .ighring{width:64px;height:64px;border-radius:50%;padding:3px;border:1.5px solid #D9C8B8;box-sizing:border-box;transition:border-color .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#instagram .ighl .ighring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#instagram .ighl:hover .ighring{border-color:#86A6EA;transform:scale(1.06)}
+#instagram .iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#instagram .igcell{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#EADFD2}
+#instagram .igcell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#instagram .igcell .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(46,33,27,.5);color:#F4EEE6;font-size:14px;font-weight:600;opacity:0;transition:opacity .35s}
+#instagram .igcell:hover img{transform:scale(1.06)}
+#instagram .igcell:hover .ov{opacity:1}
+#instagram .igtab{display:flex;align-items:center;justify-content:center;flex:1;padding:12px 0;color:#A8968A;border-top:1.5px solid transparent;margin-top:-1px}
+#instagram .igtab.on{color:#2E211B;border-top-color:#2E211B}
+/* Nav — la capsule (N1) */
+.n1link{position:relative;display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-size:16px;font-weight:500;transition:background .3s,color .3s}
+.n1link:hover{background:#F4EEE6;color:#21150F}
+.n1link.on{background:#EADFD2}
+.n1link.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#86A6EA}
+.n1tel{width:44px;height:44px;border-radius:50%;border:1.5px solid #E2D6C8;display:inline-flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.n1tel:hover{border-color:#4A362E;background:#F4EEE6}
+.n1cta{display:inline-flex;align-items:center;gap:10px;background:#4A362E;color:#F4EEE6;transition:background .3s}
+.n1cta:hover{background:#21150F;color:#F4EEE6}
+.n1cta .ar{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:13px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.n1cta:hover .ar{transform:rotate(-45deg)}
+@media (max-width:1100px){.n1nav{display:none}}
+/* Typo T1 : titres en Fraunces, texte en Instrument Sans */
+.ttl{font-family:'Fraunces',Georgia,serif !important;font-weight:380 !important;font-stretch:normal !important;letter-spacing:-0.03em !important;font-variation-settings:"SOFT" 60,"opsz" 144}
+.tcard .qm{font-family:'Fraunces',Georgia,serif}
+/* H3 · titre centré, trois arches qui montent et flottent */
+@keyframes h3float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes h3up{from{opacity:0;transform:translateY(120px) rotate(var(--r,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.h3a{animation:h3up 1.4s cubic-bezier(.2,.7,.2,1) both,h3float 9s ease-in-out 1.4s infinite}
+.h3a.b{animation-delay:.25s,1.65s;animation-duration:1.4s,11s}
+.h3a.c{animation-delay:.45s,1.85s;animation-duration:1.4s,10s}
+.h3a.d{animation-delay:.6s,2s;animation-duration:1.4s,12s}
+.h3a.e{animation-delay:.75s,2.15s;animation-duration:1.4s,9.5s}
+.h3a img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.h3a:hover img{transform:scale(1.06)}
+@keyframes h3draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.h3ul{stroke-dasharray:420;animation:h3draw 1.6s cubic-bezier(.6,0,.2,1) .9s both}
+.h3trust{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.h3trust svg{color:#86A6EA}
+@media (prefers-reduced-motion:reduce){.h3a,.h3ul,#accueil .h3r{animation:none}}
+@keyframes h3rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#accueil .h3r{animation:h3rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+#accueil .h3d1{animation-delay:.15s}#accueil .h3d2{animation-delay:.3s}#accueil .h3d3{animation-delay:.45s}#accueil .h3d4{animation-delay:.6s}
+#accueil .cta{display:inline-flex;align-items:center;gap:12px}
+#accueil .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#accueil .cta:hover .ar{transform:translateX(5px)}
+#accueil .lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+/* P1 · trois formules en arches (reprend la planche du PDF), carte à la carte dessous */
+.p1f{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:96px 40px 56px;border-radius:999px 999px 28px 28px;border:1.5px dashed rgba(244,238,230,.45);color:#F4EEE6;transition:transform .9s cubic-bezier(.2,.7,.2,1),border-color .6s,box-shadow .9s,opacity .6s,filter .6s;transition-delay:0s,.25s,0s,0s,0s}
+.p1f > *{position:relative;z-index:2}
+/* la crème monte dans l'arche comme une lumière du matin */
+.p1f::before{content:"";position:absolute;inset:-2px;z-index:0;background:radial-gradient(120% 70% at 50% 0%,#FBF7F2 0%,#F4EEE6 55%,#EBDCCB 100%);transform:translateY(101%);border-radius:inherit;transition:transform .95s cubic-bezier(.7,0,.2,1)}
+/* reflet qui traverse l'arche une fois remplie */
+.p1f::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 62%);transform:translateX(-130%);transition:transform 0s}
+.p1f:hover{transform:translateY(-14px);border-color:transparent;box-shadow:0 40px 80px rgba(20,12,8,.35),0 0 0 1px rgba(134,166,234,.25)}
+.p1f:hover::before{transform:translateY(0)}
+.p1f:hover::after{transform:translateX(130%);transition:transform 1.3s cubic-bezier(.4,0,.2,1) .55s}
+/* les deux autres arches s'effacent doucement */
+#prestations div:has(> .p1f:hover) > .p1f:not(:hover){opacity:.5;filter:saturate(.7);transform:scale(.98)}
+.p1f .ic{width:96px;height:96px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;color:#86A6EA;box-shadow:0 0 0 0 rgba(134,166,234,0);transition:transform 1s cubic-bezier(.34,1.56,.64,1),color .5s .2s,box-shadow .9s .25s}
+.p1f:hover .ic{transform:translateY(-4px) rotate(-18deg) scale(1.08);color:#86A6EA;box-shadow:0 0 0 12px rgba(134,166,234,.14),0 0 0 26px rgba(134,166,234,.07)}
+.p1f .t{font-family:'Fraunces',Georgia,serif;font-size:38px;line-height:1.05;font-variation-settings:"SOFT" 60,"opsz" 144;transition:color .5s .2s}
+.p1f .t em{color:#86A6EA;background:linear-gradient(currentColor,currentColor) 50% 100% / 0 1.5px no-repeat;padding-bottom:2px;transition:color .5s .2s,background-size .7s cubic-bezier(.2,.7,.2,1) .45s}
+.p1f:hover .t{color:#4A362E}
+.p1f:hover .t em{color:#86A6EA;background-size:100% 1.5px}
+.p1f .d{font-size:18px;opacity:.85;max-width:280px;transition:color .5s .2s}
+.p1f:hover .d{color:#4A362E}
+.p1f .go{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#4A362E;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.p1f:hover .go{opacity:1;transform:none;transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){.p1f,.p1f::before,.p1f::after,.p1f .ic,.p1f .go{transition:none}}
+.p1card{background:#F7F1EA;color:#4A362E;border-radius:44px;padding:80px 88px}
+/* Grand écran : l'en-tête de la carte à gauche, le détail à droite */
+.p1xl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:104px;align-items:start}
+.p1side{position:sticky;top:140px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.p1card .grp + .grp{margin-top:28px}
+.p1card .gh{margin:0 0 6px;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.p1card .rule{flex:1;height:1px;background:rgba(134,166,234,.3)}
+.p1it{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:14px 12px;margin:0 -12px;border-radius:16px;transition:background .3s}
+.p1it:hover{background:#EFE4D8}
+.p1it .n{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.15;font-variation-settings:"SOFT" 60}
+.p1it .p{font-weight:700;font-size:17px;white-space:nowrap;align-self:baseline}
+.p1it .p small,.p1it .p small{font-size:13px;font-weight:500}
+.p1it .ds{grid-column:1 / -1;font-size:16px;opacity:.75;max-width:720px}
+#prestations .cta{display:inline-flex;align-items:center;gap:12px}
+#prestations .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#prestations .cta:hover .ar{transform:translateX(5px)}
+#prestations .lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+#prestations .lnk:hover{color:#21150F}
+/* Les visuels passent au-dessus du grain du fond (le grain est en z-index 5) */
+.band a{z-index:6}
+.tcard .who img{position:relative;z-index:6}
+#instagram .igapp{position:relative;z-index:6}
+/* Pervenche : les mots en italique des titres passent au bleu du flyer */
+.ttl .u:not([style*="color"]){color:#86A6EA}
+#accueil h1 > span[style*="italic"]{color:#4F6EB8}
+#apropos .ttl .u:not([style*="color"]),#prestations .ttl .u:not([style*="color"]),#pied .u:not([style*="color"]){color:#86A6EA}
+
+/* B · Colonnes éditoriales et carte de restaurant : des filets, aucune boîte */
+.pb .hdb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px 112px;align-items:end;padding-bottom:52px;border-bottom:1px solid rgba(244,238,230,.3)}
+.pb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbf{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:16px;padding:56px 52px 64px;color:#F4EEE6}
+.pbf + .pbf{border-left:1px solid rgba(244,238,230,.25)}
+.pbf > *{position:relative;z-index:2}
+.pbf::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;z-index:3;background:#86A6EA;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.pbf::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(244,238,230,.05);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.pbf:hover{color:#F4EEE6}
+.pbf:hover::before{transform:scaleX(1)}
+.pbf:hover::after{transform:scaleY(1)}
+.pb-cols:has(.pbf:hover) .pbf:not(:hover){opacity:.55;transition:opacity .4s}
+.pbf .num{display:flex;justify-content:space-between;align-items:flex-start}
+.pbf .num b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:190px;line-height:.78;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(244,238,230,.5);transition:color .6s,-webkit-text-stroke-color .6s,transform .8s cubic-bezier(.34,1.56,.64,1)}
+.pbf:hover .num b{color:#86A6EA;-webkit-text-stroke-color:#86A6EA;transform:translateY(-6px)}
+.pbf .num .pic{color:#86A6EA;margin-top:6px}
+.pbf .t{margin-top:32px;font-family:'Fraunces',Georgia,serif;font-size:42px;line-height:1.04;font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.02em}
+.pbf .t em{color:#86A6EA}
+.pbf .d{font-size:19px;opacity:.85;max-width:360px}
+.pbf .inc{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.pbf .go{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pbf .go i{position:relative;display:block;width:30px;height:1.5px;background:currentColor;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.pbf .go i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+.pbf:hover .go i{width:64px}
+.pbcard{background:#F7F1EA;color:#4A362E;padding:80px 88px 64px}
+.pbcard .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:#86A6EA;margin:18px 0 0}
+.pbcard .orn i{display:block;width:56px;height:1px;background:currentColor}
+.pbcard .orn b{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.pbcard .menu{max-width:920px;margin:52px auto 0}
+.pbcard .grp + .grp{margin-top:36px}
+.pbcard .gh{display:flex;align-items:center;gap:14px;margin:0 0 8px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.pbcard .gh::before,.pbcard .gh::after{content:"";flex:1;height:1px;background:rgba(134,166,234,.4)}
+.pbcard .it{display:block;padding:14px 0;color:#4A362E}
+.pbcard .it .l{display:flex;align-items:last baseline;gap:10px}
+.pbcard .it .n{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.15;font-variation-settings:"SOFT" 60}
+.pbcard .it .dots{flex:1;min-width:24px;border-bottom:2px dotted rgba(74,54,46,.35);transform:translateY(-5px);transition:border-color .3s}
+.pbcard .it .p{font-weight:700;font-size:19px;white-space:nowrap}
+.pbcard .it .p small{font-size:14px;font-weight:500}
+.pbcard .it .ds{display:block;margin-top:4px;font-size:16px;line-height:1.5;font-style:italic;opacity:.72;max-width:700px}
+.pbcard .it:hover .dots{border-bottom-color:#86A6EA;border-bottom-style:solid}
+.pbcard .it:hover .n .u{color:#86A6EA}
+.pbcard .foot{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(74,54,46,.16)}
+.pbcard .foot .ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px}
+@media (prefers-reduced-motion:reduce){#prestations *,#prestations *::before,#prestations *::after{transition:none !important;animation:none !important}}
+
+/* Deux façons de rénover : la barre pleine largeur en deux moitiés */
+#formules .fsplit{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fhalf{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;min-height:420px;box-sizing:border-box;padding:104px 96px;color:#4A362E}
+.fhalf + .fhalf{color:#F4EEE6}
+.fhalf::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(74,54,46,.06);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.fhalf + .fhalf::after{background:rgba(244,238,230,.06)}
+.fhalf:hover{color:#4A362E}.fhalf + .fhalf:hover{color:#F4EEE6}
+.fhalf:hover::after,.fhalf:focus-visible::after{transform:scaleY(1)}
+.fhalf .fno{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.fhalf + .fhalf .fno{color:#86A6EA}
+.fhalf .ft{display:block;font-size:80px;line-height:.98}
+.fhalf .ft .u{color:#4A362E;text-decoration-color:#86A6EA}
+.fhalf + .fhalf .ft .u{color:#86A6EA}
+.fhalf .fd{font-size:20px;line-height:1.5;max-width:520px}
+.fhalf .fgo{margin-top:auto;display:inline-flex;align-items:center;gap:16px;padding:19px 30px 19px 36px;border-radius:999px;background:#4A362E;color:#F4EEE6;font-size:18px;font-weight:600;transition:background .25s}
+.fhalf + .fhalf .fgo{background:#F4EEE6;color:#3A2A22}
+.fhalf:hover .fgo{background:#21150F}
+.fhalf + .fhalf:hover .fgo{background:#FFFFFF}
+.fhalf .fgo i{position:relative;display:block;width:24px;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.fhalf .fgo i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.fhalf:hover .fgo i{transform:translateX(6px)}
+#formules .ou{position:absolute;z-index:2;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:30px;color:#4A362E;pointer-events:none}
+/* En-tête des deux formules : le titre, puis une fourche qui descend vers chacune des deux moitiés */
+#formules .fhead{position:relative;z-index:3;height:370px;box-sizing:border-box;padding-top:88px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#formules .fkick{margin:0;display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#4A362E}
+#formules .fkick::before,#formules .fkick::after{content:"";width:44px;height:1px;background:currentColor;opacity:.5}
+#formules .fhead h2{margin:0;display:flex;align-items:center;justify-content:center;gap:22px;font-size:76px;line-height:1;letter-spacing:-0.03em}
+#formules .fhead .n2{font-family:'Fraunces',Georgia,serif;font-style:normal;font-weight:400;font-size:168px;line-height:.72;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.8px #4F6EB8;transform:translateY(5px)}
+#formules .fhead .ft2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+#formules .fork{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+#formules .fork i{position:absolute;display:block;background:rgba(74,54,46,.45)}
+#formules .fork .st{left:50%;top:0;width:1px;height:24px}
+#formules .fork .br{left:25%;right:25%;top:24px;height:1px}
+#formules .fork .lg{top:24px;width:1px;height:46px}
+#formules .fork .lg.a{left:25%}#formules .fork .lg.b{left:75%}
+#formules .fork .dm{left:50%;top:19px;width:10px;height:10px;margin-left:-5px;background:#4F6EB8;transform:rotate(45deg)}
+#formules .fork .mk{position:absolute;bottom:-25px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:21px;color:#4A362E}
+#formules .fork .mk.a{left:25%}#formules .fork .mk.b{left:75%}
+/* Artisans : une ligne, un lien vers leur page */
+#artisans .acta{display:inline-flex;align-items:center;gap:12px}
+#artisans .acta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#artisans .acta:hover .ar{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.fhalf::after,.fhalf .fgo i,#artisans .acta .ar{transition:none !important}}
+/* Méthode · l'escalier (proposition 3 validée) : chaque étape est une marche, dessinée en coupe comme sur un plan */
+.m3{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.m3 li{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 26px 34px;border-top:2px solid #4A362E;border-left:1px solid rgba(74,54,46,.35);transition:background .5s}
+.m3 li:first-child{border-left:0}
+.m3 li:hover{background:rgba(74,54,46,.04)}
+.m3 li:nth-child(1){min-height:250px}.m3 li:nth-child(2){min-height:310px}.m3 li:nth-child(3){min-height:370px}.m3 li:nth-child(4){min-height:430px}.m3 li:nth-child(5){min-height:490px}
+.m3 .no{font-family:'Fraunces',Georgia,serif;font-size:64px;line-height:.8;font-weight:400;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.3px #4F6EB8}
+.m3 h3{margin:6px 0 0;font-size:34px;line-height:1}
+.m3 .pr{margin:0;font-size:16px;line-height:1.45}
+.m3 .lv{margin:auto 0 0;font-size:14px;line-height:1.45;font-style:italic;opacity:.85}
+.m3 .ground{height:2px;background:#4A362E}
+@media (max-width:900px){.m3{grid-template-columns:minmax(0,1fr)}.m3 li{min-height:0 !important;border-left:0}}
+.m3 .lv .lk{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-style:normal;color:#4F6EB8}
+</style>
+</helmet>
+<div class="grainy" style="--grain: {{grain}}; position: relative; background: #EADFD2; color: #4A362E; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip">
+
+  <!-- HEADER blanc collant -->
+  <header style="position: sticky; top: 0; z-index: 20; height: 112px; box-sizing: border-box; padding: 16px 64px 0; pointer-events: none">
+    <div style="max-width: 1440px; height: 80px; box-sizing: border-box; margin: 0 auto; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #FFFFFF; border-radius: 999px; box-shadow: 0 18px 40px rgba(74,54,46,.12), 0 1px 0 rgba(74,54,46,.06); pointer-events: auto">
+      <a href="#accueil" aria-label="Léa Nolent Architecture, accueil" style="display: flex; flex-direction: column; align-items: center; line-height: 1.05; border: 1.5px solid #4A362E; border-radius: 999px; padding: 7px 24px; flex: none">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px">Léa Nolent</span>
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 15px">Architecture</span>
+      </a>
+      <nav class="n1nav" aria-label="Navigation principale" style="display: flex; gap: 2px">
+        <a class="n1link on" href="#apropos">Qui suis-je</a>
+        <a class="n1link" href="Page-Projets.dc.html">Réalisations</a>
+        <a class="n1link" href="#methode">Méthode</a>
+        <a class="n1link" href="#prestations">Prestations</a>
+        <a class="n1link" href="#temoignages">Témoignages</a>
+        <a class="n1link" href="#contact">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <a class="n1tel" href="tel:+33635513889" aria-label="Appeler le 06 35 51 38 89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+        <a class="n1cta" href="#contact" style="padding: 11px 12px 11px 26px; border-radius: 999px; font-weight: 600; font-size: 16px">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO H3 · Les trois arches : du croquis à la réalisation, en un regard -->
+  <section id="accueil" style="position: relative; overflow: hidden; margin-top: -112px; height: 1196px; box-sizing: border-box; padding: 176px 64px 0">
+    <!-- image en filigrane en fond du hero -->
+    <div class="filigrane" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; opacity: 0.3; pointer-events: none; background-image: url(&quot;/_blob/3a837e9162cc973bdd8e947699523f7a&quot;); filter: grayscale(1) sepia(.55) contrast(.6) brightness(1.06)"></div>
+    <!-- voile doux derrière le texte : garde 7:1 de contraste sur l’image -->
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 893px 465px at 50% 434px, rgba(234,223,210,.7) 0%, rgba(234,223,210,.6) 60%, rgba(234,223,210,0) 100%)"></div>
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+      <p class="h3r" style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600"><span aria-hidden="true" style="width: 36px; height: 1px; background: #4A362E"></span>Architecte à Aix et Marseille · auto-rénovation accompagnée<span aria-hidden="true" style="width: 36px; height: 1px; background: #4A362E"></span></p>
+      <h1 class="ttl h3r h3d1" style="margin: 0; font-size: 96px; line-height: 1">Votre rénovation<br>avec une architecte à vos côtés.</h1>
+      <p class="h3r h3d2" style="margin: 0; max-width: 680px; font-size: 21px">Et si vous pouviez rénover votre logement vous-même, <br>sans être livré à vous-même&nbsp;? <br>Je vous aide à concevoir, préparer et réaliser, à votre rythme.</p>
+      <div class="h3r h3d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 28px">
+        <a class="cta" href="#contact" style="padding: 20px 34px; border-radius: 999px; font-weight: 600; font-size: 18px">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+        <a class="lnk" href="#projets">Voir les réalisations</a>
+      </div>
+      <div class="h3r h3d4" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px">
+        <span class="h3trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Architecte inscrite à l’Ordre</span></span>
+        <span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: #86A6EA"></span>
+        <span class="h3trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Aix · Marseille · Les Pennes-Mirabeau</span></span>
+        <span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: #86A6EA"></span>
+        <span class="h3trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>1<sup style="font-size: .7em; line-height: 0">er</sup> rdv découverte · devis gratuit</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUI SUIS-JE : plein cadre -->
+  <section id="apropos" style="position: relative; min-height: 1080px; background: #2E211B; color: #F4EEE6; overflow: hidden">
+  <!-- Photo plein cadre qui respire lentement, sous un voile cacao -->
+  <img class="kb" src="/_blob/98f93928e0e0bbd9dddbd8bfae68b2fc" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 88%">
+  <span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(40,27,21,.55)"></span>
+
+  <div class="q3grid" style="position: relative; z-index: 2; max-width: 1568px; min-height: 1080px; margin: 0 auto; padding: 140px 64px; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 26px; max-width: 920px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: #86A6EA"><span aria-hidden="true" style="width: 44px; height: 1px; background: #86A6EA"></span>Qui suis-je&nbsp;?</h2>
+      <p class="ttl" style="margin: 0; font-weight: 500; font-size: 92px; line-height: .94; letter-spacing: -0.04em; font-stretch: 88%">Je suis Léa, architecte depuis 7 ans.<br>Je vous aide à rénover <span class="u" style="color: rgb(134, 166, 234); white-space: nowrap">vous-même</span>.</p>
+    </div>
+
+    
+
+    <div class="bio bio-libre">
+        <span aria-hidden="true" style="width: 44px; height: 2px; background: #86A6EA"></span>
+        <p style="margin: 0; font-size: 22px; line-height: 1.5"><strong>Architecte inscrite à l’Ordre</strong>, <br>j’accompagne les particuliers qui souhaitent prendre en main leur rénovation.</p>
+        <p style="margin: 0; font-size: 18px; opacity: .85">Concevoir un projet cohérent, comprendre le chantier, choisir les bons matériaux, réaliser les travaux à votre portée&nbsp;: je vous donne les clés.</p>
+        <span style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><span class="pill">méthode</span><span class="pill">confiance</span><span class="pill">fierté</span></span>
+      </div>
+    <div class="q3quote" style="grid-column: 2; grid-row: 2; justify-self: end; align-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 18px; max-width: 460px; text-align: right; text-shadow: 0 1px 14px rgba(20,12,8,.45)">
+      <span aria-hidden="true" style="width: 44px; height: 2px; background: #86A6EA"></span>
+      <p class="ttl" style="margin: 0; font-size: clamp(26px, 2.4vw, 44px); line-height: 1.2; font-style: italic; letter-spacing: -0.02em">Votre rénovation, <br>votre rythme, <br>votre projet.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- DEUX FAÇONS DE RÉNOVER : une barre pleine largeur en deux moitiés -->
+  <section id="formules" aria-labelledby="formules-titre" style="position: relative; padding: 0; background: linear-gradient(#EADFD2, #EADFD2) top / 100% 370px no-repeat, linear-gradient(90deg, #F4EEE6 50%, #3A2A22 50%)">
+    <div class="fhead">
+      <p class="fkick">Pour travailler ensemble</p>
+      <h2 id="formules-titre" class="ttl"><span class="n2">2</span> <span class="ft2"><span>formules,</span> <span class="u" style="color: #4F6EB8">selon vos besoins</span></span></h2>
+      <div class="fork" aria-hidden="true"><i class="st"></i><i class="br"></i><i class="lg a"></i><i class="lg b"></i><i class="dm"></i><span class="mk a">1</span><span class="mk b">2</span></div>
+    </div>
+    <div class="fsplit">
+      <a class="fhalf" href="#prestations">
+        <span class="fno">Vous faites, je vous guide</span>
+        <span class="ttl ft">Mettre la main <span class="u">à la patte</span></span>
+        <span class="fd">Vous réalisez vous-même les travaux à votre portée, je vous accompagne à chaque étape.</span>
+        <span class="fgo">Découvrir <i aria-hidden="true"></i></span>
+      </a>
+      <a class="fhalf" href="#prestations">
+        <span class="fno">Je m’occupe de l’essentiel</span>
+        <span class="ttl ft">Clé <span class="u">en main</span></span>
+        <span class="fd">Je conçois votre projet et je suis les entreprises sur le chantier, jusqu’à la remise des clés.</span>
+        <span class="fgo">Découvrir <i aria-hidden="true"></i></span>
+      </a>
+      <span class="ou" aria-hidden="true">ou</span>
+    </div>
+  </section>
+
+  <!-- ARTISANS : une seule ligne, un lien vers leur page -->
+  <section id="artisans" style="position: relative; padding: 40px 64px; background: #DDB7B1">
+    <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 56px">
+      <div style="display: flex; align-items: center; gap: 24px">
+        <span aria-hidden="true" style="flex: none; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid #4A362E; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.4 8.4a2.1 2.1 0 0 1-3-3L12 9"></path><path d="m18 15 4-4"></path><path d="m21.5 11.5-1.9-1.9A2 2 0 0 1 19 8.2V7l-2.3-2.3a6 6 0 0 0-4.2-1.7H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9"></path></svg></span>
+        <h2 class="ttl" style="margin: 0; font-weight: 500; font-size: 38px; line-height: 1.1">Vous êtes <span class="u" style="color: #4A362E; text-decoration-color: #4A362E">artisan</span> et souhaitez me contacter&nbsp;?</h2>
+      </div>
+      <a class="cta acta" href="Page-Contact.dc.html" style="padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">Contact artisans <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- PROJETS : bandeau qui s'ouvre au survol -->
+  <section id="projets" style="position: relative; padding: 140px 64px">
+    <div style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); gap: 72px; align-items: start">
+      <div style="position: sticky; top: 150px; display: flex; flex-direction: column; gap: 28px">
+        <h2 class="ttl" style="margin: 0; font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.03em; font-stretch: 88%">Les dernières<br><span class="u">réalisations</span></h2>
+        <span aria-hidden="true" style="width: 44px; height: 2px; background: #86A6EA"></span>
+        <p style="margin: 0; max-width: 340px; opacity: .8">Survolez une image pour découvrir les détails de chaque projet.</p>
+        <a class="lnk" href="Page-Projets.dc.html" style="margin-bottom: 10px; font-size: 19px; font-weight: 600; border-bottom: 1.5px solid currentColor; padding-bottom: 2px">Voir tous les projets <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="band">
+        <a href="Page-Projet-NuitPrat.dc.html"><img src="/_blob/e9b62a17f68e7b778bded3087d66bc8c" alt="Chambre aux tons sable avec niches lumineuses"><span class="pin l" aria-hidden="true" style="left: 78.7%; top: 53.7%; --d: 0.3s"><span class="dot"></span><span class="line"></span><span class="txt">niches intégrées</span></span><span class="pin" aria-hidden="true" style="left: 16.3%; top: 28.1%; --d: 0.42s"><span class="dot"></span><span class="line"></span><span class="txt">grand placard sur mesure</span></span><span class="cap" style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 2px; background: #F4EEE6; border-radius: 18px; padding: 14px 18px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600">vue 3D · chambre</span><span style="font-size: 18px">Espace nuit &amp; <span class="u">coin lecture</span></span></span></a>
+        <a href="Page-Projet-HouseVT.dc.html"><img src="/_blob/315a0139855b1c7c2b645c0f3b74a245" alt="Salon avec cheminée mise en valeur"><span class="pin" aria-hidden="true" style="left: 50%; top: 8%; --d: 0.3s"><span class="dot"></span><span class="line"></span><span class="txt">poutres apparentes</span></span><span class="pin" aria-hidden="true" style="left: 41%; top: 31%; --d: 0.42s"><span class="dot"></span><span class="line"></span><span class="txt">appliques murales</span></span><span class="pin l" aria-hidden="true" style="left: 68%; top: 60%; --d: 0.54s"><span class="dot"></span><span class="line"></span><span class="txt">cheminée mise en valeur</span></span><span class="cap" style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 2px; background: #F4EEE6; border-radius: 18px; padding: 14px 18px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600">aix · cheminée et coin télé</span><span style="font-size: 18px"><span class="u">Cheminée</span> à valoriser</span></span></a>
+        <a href="Page-Projets.dc.html"><img src="/_blob/fe3e63d0f36fd032876b6411b49a4d46" alt="Plan de travail sous verrière avec tabourets rouges"><span class="pin" aria-hidden="true" style="left: 50%; top: 9%; --d: 0.3s"><span class="dot"></span><span class="line"></span><span class="txt">puits de lumière</span></span><span class="pin l" aria-hidden="true" style="left: 60%; top: 50%; --d: 0.42s"><span class="dot"></span><span class="line"></span><span class="txt">maquette d’étude</span></span><span class="pin" aria-hidden="true" style="left: 34%; top: 76%; --d: 0.54s"><span class="dot"></span><span class="line"></span><span class="txt">tabourets rouges</span></span><span class="cap" style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 2px; background: #F4EEE6; border-radius: 18px; padding: 14px 18px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600">milan · loft étudiant</span><span style="font-size: 18px">Loft à <span class="u">Milan</span></span></span></a>
+        <a href="Page-Projet-Studio33.dc.html"><img src="/_blob/3a837e9162cc973bdd8e947699523f7a" alt="Séjour coloré avec banquette et verrière"><span class="pin" aria-hidden="true" style="left: 40%; top: 18%; --d: 0.3s"><span class="dot"></span><span class="line"></span><span class="txt">mur de cadres</span></span><span class="pin l" aria-hidden="true" style="left: 86%; top: 46%; --d: 0.42s"><span class="dot"></span><span class="line"></span><span class="txt">verrière</span></span><span class="pin" aria-hidden="true" style="left: 38%; top: 60%; --d: 0.54s"><span class="dot"></span><span class="line"></span><span class="txt">banquette</span></span><span class="cap" style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 2px; background: #F4EEE6; border-radius: 18px; padding: 14px 18px"><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600">[lieu] · studio</span><span style="font-size: 18px">Un petit espace à <span class="u">(re)penser</span></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE : l'escalier — cinq marches qui montent, en coupe (proposition 3 validée ; l'ancien « chemin » est archivé sur le canvas) -->
+  <section id="methode" style="position: relative; background: #F4EEE6; padding: 110px 32px">
+    <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 64px">
+        <h2 class="ttl" style="margin: 0; max-width: 760px; font-size: 76px; line-height: .98"><span class="u">Comment</span> je vous accompagne dans votre auto-rénovation&nbsp;?</h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 340px">
+          <p style="margin: 0">Cinq étapes, un livrable concret à chacune.</p>
+          <a class="cta" href="#contact" style="padding: 15px 24px; border-radius: 999px; font-weight: 600">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div>
+        <ol class="m3">
+        <li>
+          <span class="no" aria-hidden="true">01</span>
+          <h3 class="ttl">Analyser</h3>
+          <p class="pr">On pose le cadre&nbsp;: projet, logement, budget.</p>
+          <p class="lv"><span class="lk">Livrable</span>Fiche de cadrage et travaux classés par priorité.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">02</span>
+          <h3 class="ttl">Concevoir</h3>
+          <p class="pr">La bonne solution, avant d’acheter ou de démolir.</p>
+          <p class="lv"><span class="lk">Livrable</span>Dossier de conception, à la mesure du projet.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">03</span>
+          <h3 class="ttl">Préparer</h3>
+          <p class="pr">Anticiper pour éviter les erreurs coûteuses.</p>
+          <p class="lv"><span class="lk">Livrable</span>Planning, liste d’achats, caractéristiques techniques.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">04</span>
+          <h3 class="ttl">Réaliser</h3>
+          <p class="pr">Faire, apprendre, demander de l’aide au bon moment.</p>
+          <p class="lv"><span class="lk">Livrable</span>Compte rendu après chaque visite.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">05</span>
+          <h3 class="ttl">Finaliser</h3>
+          <p class="pr">Vérifier, et être fier du résultat.</p>
+          <p class="lv"><span class="lk">Livrable</span>Bilan du projet et recommandations pour la suite.</p>
+        </li>
+        </ol>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATIONS · proposition 2 : colonnes & carte -->
+<section id="prestations" class="pb" style="position: relative; overflow: hidden; background: #3A2A22; color: #F4EEE6; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.6; padding: 150px 64px">
+    <div style="position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+      <div class="hdb">
+        <div>
+          <p style="margin: 0 0 18px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: #86A6EA">Trois façons de vous accompagner</p>
+          <h2 class="ttl" style="margin: 0; font-size: 128px; line-height: .92">Les <span class="u" style="color: #86A6EA">prestations</span></h2>
+        </div>
+        <p style="margin: 0 0 10px; font-size: 22px; line-height: 1.5; opacity: .85">Choisissez l’accompagnement dont vous avez besoin, au moment où vous en avez besoin. Devis gratuit.</p>
+      </div>
+      <div class="pb-cols">
+        <a class="pbf" href="Page-Presta-Workshop.dc.html">
+          <span class="num"><b>01</b><span class="pic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg></span></span>
+          <span class="t">Le coaching<br><em>rénovation</em></span>
+          <span class="d">Comprendre et développer son projet</span>
+          <span class="inc">Visite avant achat · workshop</span>
+          <span class="go">Découvrir <i aria-hidden="true"></i></span>
+        </a>
+        <a class="pbf" href="Page-Presta-DossierConception.dc.html">
+          <span class="num"><b>02</b><span class="pic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M5.1 8l13.8 8M5.1 16L18.9 8"></path></svg></span></span>
+          <span class="t">Le dossier de<br><em>conception</em></span>
+          <span class="d">Savoir exactement quoi faire et comment</span>
+          <span class="inc">Dossier de conception · dépôts administratifs</span>
+          <span class="go">Découvrir <i aria-hidden="true"></i></span>
+        </a>
+        <a class="pbf" href="Page-Presta-AccompagnementChantier.dc.html">
+          <span class="num"><b>03</b><span class="pic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></span></span>
+          <span class="t">L’accompagnement<br><em>chantier</em></span>
+          <span class="d">Ne pas rester seul face aux difficultés</span>
+          <span class="inc">Visites de chantier, à l’unité ou au forfait</span>
+          <span class="go">Découvrir <i aria-hidden="true"></i></span>
+        </a>
+      </div>
+      <div class="pbcard" style="margin-top: 88px; border-radius: 36px">
+        <div style="text-align: center">
+          <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: #86A6EA">La carte</p>
+          <h3 class="ttl" style="margin: 0; font-size: 60px; line-height: 1">Le détail, <span class="u" style="color: #86A6EA">à la carte</span></h3>
+          <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+        </div>
+        <div class="menu">
+          <div class="grp"><p class="gh">Avant d’acheter</p>
+            <a class="it" href="Page-Presta-VisiteAvantAchat.dc.html"><span class="l"><span class="n">La visite <span class="u">avant achat</span></span><span class="dots" aria-hidden="true"></span><span class="p"><small>dès</small> 150&nbsp;€</span></span><span class="ds">Un avis d’architecte sur un bien immobilier, avant de faire une offre.</span></a>
+          </div>
+          <div class="grp"><p class="gh">Pour préparer le projet</p>
+            <a class="it" href="Page-Presta-Workshop.dc.html"><span class="l"><span class="n">Le workshop <span class="u">rénovation</span></span><span class="dots" aria-hidden="true"></span><span class="p"><small>dès</small> 300&nbsp;€</span></span><span class="ds">Une demi-journée ou une journée ensemble&nbsp;: priorités, budget, planning.</span></a>
+            <a class="it" href="Page-Presta-DossierConception.dc.html"><span class="l"><span class="n">Le dossier de <span class="u">conception</span></span><span class="dots" aria-hidden="true"></span><span class="p"><small>dès</small> 700&nbsp;€</span></span><span class="ds">Plans, matériaux et liste d’achats, à suivre vous-même ou à faire chiffrer.</span></a>
+            <a class="it" href="Page-Presta-DepotsAdministratifs.dc.html"><span class="l"><span class="n">Les dépôts <span class="u">administratifs</span></span><span class="dots" aria-hidden="true"></span><span class="p">sur devis</span></span><span class="ds">Déclaration préalable ou permis de construire, jusqu’à la réponse de la mairie.</span></a>
+          </div>
+          <div class="grp"><p class="gh">Pendant le chantier</p>
+            <a class="it" href="Page-Presta-AccompagnementChantier.dc.html"><span class="l"><span class="n">L’accompagnement <span class="u">chantier</span></span><span class="dots" aria-hidden="true"></span><span class="p"><small>dès</small> 150&nbsp;€ <small>/ visite</small></span></span><span class="ds">Le suivi des entreprises ou de vos propres travaux, à l’unité ou au forfait.</span></a>
+          </div>
+        </div>
+        <div class="foot">
+          <p style="margin: 0; font-size: 17px; font-style: italic; opacity: .75">Chaque prestation peut se réserver seule ou se combiner.</p>
+          <div class="ctas"><a class="cta" href="#contact" style="padding: 18px 30px; border-radius: 999px; font-weight: 600">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+        <a class="lnk" href="#contact">Demandez un devis gratuit</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section id="temoignages" style="position: relative; background: #F4EEE6; padding: 150px 64px">
+    <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+        <h2 class="ttl" style="margin: 0; font-weight: 500; font-size: clamp(40px, 4.8vw, 84px); line-height: 1; letter-spacing: -0.035em; font-stretch: 88%">Un aperçu de <span class="u">leur bonheur</span></h2>
+        
+      </div>
+      <div class="tgrid">
+        <figure class="tcard" style="margin: 0">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote style="margin: 0; font-size: 23px; line-height: 1.45; letter-spacing: -0.01em">Je pensais devoir tout confier à une entreprise. Léa m’a dessiné une mezzanine sur mesure et m’a montré comment poser moi-même les rangements. Mon studio paraît deux fois plus grand, et j’en suis <span class="u">fier</span>.</blockquote>
+          <span class="tag">dossier de conception · chantier</span>
+          <figcaption class="who"><img src="/_blob/d7d8ea33d3fd7ad4b0f8bfd797776f93" alt=""><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 17px">Pablo</strong><span style="font-size: 14px; opacity: .75">Marseille 5e · studio</span></span></figcaption>
+        </figure>
+        <figure class="tcard dark" style="margin: 0; padding: 56px 50px 46px">
+          <span class="qm" aria-hidden="true" style="color: #86A6EA">“</span>
+          <blockquote style="margin: 0; font-size: 27px; line-height: 1.4; letter-spacing: -0.015em">La visite avant achat nous a évité une mauvaise surprise sur la toiture. Ensuite, le workshop nous a donné un plan clair&nbsp;: on savait exactement quoi faire nous-mêmes, et quand appeler un <span class="u">artisan</span>.</blockquote>
+          <span class="tag">visite avant achat · workshop</span>
+          <figcaption class="who"><img src="/_blob/315a0139855b1c7c2b645c0f3b74a245" alt=""><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 17px">Isabelle et Claude</strong><span style="font-size: 14px; opacity: .75">Aix-en-Provence · maison individuelle</span></span></figcaption>
+        </figure>
+        <figure class="tcard" style="margin: 0">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote style="margin: 0; font-size: 23px; line-height: 1.45; letter-spacing: -0.01em">On avait mille idées et aucun ordre. En une journée, Léa a tout remis à plat&nbsp;: budget, planning, matériaux. Nous avons refait la cuisine nous-mêmes, <span class="u">sereinement</span>.</blockquote>
+          <span class="tag">workshop rénovation</span>
+          <figcaption class="who"><img src="/_blob/50507c16a704ace153b14f10ca2c98da" alt=""><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 17px">Marik et Gérard</strong><span style="font-size: 14px; opacity: .75">Marseille 8e · appartement T3</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT : l'arche -->
+  <section id="contact" style="position: relative; background: #EADFD2; padding: 150px 64px; overflow: hidden">
+  <div style="max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 112px; align-items: center">
+
+    <!-- L'arche : une fenêtre sur un projet terminé -->
+    <div style="position: relative; z-index: 6; max-width: 600px; width: 100%; justify-self: center">
+      <div style="aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; box-shadow: 0 40px 80px rgba(74,54,46,.2)">
+        <img class="kbArche" src="/_blob/d7d8ea33d3fd7ad4b0f8bfd797776f93" alt="Studio rénové avec mezzanine et verrière verte" style="display: block; width: 100%; height: 100%; object-fit: cover">
+      </div>
+      <svg class="spinArche" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; left: -70px; bottom: 80px; width: 196px; height: 196px">
+        <defs><path id="rond-contact" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"></path></defs>
+        <circle cx="100" cy="100" r="96" fill="#4A362E"></circle>
+        <text font-family="Instrument Sans, sans-serif" font-size="14" font-weight="600" fill="#F4EEE6" letter-spacing="1"><textPath href="#rond-contact" textLength="458" lengthAdjust="spacing">rendez-vous découverte ✦ devis gratuit ✦ </textPath></text>
+        <path d="M100 74c2 14 11 23 26 26-15 3-24 12-26 26-2-14-11-23-26-26 15-3 24-12 26-26z" fill="#86A6EA"></path>
+      </svg>
+    </div>
+
+    <!-- Le texte -->
+    <div style="display: flex; flex-direction: column; gap: 30px; max-width: 660px">
+      <h2 style="margin: 0; font-weight: 500; letter-spacing: -0.04em; font-stretch: 88%; line-height: .9"><span class="ttl" style="display: block; font-size: clamp(36px, 3.6vw, 66px)">Un projet&nbsp;?</span><span class="ttl u" style="display: block; white-space: nowrap; font-size: clamp(64px, 7.2vw, 138px); color: #86A6EA">Parlons-en.</span></h2>
+      <p style="margin: 0; font-size: 22px; max-width: 540px">Un premier rendez-vous découverte pour faire le point sur votre logement, vos envies et ce que vous pouvez faire vous-même.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px">
+        <a class="cta" href="#contact" style="padding: 18px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+        <a href="#contact" style="font-weight: 600; border-bottom: 1.5px solid currentColor; padding-bottom: 2px">ou remplir le questionnaire projet</a>
+      </div>
+      <div style="display: flex; flex-direction: column; margin-top: 10px; border-bottom: 1px solid rgba(74,54,46,.2)">
+        <a class="cline" href="tel:+33635513889"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A362E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span><span style="font-size: 22px; font-weight: 500">06 35 51 38 89</span></a>
+        <a class="cline" href="mailto:lea.nolent@gmail.com"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A362E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span style="font-size: 22px; font-weight: 500">lea.nolent@gmail.com</span></a>
+        <a class="cline" href="#contact"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A362E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 22px; font-weight: 500">Aix-en-Provence · Marseille</span><span style="font-size: 14px; opacity: .7">et Les Pennes-Mirabeau</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- INSTAGRAM -->
+  <section id="instagram" style="position: relative; background: #F4EEE6; color: #4A362E; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.6; padding: 150px 64px; overflow: hidden">
+    <div class="iglayout" style="max-width: 1440px; margin: 0 auto">
+
+      <!-- Le texte -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+        <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #86A6EA">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          Instagram
+        </span>
+        <h2 class="ttl" style="margin: 0; font-weight: 500; font-size: clamp(44px, 4.6vw, 84px); line-height: .98; letter-spacing: -0.04em; font-stretch: 88%">Suivez les projets <br><span class="u" style="color: rgb(134, 166, 234)">sur Instagram</span>.</h2>
+        <p style="margin: 0; max-width: 500px; font-size: 21px">Chantiers en cours, avant / après, croquis et astuces pour rénover soi-même&nbsp;: le quotidien de l’atelier, en images.</p>
+        <a class="igcta" href="https://www.instagram.com/lea.nolent.archi/" style="margin-top: 8px; padding: 16px 26px 16px 22px; border-radius: 999px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>@lea.nolent.archi <span class="ar" aria-hidden="true">↗</span></a>
+      </div>
+
+      <!-- L'appli -->
+      <div class="igapp">
+        <!-- barre du haut -->
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid #EFE6DC">
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; color: #2E211B">lea.nolent.archi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+          <span style="display: inline-flex; gap: 20px; color: #2E211B" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M12 8v8M8 12h8"></path></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </span>
+        </div>
+
+        <!-- profil -->
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 18px">
+          <div style="display: flex; align-items: center; gap: 22px">
+            <span aria-hidden="true" style="flex: none; width: 92px; height: 92px; border-radius: 50%; padding: 3px; box-sizing: border-box; background: conic-gradient(from 200deg, #86A6EA, #DDB7B1, #86A6EA, #86A6EA)">
+              <span style="display: flex; width: 100%; height: 100%; border-radius: 50%; border: 3px solid #FFFDFB; box-sizing: border-box; background: #4A362E; color: #F4EEE6; align-items: center; justify-content: center; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em">LN</span>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 2px; line-height: 1.35">
+              <span style="font-size: 16px; font-weight: 700; color: #2E211B">Léa Nolent Architecture</span>
+              <span style="font-size: 14px; color: #8C7A6E">Architecte</span>
+              <span style="font-size: 14px">Auto-rénovation accompagnée · Aix &amp; Marseille</span>
+              <span style="font-size: 14px">Rdv découverte &amp; devis gratuit ↓</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <a class="igbtn main" href="https://www.instagram.com/lea.nolent.archi/">Suivre</a>
+            <a class="igbtn sec" href="#contact">Écrire</a>
+          </div>
+          <!-- à la une -->
+          <div style="display: flex; gap: 18px; padding-top: 4px">
+            <a class="ighl" href="https://www.instagram.com/lea.nolent.archi/"><span class="ighring"><img src="/_blob/315a0139855b1c7c2b645c0f3b74a245" alt=""></span>Avant / après</a>
+            <a class="ighl" href="https://www.instagram.com/lea.nolent.archi/"><span class="ighring"><img src="/_blob/fe3e63d0f36fd032876b6411b49a4d46" alt=""></span>Chantiers</a>
+            <a class="ighl" href="https://www.instagram.com/lea.nolent.archi/"><span class="ighring"><img src="/_blob/d22617d66039cef6dd40bc4be96ad379" alt="" style="background: #FFFFFF"></span>Croquis</a>
+            <a class="ighl" href="https://www.instagram.com/lea.nolent.archi/"><span class="ighring"><img src="/_blob/3a837e9162cc973bdd8e947699523f7a" alt=""></span>Couleurs</a>
+            <a class="ighl" href="https://www.instagram.com/lea.nolent.archi/"><span class="ighring"><img src="/_blob/e9b62a17f68e7b778bded3087d66bc8c" alt=""></span>Astuces</a>
+          </div>
+        </div>
+
+        <!-- onglets -->
+        <div style="display: flex; border-top: 1px solid #EFE6DC" aria-hidden="true">
+          <span class="igtab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"></rect><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg></span>
+          <span class="igtab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M3 8h18M8 3l3 5M14 3l3 5"></path><path d="M10 12v5l4.5-2.5z" fill="currentColor" stroke="none"></path></svg></span>
+          <span class="igtab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3l-3 3-3-3H6a2 2 0 0 1-2-2z"></path><circle cx="12" cy="9.5" r="2.5"></circle><path d="M7.5 16a4.5 4.5 0 0 1 9 0"></path></svg></span>
+        </div>
+
+        <!-- la grille -->
+        <div class="iggrid">
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : studio avec mezzanine"><img src="/_blob/d7d8ea33d3fd7ad4b0f8bfd797776f93" alt=""><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : cuisine sur tomettes"><img src="/_blob/50507c16a704ace153b14f10ca2c98da" alt=""><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : croquis d’alcôve"><img src="/_blob/d22617d66039cef6dd40bc4be96ad379" alt="" style="background: #FFFFFF"><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : chambre aux tons sable"><img src="/_blob/e9b62a17f68e7b778bded3087d66bc8c" alt=""><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : séjour coloré avec banquette"><img src="/_blob/3a837e9162cc973bdd8e947699523f7a" alt=""><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+          <a class="igcell" href="https://www.instagram.com/lea.nolent.archi/" aria-label="Voir sur Instagram : cheminée mise en valeur"><img src="/_blob/315a0139855b1c7c2b645c0f3b74a245" alt=""><span class="ov"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="pied" style="position: relative; background: #4A362E; color: #F4EEE6; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.6; padding: 128px 64px 32px; overflow: hidden">
+    <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px">
+        <p class="ttl tag2" style="margin: 0; max-width: 580px; font-size: clamp(26px, 2.4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; font-stretch: 90%">Votre rénovation, <span class="u" style="color: rgb(134, 166, 234)">vos mains</span>, <br>une architecte à vos côtés.</p>
+        <nav aria-label="Plan du site"><p class="colh">Explorer</p><div class="links"><a href="Page-Projets.dc.html">Projets <span class="ar" aria-hidden="true">→</span></a><a href="#prestations">Prestations <span class="ar" aria-hidden="true">→</span></a><a href="#methode">Méthode <span class="ar" aria-hidden="true">→</span></a><a href="#temoignages">Témoignages <span class="ar" aria-hidden="true">→</span></a><a href="#apropos">À propos <span class="ar" aria-hidden="true">→</span></a></div></nav>
+        <div><p class="colh">Contact</p><div class="links"><a href="tel:+33635513889">06 35 51 38 89</a><a href="mailto:lea.nolent@gmail.com">lea.nolent@gmail.com</a><span style="font-size: 15px; opacity: .7; margin-top: 6px">Aix-en-Provence · Marseille<br>Les Pennes-Mirabeau</span></div></div>
+        <div><p class="colh">Suivre</p><div class="links"><a href="https://www.instagram.com/lea.nolent.archi/">Instagram <span class="ar" aria-hidden="true">↗</span></a><a href="#contact">Google Business <span style="font-size: 13px; opacity: .6">[à venir]</span></a></div></div>
+        <nav aria-label="Architecte près de chez vous" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 36px; padding-top: 28px; border-top: 1px solid rgba(244,238,230,.2)"><p class="colh" style="margin: 0">Architecte</p><a href="Page-SEO-Architecte-Aix.dc.html">Architecte à Aix-en-Provence</a><a href="Page-SEO-Architecte-Marseille.dc.html">Architecte à Marseille</a><a href="Page-SEO-Architecte-PennesMirabeau.dc.html">Architecte aux Pennes-Mirabeau</a><a href="Page-SEO-Architecte-Renovation.dc.html">Architecte rénovation</a></nav>
+      </div>
+
+      <a class="wm" href="#accueil" aria-label="Léa Nolent Architecture, retour en haut de page" style="display: flex; flex-direction: column; color: #F4EEE6">
+        <span class="wordmark">Léa Nolent</span>
+        <span style="align-self: flex-end; margin-top: 10px; font-size: 13px; letter-spacing: .5em; text-transform: uppercase; font-weight: 600; color: #86A6EA">architecture</span>
+      </a>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; padding-top: 24px; border-top: 1px solid rgba(244,238,230,.2); font-size: 14px">
+        <span style="opacity: .75">© 2026 Léa Nolent Architecture · architecte inscrite à l’Ordre</span>
+        <div style="display: flex; align-items: center; gap: 24px">
+          <a href="#accueil">mentions légales</a>
+          <a class="top" href="#accueil" aria-label="Revenir en haut de page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grain":{"editor":"range","default":0.6,"min":0,"max":1,"step":0.05},"$preview":{"width":1920,"height":8000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      grain: this.props.grain ?? 0.6,
+    };
+  }
+}
+</script>
+</body>
+</html>

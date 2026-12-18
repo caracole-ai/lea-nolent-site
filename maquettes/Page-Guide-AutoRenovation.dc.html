@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Auto-rénovation : par où commencer ? | Léa Nolent, architecte</title>
+<meta name="description" content="Rénover soi-même : l’état des lieux, ce qu’on peut faire seul, l’ordre des travaux, les autorisations et un exemple chiffré. Les conseils d’une architecte.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Auto-rénovation : par où commencer ?", "description": "Rénover soi-même : l’état des lieux, ce qu’on peut faire seul, l’ordre des travaux, les autorisations et un exemple chiffré. Les conseils d’une architecte.", "inLanguage": "fr-FR", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Léa Nolent", "jobTitle": "Architecte"}, "publisher": {"@type": "Organization", "name": "Léa Nolent Architecture"}, "citation": ["https://www.service-public.gouv.fr/particuliers/vosdroits/F17578", "https://www.service-public.gouv.fr/particuliers/vosdroits/F36776", "https://www.service-public.gouv.fr/particuliers/vosdroits/F31513", "https://www.service-public.gouv.fr/particuliers/actualites/A18102"]}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A362E;text-decoration:none;transition:color .25s,background .25s}
+a:hover{color:#21150F}
+/* Grain : posé sur le fond de chaque section, toujours sous les textes et les photos */
+.grainy > section,.grainy > footer{isolation:isolate}
+/* Footer dévoilé au scroll : il reste fixé en bas, sous la page, qui glisse vers le haut pour le découvrir.
+   Seulement si la fenêtre est plus haute que le footer, sinon ses liens du haut seraient inatteignables. */
+@media (min-height: 800px){
+  #pied{position:sticky !important;bottom:0;z-index:0}
+  .grainy > section{position:relative;z-index:1}
+  .grainy > section:last-of-type{box-shadow:0 40px 70px -24px rgba(33,21,15,.5)}
+}
+.grainy > section{background-color:#EADFD2}
+.grainy > section::before,.grainy > footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(/_blob/9df2a91f3d50128b58d5c4293d3765e4);background-size:520px;background-repeat:repeat;mix-blend-mode:soft-light;opacity:var(--grain,.6)}
+.filigrane{background-image:url(/_blob/315a0139855b1c7c2b645c0f3b74a245);background-size:cover;background-position:center;mix-blend-mode:multiply;filter:grayscale(1) sepia(.55) contrast(.8)}
+.u{font-style:italic;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;transform:translate(0,0) rotate(0deg)}50%{border-radius:63% 37% 38% 62% / 55% 61% 39% 45%;transform:translate(26px,-20px) rotate(10deg)}}
+.blob{animation:morph 21s ease-in-out infinite}
+.blob.slow{animation-duration:29s;animation-direction:reverse}
+.cta{background:#4A362E;color:#F4EEE6;transition:background .25s}
+.cta:hover{background:#21150F;color:#F4EEE6}
+.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.band a{position:relative;display:block;aspect-ratio:1 / 1;min-width:0;overflow:hidden;border-radius:4px;transition:border-radius .45s}
+.band a img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.band a:hover{border-radius:32px}
+.band a:hover img{transform:scale(1.05)}
+.band a img{transition:transform .9s ease,filter .6s ease}
+.band:hover a:not(:hover) img{filter:saturate(.55) brightness(.92)}
+.pin{position:absolute;z-index:2;display:flex;align-items:center;pointer-events:none;transform:translate(-7px,-7px)}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-7px)}
+.pin .dot{position:relative;flex:none;width:14px;height:14px;border-radius:50%;background:#F4EEE6;box-shadow:0 0 0 3px rgba(74,54,46,.35),0 6px 16px rgba(33,21,15,.25);transform:scale(0);transition:transform .25s ease}
+.pin .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid #F4EEE6;opacity:0}
+.pin .line{flex:none;width:46px;height:1.5px;background:#F4EEE6;box-shadow:0 1px 4px rgba(33,21,15,.3);transform:scaleX(0);transform-origin:left center;transition:transform .2s ease}
+.pin.l .line{transform-origin:right center}
+.pin .txt{background:rgba(244,238,230,.94);backdrop-filter:blur(6px);color:#4A362E;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap;clip-path:inset(0 100% 0 0 round 999px);transition:clip-path .2s ease}
+.pin.l .txt{clip-path:inset(0 0 0 100% round 999px)}
+.band a:hover .pin .dot{transform:scale(1);transition:transform .55s cubic-bezier(.34,1.56,.64,1) var(--d)}
+.band a:hover .pin .dot::after{animation:ripple 2.4s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .2s) infinite}
+.band a:hover .pin .line{transform:scaleX(1);transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .18s)}
+.band a:hover .pin .txt{clip-path:inset(0 0 0 0 round 999px);transition:clip-path .65s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .38s)}
+@keyframes ripple{0%{transform:scale(.5);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+.band .cap{opacity:0;transform:translateY(8px);transition:opacity .35s .15s,transform .35s .15s}
+.band a:hover .cap,.band a:focus-visible .cap{opacity:1;transform:none}
+.row{transition:background .25s}
+.row:hover{background:rgba(74,54,46,.07)}
+input,textarea{font:inherit;color:#4A362E}
+@media (hover:none){.band .cap{opacity:1;transform:none}.pin .dot{transform:scale(1)}.pin .line{transform:scaleX(1)}.pin .txt{clip-path:inset(0 0 0 0 round 999px)}}
+@media (max-width:820px){.band{overflow-x:auto;height:440px}.band a{flex:0 0 74vw}.band a:hover{flex-grow:0}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.band a{transition:none}.band a:hover .pin .dot::after{animation:none}}
+.stepbtn{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#4A362E;display:flex;flex-direction:column;align-items:center;gap:0}
+.stepbtn .dot{position:relative;transition:background .6s ease,color .6s ease,border-color .6s ease,transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .7s ease}
+.stepbtn:hover .dot{border-color:#4A362E}
+.stepbtn:hover .lift{transform:translateY(-4px)}
+.stepbtn .lift{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.stepbtn .lbl,.stepbtn .cap{transition:opacity .5s ease,color .5s ease}
+.stepbtn:hover .lbl,.stepbtn:hover .cap{opacity:1 !important}
+.stepbtn .ul{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left 100%;transition:background-size .7s cubic-bezier(.2,.7,.2,1) .15s}
+.halo{position:absolute;inset:-7px;border-radius:50%;border:1.5px solid #86A6EA;opacity:0;animation:halo 2.6s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.halo.h2{animation-delay:1.3s}
+@keyframes halo{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.trackfill{transition:width 1s cubic-bezier(.65,0,.35,1)}
+.navbtn{width:54px;height:54px;border-radius:50%;border:1.5px solid #4A362E;background:transparent;color:#4A362E;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s}
+.navbtn:hover{background:#4A362E;color:#F4EEE6}
+.outline{color:#F4EEE6;-webkit-text-stroke:3px #86A6EA;paint-order:stroke fill}
+@media (max-width:760px){.stepbtn .lbl,.stepbtn .cap{display:none}.stepbtn .dot{width:48px !important;height:48px !important}.trackline{top:23px !important}}
+@media (prefers-reduced-motion:reduce){.stepbtn .dot,.fade,.trackfill,.stepbtn .ul{transition:none !important}.halo{animation:none;opacity:0}}
+@keyframes kb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.1) translate(-1.5%,-1%)}}
+.kb{animation:kb 22s ease-in-out infinite alternate}
+.play{position:relative;width:128px;height:128px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#F4EEE6;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.play:hover{transform:scale(1.07)}
+.ring{position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(244,238,230,.85);animation:ring 3s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.ring.r2{animation-delay:1.5s}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+.pill{border:1px solid rgba(244,238,230,.5);border-radius:999px;padding:6px 14px;font-size:14px}
+.bio{grid-column:1;grid-row:2;justify-self:start;align-self:end;max-width:470px;display:flex;flex-direction:column;gap:14px}
+.bio-libre{text-shadow:0 1px 14px rgba(20,12,8,.45)}
+.q3grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:48px 56px}
+@media (max-width:900px){.q3grid{grid-template-columns:1fr;grid-template-rows:auto}.q3grid > *{justify-self:start !important}.bio{grid-column:auto !important;grid-row:auto !important}.q3quote{grid-column:auto !important;grid-row:auto !important;align-items:flex-start !important;text-align:left !important}}
+@media (prefers-reduced-motion:reduce){.kb,.ring{animation:none}}
+#contact .cta{display:inline-flex;align-items:center;gap:12px}
+#contact .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#contact .cta:hover .ar{transform:translateX(5px)}
+@keyframes kbArche{0%{transform:scale(1.02)}100%{transform:scale(1.12) translate(-2%,-1%)}}
+#contact .kbArche{animation:kbArche 20s ease-in-out infinite alternate}
+@keyframes spinArche{to{transform:rotate(360deg)}}
+#contact .spinArche{animation:spinArche 26s linear infinite}
+#contact .cline{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid rgba(74,54,46,.2);transition:padding .4s}
+#contact .cline:hover{padding-left:12px}
+#contact .cline .cic{width:44px;height:44px;border-radius:50%;background:#F4EEE6;display:flex;align-items:center;justify-content:center;flex:none;transition:background .35s}
+#contact .cline:hover .cic{background:#86A6EA}
+@media (prefers-reduced-motion:reduce){#contact .kbArche,#contact .spinArche{animation:none}}
+.tcard{position:relative;display:flex;flex-direction:column;gap:22px;padding:34px 32px 30px;border-radius:32px;background:#FBF7F2;box-shadow:0 20px 50px rgba(74,54,46,.08);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.tcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(74,54,46,.16)}
+.tcard .qm{font-size:96px;line-height:.6;height:40px;font-style:italic;color:#86A6EA}
+.tcard .who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(74,54,46,.15)}
+.tcard .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.tcard .tag{align-self:flex-start;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:7px 14px;border-radius:999px;background:#EADFD2}
+.tcard.dark{background:#4A362E;color:#F4EEE6;box-shadow:0 30px 60px rgba(74,54,46,.28)}
+.tcard.dark .who{border-top-color:rgba(244,238,230,.2)}
+.tcard.dark .tag{background:#5E4A40;color:#F4EEE6}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center}
+@media (max-width:980px){.tgrid{grid-template-columns:1fr}}
+/* Footer — le grand logo (F1) */
+#pied a{color:#F4EEE6;text-decoration:none;transition:color .25s,opacity .25s}
+#pied a:hover{color:#86A6EA}
+#pied .colh{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+#pied .links{display:flex;flex-direction:column;gap:8px;font-size:17px}
+#pied .links a{display:inline-flex;align-items:center;gap:8px}
+#pied .links a .ar{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .links a:hover .ar{opacity:1;transform:none}
+#pied .wordmark{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(88px,17vw,264px);line-height:.82;letter-spacing:-0.045em;white-space:nowrap;font-variation-settings:"SOFT" 0,"opsz" 144}
+#pied .top{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(244,238,230,.5);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
+#pied .top:hover{background:#F4EEE6;border-color:#F4EEE6}
+#pied .top svg{stroke:#F4EEE6;transition:stroke .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .top:hover svg{stroke:#4A362E;transform:translateY(-3px)}
+#pied .tag2{grid-column:span 2}
+@media (max-width:700px){#pied .tag2{grid-column:auto}}
+/* Instagram — le fil (I1) */
+#instagram .igcta{display:inline-flex;align-items:center;gap:12px;background:#4A362E;color:#F4EEE6;transition:background .3s}
+#instagram .igcta:hover{background:#2E211B;color:#F4EEE6}
+#instagram .igcta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#instagram .igcta:hover .ar{transform:translate(3px,-3px)}
+#instagram .iglayout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center}
+@media (max-width:980px){#instagram .iglayout{grid-template-columns:1fr;gap:48px}}
+#instagram .igapp{background:#FFFDFB;border-radius:28px;box-shadow:0 40px 90px rgba(74,54,46,.16),0 2px 0 rgba(74,54,46,.04);overflow:hidden;transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+#instagram .igapp:hover{transform:translateY(-6px);box-shadow:0 52px 110px rgba(74,54,46,.2),0 2px 0 rgba(74,54,46,.04)}
+#instagram .igbtn{display:flex;align-items:center;justify-content:center;flex:1;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:600;transition:background .25s}
+#instagram .igbtn.main{background:#4A362E;color:#F4EEE6}
+#instagram .igbtn.main:hover{background:#2E211B;color:#F4EEE6}
+#instagram .igbtn.sec{background:#EFE6DC;color:#4A362E}
+#instagram .igbtn.sec:hover{background:#E4D6C8}
+#instagram .ighl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#4A362E}
+#instagram .ighl .ighring{width:64px;height:64px;border-radius:50%;padding:3px;border:1.5px solid #D9C8B8;box-sizing:border-box;transition:border-color .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#instagram .ighl .ighring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#instagram .ighl:hover .ighring{border-color:#86A6EA;transform:scale(1.06)}
+#instagram .iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#instagram .igcell{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#EADFD2}
+#instagram .igcell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#instagram .igcell .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(46,33,27,.5);color:#F4EEE6;font-size:14px;font-weight:600;opacity:0;transition:opacity .35s}
+#instagram .igcell:hover img{transform:scale(1.06)}
+#instagram .igcell:hover .ov{opacity:1}
+#instagram .igtab{display:flex;align-items:center;justify-content:center;flex:1;padding:12px 0;color:#A8968A;border-top:1.5px solid transparent;margin-top:-1px}
+#instagram .igtab.on{color:#2E211B;border-top-color:#2E211B}
+/* Nav — la capsule (N1) */
+.n1link{position:relative;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:500;transition:background .3s,color .3s}
+.n1link:hover{background:#F4EEE6;color:#21150F}
+.n1link.on{background:#EADFD2}
+.n1link.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#86A6EA}
+.n1tel{width:44px;height:44px;border-radius:50%;border:1.5px solid #E2D6C8;display:inline-flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.n1tel:hover{border-color:#4A362E;background:#F4EEE6}
+.n1cta{display:inline-flex;align-items:center;gap:10px;background:#4A362E;color:#F4EEE6;transition:background .3s}
+.n1cta:hover{background:#21150F;color:#F4EEE6}
+.n1cta .ar{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:13px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.n1cta:hover .ar{transform:rotate(-45deg)}
+@media (max-width:1100px){.n1nav{display:none}}
+/* Typo T1 : titres en Fraunces, texte en Instrument Sans */
+.ttl{font-family:'Fraunces',Georgia,serif !important;font-weight:380 !important;font-stretch:normal !important;letter-spacing:-0.03em !important;font-variation-settings:"SOFT" 60,"opsz" 144}
+.tcard .qm{font-family:'Fraunces',Georgia,serif}
+/* H3 · titre centré, trois arches qui montent et flottent */
+@keyframes h3float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes h3up{from{opacity:0;transform:translateY(120px) rotate(var(--r,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.h3a{animation:h3up 1.4s cubic-bezier(.2,.7,.2,1) both,h3float 9s ease-in-out 1.4s infinite}
+.h3a.b{animation-delay:.25s,1.65s;animation-duration:1.4s,11s}
+.h3a.c{animation-delay:.45s,1.85s;animation-duration:1.4s,10s}
+.h3a img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.h3a:hover img{transform:scale(1.06)}
+@keyframes h3draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.h3ul{stroke-dasharray:420;animation:h3draw 1.6s cubic-bezier(.6,0,.2,1) .9s both}
+.h3trust{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.h3trust svg{color:#86A6EA}
+@media (prefers-reduced-motion:reduce){.h3a,.h3ul,#accueil .h3r{animation:none}}
+@keyframes h3rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#accueil .h3r{animation:h3rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+#accueil .h3d1{animation-delay:.15s}#accueil .h3d2{animation-delay:.3s}#accueil .h3d3{animation-delay:.45s}#accueil .h3d4{animation-delay:.6s}
+#accueil .cta{display:inline-flex;align-items:center;gap:12px}
+#accueil .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#accueil .cta:hover .ar{transform:translateX(5px)}
+#accueil .lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+/* Trois formules : colonnes éditoriales, reprises de la homepage */
+.pb .hdb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 80px;align-items:end;padding-bottom:40px;border-bottom:1px solid rgba(244,238,230,.3)}
+.pb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbf{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px;padding:44px 40px 52px;color:#F4EEE6}
+.pbf + .pbf{border-left:1px solid rgba(244,238,230,.25)}
+.pbf > *{position:relative;z-index:2}
+.pbf::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;z-index:3;background:#86A6EA;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.pbf::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(244,238,230,.05);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.pbf:hover{color:#F4EEE6}
+.pbf:hover::before{transform:scaleX(1)}
+.pbf:hover::after{transform:scaleY(1)}
+.pb-cols:has(.pbf:hover) .pbf:not(:hover){opacity:.55;transition:opacity .4s}
+.pbf .num{display:flex;justify-content:space-between;align-items:flex-start}
+.pbf .num b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:150px;line-height:.78;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(244,238,230,.5);transition:color .6s,-webkit-text-stroke-color .6s,transform .8s cubic-bezier(.34,1.56,.64,1)}
+.pbf:hover .num b{color:#86A6EA;-webkit-text-stroke-color:#86A6EA;transform:translateY(-6px)}
+.pbf .num .pic{color:#86A6EA;margin-top:6px}
+.pbf .t{margin-top:26px;font-family:'Fraunces',Georgia,serif;font-size:34px;line-height:1.04;font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.02em}
+.pbf .t em{color:#86A6EA}
+.pbf .d{font-size:17px;opacity:.85;max-width:290px}
+.pbf .inc{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.pbf .go{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pbf .go i{position:relative;display:block;width:30px;height:1.5px;background:currentColor;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.pbf .go i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+.pbf:hover .go i{width:64px}
+@media (prefers-reduced-motion:reduce){.pbf,.pbf::before,.pbf::after,.pbf .num b,.pbf .go i{transition:none !important}}
+.p1card{background:#F7F1EA;color:#4A362E;border-radius:36px;padding:56px clamp(28px,5vw,72px)}
+.p1card .grp + .grp{margin-top:28px}
+.p1card .gh{margin:0 0 6px;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.p1card .rule{flex:1;height:1px;background:rgba(134,166,234,.3)}
+.p1it{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:14px 12px;margin:0 -12px;border-radius:16px;transition:background .3s}
+.p1it:hover{background:#EFE4D8}
+.p1it .n{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:1.15;font-variation-settings:"SOFT" 60}
+.p1it .p{font-weight:700;font-size:17px;white-space:nowrap;align-self:baseline}
+.p1it .p small,.p1it .p small{font-size:13px;font-weight:500}
+.p1it .ds{grid-column:1 / -1;font-size:14.5px;opacity:.75;max-width:640px}
+#prestations .cta{display:inline-flex;align-items:center;gap:12px}
+#prestations .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#prestations .cta:hover .ar{transform:translateX(5px)}
+#prestations .lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+#prestations .lnk:hover{color:#21150F}
+/* Les visuels passent au-dessus du grain du fond (le grain est en z-index 5) */
+.band a{z-index:6}
+.tcard .who img{position:relative;z-index:6}
+#instagram .igapp{position:relative;z-index:6}
+/* Pervenche : les mots en italique des titres passent au bleu du flyer */
+.ttl .u:not([style*="color"]){color:#86A6EA}
+#accueil h1 > span[style*="italic"]{color:#86A6EA}
+#apropos .ttl .u:not([style*="color"]),#prestations .ttl .u:not([style*="color"]),#pied .u:not([style*="color"]){color:#86A6EA}
+
+/* ===== Pages intérieures : composants communs (même palette, même grain, mêmes typos que la landing) ===== */
+.cta{display:inline-flex;align-items:center;gap:12px}
+.cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.cta:hover .ar{transform:translateX(5px)}
+.cta.light{background:#F4EEE6;color:#4A362E}
+.cta.light:hover{background:#FFFFFF;color:#21150F}
+.lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.lnk:hover{color:#21150F}
+.wrap{max-width:1320px;margin:0 auto}
+.eyeb{margin:0;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+.eyeb::before{content:"";width:40px;height:1px;background:currentColor}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:13px;font-weight:500}
+.crumb a{opacity:.65;transition:opacity .25s}.crumb a:hover{opacity:1}
+.crumb span[aria-hidden]{opacity:.4}
+.lead{margin:0;font-size:20px;line-height:1.5;max-width:560px}
+.h2{margin:0;font-weight:500;font-size:60px;line-height:1;letter-spacing:-0.03em}
+.fil{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;opacity:.14}
+.archimg{overflow:hidden;border-radius:999px 999px 28px 28px;box-shadow:0 40px 80px rgba(74,54,46,.18)}
+.archimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.archimg:hover img{transform:scale(1.05)}
+.pill2{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#F4EEE6;font-size:14px;font-weight:600}
+.pill2 svg{color:#86A6EA}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipf{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(74,54,46,.22);font-size:15px;font-weight:600;transition:background .3s,color .3s,border-color .3s;cursor:pointer}
+.chipf:hover{border-color:#4A362E}
+.chipf.on{background:#4A362E;border-color:#4A362E;color:#F4EEE6}
+.card{background:#FBF7F2;border-radius:32px;padding:36px 34px;box-shadow:0 20px 50px rgba(74,54,46,.07);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(74,54,46,.13)}
+.cic{width:52px;height:52px;border-radius:50%;background:#EADFD2;display:flex;align-items:center;justify-content:center;color:#4A362E;flex:none}
+.card .ct{margin:20px 0 8px;font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.1;font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-0.02em}
+.card .ct em{color:#86A6EA}
+.card p{margin:0;font-size:16px;opacity:.85}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ck li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;line-height:1.45}
+.ck li svg{margin-top:2px;padding:3px;border-radius:50%;background:#86A6EA;color:#21150F}
+.ck li b{font-weight:600}
+/* étapes numérotées, comme la méthode de la landing */
+.steps2{display:grid;gap:24px;counter-reset:st}
+.stp{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:start;padding:32px 0;border-top:1px solid rgba(74,54,46,.16)}
+.stp .outline{font-size:96px;line-height:.8;font-weight:600;font-stretch:80%;letter-spacing:.03em}
+.stp h3{margin:0 0 10px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-0.02em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.stp h3 em{color:#86A6EA}
+.stp p{margin:0;max-width:620px;font-size:17px}
+/* bandeau d'appel final, sur cacao */
+.ctaband{position:relative;overflow:hidden;background:#3A2A22;color:#F4EEE6;padding:110px 32px;text-align:center}
+/* le fond sable posé par la règle du grain ne doit pas recouvrir le cacao du bandeau */
+.grainy > section.ctaband{background-color:#3A2A22}
+.ctaband .halo2{position:absolute;z-index:-1;width:760px;height:760px;left:50%;margin-left:-380px;top:-460px;border-radius:50%;background:radial-gradient(circle,rgba(134,166,234,.24),rgba(134,166,234,0) 65%)}
+.ctaband .ttl .u{color:#86A6EA}
+/* fiches prestations : pastille d'étape et prix */
+.stage{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#F4EEE6;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.stage::before{content:"";width:7px;height:7px;border-radius:50%;background:#86A6EA}
+.price{display:inline-flex;align-items:baseline;gap:8px;font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1;letter-spacing:-0.02em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.price small{font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;opacity:.7}
+/* cartes « prestation » cliquables (page d'entrée et « les autres prestations ») */
+.pcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 30px 26px;border-radius:28px;background:#FBF7F2;box-shadow:0 18px 44px rgba(74,54,46,.07);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,background .4s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(74,54,46,.14);background:#FFFFFF}
+.pcard .pn{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.08;letter-spacing:-0.02em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.pcard .pn em{color:#86A6EA}
+.pcard .pp{font-weight:700;font-size:17px}.pcard .pp small{font-weight:500;font-size:13px;opacity:.7}
+.pcard .pd{font-size:15.5px;opacity:.8;flex:1}
+.pcard .go{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pcard .go span{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pcard:hover .go span{transform:translateX(5px)}
+.pcard.mini{padding:24px 24px 20px;gap:10px}
+.pcard.mini .pn{font-size:22px}
+.pcard.mini .cic{display:none}
+/* projets : bandeaux de sélection (réf. narrative.fr), coins qui s'arrondissent au survol (réf. 3615.immo) */
+.sel{display:flex;flex-direction:column;gap:20px}
+.selb{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:540px;border-radius:6px;overflow:hidden;background:#F4EEE6;transition:border-radius .5s}
+.selb:hover{border-radius:40px}
+.selb.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.selb.rev .im{order:2}
+.selb .im{position:relative;overflow:hidden;background:#E6D7C6}
+.selb .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.selb:hover .im img{transform:scale(1.05)}
+.selb .tx{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:52px 52px 44px}
+.selb .kk{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.7}
+.selb h3{margin:12px 0 16px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:-0.03em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.selb h3 em{color:#86A6EA}
+.selb p{margin:0;font-size:17px;max-width:440px}
+.selb dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding-top:22px;border-top:1px solid rgba(74,54,46,.16);font-size:15px}
+.selb dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.6;padding-top:3px}
+.selb dd{margin:0}
+.selb .go{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.selb .go span{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.selb:hover .go span{transform:translateX(6px)}
+/* projets : grille des dernières réalisations, le nom s'affiche au survol */
+.band.b3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* témoignages */
+.bigq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center}
+.bigq blockquote{margin:0;font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1.2;letter-spacing:-0.02em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.bigq blockquote .u{color:#86A6EA}
+/* contact */
+.form{display:flex;flex-direction:column;gap:18px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld label,.fld .lb{font-size:13px;letter-spacing:.06em;font-weight:600}
+.fld label b{color:#86A6EA}
+.inp{width:100%;box-sizing:border-box;padding:16px 20px;border-radius:18px;border:1.5px solid rgba(74,54,46,.18);background:#FFFFFF;font:inherit;font-size:16px;color:#4A362E;transition:border-color .25s,box-shadow .25s}
+.inp:focus{outline:none;border-color:#86A6EA;box-shadow:0 0 0 4px rgba(134,166,234,.22)}
+textarea.inp{min-height:150px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;opacity:.85}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:#4A362E;flex:none}
+/* lignes de coordonnées : reprend le style du contact de la landing, hors de sa section */
+.cline{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid rgba(74,54,46,.2);transition:padding .4s}
+.cline:hover{padding-left:12px}
+.cline .cic{width:44px;height:44px;background:#FBF7F2;transition:background .35s}
+.cline:hover .cic{background:#86A6EA}
+/* mentions légales */
+.legal{display:grid;grid-template-columns:260px minmax(0,760px);gap:96px;align-items:start}
+.toc{position:sticky;top:130px;display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:24px;background:#F4EEE6;font-size:15px}
+.toc a{padding:8px 12px;border-radius:12px;transition:background .25s}
+.toc a:hover{background:#EADFD2}
+.legal section{padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid rgba(74,54,46,.14)}
+.legal h2{margin:0 0 16px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:32px;letter-spacing:-0.02em;font-variation-settings:"SOFT" 60,"opsz" 144}
+.legal p{margin:0 0 12px;font-size:16.5px;line-height:1.65}
+.todo{background:rgba(134,166,234,.2);border-radius:6px;padding:1px 6px;font-weight:600;white-space:nowrap}
+/* Pré-footer 3A · L'invitation */
+.grainy > section.pf3a{background-color:#86A6EA}
+.pf3a{position:relative;overflow:hidden;padding:96px 32px 104px;color:#2E211B}
+.pf3a::after{content:"";position:absolute;z-index:-1;width:1100px;height:1100px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(244,238,230,.4),rgba(244,238,230,0) 60%);pointer-events:none}
+.pf3acard{position:relative;max-width:1260px;margin:0 auto;background:#F4EEE6;padding:76px 84px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:84px;align-items:center;box-shadow:inset 0 0 0 14px #F4EEE6,inset 0 0 0 15px rgba(46,33,27,.28),inset 0 0 0 19px #F4EEE6,inset 0 0 0 20px rgba(46,33,27,.16),0 40px 90px rgba(33,21,15,.22)}
+.pf3acard .orn{position:absolute;font-size:15px;line-height:1;color:#4F6EB8}
+.pf3acard .orn.tl{left:30px;top:28px}.pf3acard .orn.tr{right:30px;top:28px}.pf3acard .orn.bl{left:30px;bottom:28px}.pf3acard .orn.br{right:30px;bottom:28px}
+.pf3apor{position:relative;width:440px;height:440px;margin:0;justify-self:center}
+.pf3apor .halo{position:absolute;inset:58px;border-radius:50%;background:#86A6EA;transform:translate(16px,14px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pf3apor .ph{position:absolute;inset:58px;border-radius:50%;overflow:hidden;box-shadow:0 24px 50px rgba(33,21,15,.22)}
+.pf3apor .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pf3apor:hover .ph img{transform:scale(1.06)}
+.pf3apor:hover .halo{transform:translate(-14px,16px)}
+.pf3apor svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:pfspin 40s linear infinite}
+.pf3apor:hover svg.ring{animation-duration:14s}
+.pf3apor text{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;fill:#2E211B}
+.pf3apor .dash{fill:none;stroke:rgba(46,33,27,.4);stroke-width:1;stroke-dasharray:2 7}
+.pf3aseal{position:absolute;z-index:2;right:6px;bottom:22px;width:118px;height:118px;border-radius:50%;background:#4564AC;color:#F4EEE6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px rgba(33,21,15,.25);transform:rotate(-10deg);transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.pf3aseal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(244,238,230,.7)}
+.pf3aseal i{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1;font-weight:400}
+.pf3aseal small{margin-bottom:5px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.pf3apor:hover .pf3aseal{transform:rotate(6deg) scale(1.05)}
+.pf3atx{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.pf3a .kick{margin:0;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#4564AC}
+.pf3a h2{margin:0;font-size:84px;line-height:.96}
+.pf3a .ttl .u{white-space:nowrap;color:#2E211B !important;font-style:italic;text-decoration-color:#4F6EB8;text-decoration-thickness:.05em}
+.pf3a .lead{color:#2E211B}
+.pf3arule{align-self:stretch;display:flex;align-items:center;gap:16px;margin:2px 0;color:#4F6EB8;font-size:13px}
+.pf3arule::before,.pf3arule::after{content:"";flex:1;height:1px;background:rgba(46,33,27,.22)}
+.pf3asig{position:relative;margin:0;display:flex;align-items:baseline;gap:16px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144}
+.pf3asig span{font-size:22px}
+.pf3asig b{position:relative;font-weight:400;font-size:66px;line-height:1;letter-spacing:-0.02em}
+.pf3asig svg{position:absolute;left:-6px;bottom:-16px;width:150px;height:26px;overflow:visible}
+.pf3asig path{fill:none;stroke:#4F6EB8;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.pf3a:hover .pf3asig path{animation:pf3adraw 1.4s cubic-bezier(.2,.7,.2,1)}
+.pf3a .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:6px}
+.pf3a .cta{padding:18px 30px;border-radius:999px;font-weight:600;background:#2E211B}
+.pf3a .cta:hover{background:#21150F}
+.pf3a .lnk{color:#2E211B}
+.pf3aplace{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4A362E}
+@keyframes pfspin{to{transform:rotate(360deg)}}
+@keyframes pf3adraw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.pf3apor svg.ring{animation:none}.pf3a:hover .pf3asig path{animation:none}.pf3apor .halo,.pf3aseal,.pf3apor .ph img{transition:none}}
+/* Deux façons de rénover : la barre pleine largeur en deux moitiés */
+#formules .fsplit{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fhalf{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;min-height:340px;box-sizing:border-box;padding:84px 72px;color:#4A362E}
+.fhalf + .fhalf{color:#F4EEE6}
+.fhalf::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(74,54,46,.06);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.fhalf + .fhalf::after{background:rgba(244,238,230,.06)}
+.fhalf:hover{color:#4A362E}.fhalf + .fhalf:hover{color:#F4EEE6}
+.fhalf:hover::after,.fhalf:focus-visible::after{transform:scaleY(1)}
+.fhalf .fno{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.fhalf + .fhalf .fno{color:#86A6EA}
+.fhalf .ft{display:block;font-size:64px;line-height:.98}
+.fhalf .ft .u{color:#4A362E;text-decoration-color:#86A6EA}
+.fhalf + .fhalf .ft .u{color:#86A6EA}
+.fhalf .fd{font-size:18px;line-height:1.5;max-width:420px}
+.fhalf .fgo{margin-top:auto;display:inline-flex;align-items:center;gap:14px;padding:16px 26px 16px 30px;border-radius:999px;background:#4A362E;color:#F4EEE6;font-size:16px;font-weight:600;transition:background .25s}
+.fhalf + .fhalf .fgo{background:#F4EEE6;color:#3A2A22}
+.fhalf:hover .fgo{background:#21150F}
+.fhalf + .fhalf:hover .fgo{background:#FFFFFF}
+.fhalf .fgo i{position:relative;display:block;width:22px;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.fhalf .fgo i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.fhalf:hover .fgo i{transform:translateX(5px)}
+#formules .ou{position:absolute;z-index:2;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;color:#4A362E;pointer-events:none}
+/* En-tête des deux formules : le titre, puis une fourche qui descend vers chacune des deux moitiés */
+#formules .fhead{position:relative;z-index:3;height:300px;box-sizing:border-box;padding-top:72px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#formules .fkick{margin:0;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#4A362E}
+#formules .fkick::before,#formules .fkick::after{content:"";width:36px;height:1px;background:currentColor;opacity:.5}
+#formules .fhead h2{margin:0;display:flex;align-items:center;justify-content:center;gap:18px;font-size:60px;line-height:1;letter-spacing:-0.03em}
+#formules .fhead .n2{font-family:'Fraunces',Georgia,serif;font-style:normal;font-weight:400;font-size:132px;line-height:.72;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #4F6EB8;transform:translateY(4px)}
+#formules .fhead .ft2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+#formules .fork{position:absolute;left:0;right:0;bottom:0;height:58px;pointer-events:none}
+#formules .fork i{position:absolute;display:block;background:rgba(74,54,46,.45)}
+#formules .fork .st{left:50%;top:0;width:1px;height:20px}
+#formules .fork .br{left:25%;right:25%;top:20px;height:1px}
+#formules .fork .lg{top:20px;width:1px;height:38px}
+#formules .fork .lg.a{left:25%}#formules .fork .lg.b{left:75%}
+#formules .fork .dm{left:50%;top:16px;width:8px;height:8px;margin-left:-4px;background:#4F6EB8;transform:rotate(45deg)}
+#formules .fork .mk{position:absolute;bottom:-21px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;color:#4A362E}
+#formules .fork .mk.a{left:25%}#formules .fork .mk.b{left:75%}
+@media (max-width:860px){#formules{background:#F4EEE6 !important}#formules .fsplit{grid-template-columns:minmax(0,1fr)}.fhalf,.fhalf + .fhalf{min-height:0;padding:56px 24px}.fhalf + .fhalf{background:#3A2A22}#formules .ou{top:auto;bottom:auto;display:none}.fhalf .ft{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.fhalf::after,.fhalf .fgo i{transition:none !important}}
+/* Pages SEO : hero en deux colonnes, projets proches, questions fréquentes, autres zones */
+.seoh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:center}
+.seoh h1 .u{white-space:nowrap}
+.seoh .facts{list-style:none;margin:6px 0 0;padding:20px 0 0;border-top:1px solid rgba(74,54,46,.18);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
+.seoh .facts li{display:flex;align-items:center;gap:10px}
+.seoh .facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:#4F6EB8}
+.seofig{margin:0;display:flex;flex-direction:column;gap:12px}
+.seofig img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(74,54,46,.16)}
+.seofig figcaption{font-size:14px;opacity:.75}
+.seofig figcaption a{font-weight:600;border-bottom:1px solid currentColor}
+.seoprj{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+.seoprj a{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+.seoprj img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.seoprj a:hover img{transform:scale(1.02)}
+.seoprj .kk{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#4F6EB8}
+.seoprj .pt{font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.1;letter-spacing:-0.02em}
+.seoprj .pd{font-size:15.5px;opacity:.8}
+.faq{max-width:880px;margin:0 auto}
+.faq details{border-top:1px solid rgba(74,54,46,.2);padding:26px 0}
+.faq details:last-child{border-bottom:1px solid rgba(74,54,46,.2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-family:'Fraunces',Georgia,serif;font-size:25px;line-height:1.2;letter-spacing:-0.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:'Instrument Sans',sans-serif;font-size:30px;line-height:1;color:#4F6EB8;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:14px 0 0;max-width:760px;font-size:17px;line-height:1.6;opacity:.85}
+.zones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px}
+.zones a,.zones span{padding:12px 22px;border-radius:999px;border:1.5px solid rgba(74,54,46,.3);font-weight:600;font-size:15px;color:#4A362E;text-decoration:none;transition:background .3s,border-color .3s}
+.zones a:hover{background:#FFFFFF;border-color:#4F6EB8}
+.zones span{background:#4A362E;border-color:#4A362E;color:#F4EEE6}
+@media (prefers-reduced-motion:reduce){.seoprj img,.faq summary::after{transition:none}}
+/* Guides : article lisible, réponse courte en tête */
+.art{max-width:780px;margin:0 auto}
+.art > * + *{margin-top:18px}
+.art h2{margin:56px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:38px;line-height:1.1;letter-spacing:-0.02em}
+.art p,.art li{font-size:18px;line-height:1.65}
+.art p{margin-bottom:0}
+.art ul,.art ol{margin-bottom:0;padding-left:1.3em;display:grid;gap:10px}
+.art li::marker{color:#4F6EB8;font-weight:700}
+.art a{font-weight:600;border-bottom:1.5px solid currentColor}
+.art table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.5}
+.art th,.art td{text-align:left;vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid rgba(74,54,46,.18)}
+.art th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#4F6EB8}
+.art td:first-child{font-weight:600}
+.bref{margin-top:0;background:#F4EEE6;border-left:3px solid #4F6EB8;padding:26px 30px;border-radius:0 20px 20px 0}
+.bref p{margin:0;font-size:19px}
+.bref .k{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#4F6EB8}
+.byline{margin:0;font-size:15px;opacity:.8}
+.byline a{font-weight:600;border-bottom:1px solid currentColor}
+.ctabox{margin-top:56px !important;background:#3A2A22;color:#F4EEE6;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ctabox p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.15}
+.alire{margin-top:48px !important;padding-top:28px;border-top:1px solid rgba(74,54,46,.18)}
+.alire ul{list-style:none;padding:0;gap:8px}
+/* Guides : sommaire des mentions légales, photo en tête, sources */
+.acc .eyeb{color:#4F6EB8}
+.acc .ttl .u{color:#4F6EB8 !important}
+.gart{display:grid;grid-template-columns:270px minmax(0,780px);gap:88px;align-items:start;justify-content:center}
+.gart .toc{background:#F4EEE6}
+.gart .toc a{border:0;font-weight:500;line-height:1.35}
+.gart .toc a:hover{background:#EADFD2}
+.gart .art{margin:0}
+.art h2{scroll-margin-top:130px}
+.src{margin-top:48px !important;padding-top:28px;border-top:1px solid rgba(74,54,46,.18)}
+.src ul{padding-left:1.1em;gap:6px}
+.src li{font-size:15px !important;line-height:1.5 !important}
+.src a{font-weight:500}
+.art .eyeb{font-size:12px}
+.art .note{font-size:16px;opacity:.8}
+.gfig img{aspect-ratio:5 / 4}
+@media (max-width:900px){.gart,.seoh{grid-template-columns:minmax(0,1fr);gap:32px}.gart .toc{position:static}}
+</style>
+</helmet>
+<div class="grainy" style="--grain: {{grain}}; position: relative; background: #EADFD2; color: #4A362E; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip">
+
+  <!-- HEADER blanc collant -->
+  <header style="position: sticky; top: 0; z-index: 20; height: 104px; box-sizing: border-box; padding: 16px 32px 0; pointer-events: none">
+    <div style="max-width: 1320px; height: 72px; box-sizing: border-box; margin: 0 auto; padding: 0 12px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #FFFFFF; border-radius: 999px; box-shadow: 0 18px 40px rgba(74,54,46,.12), 0 1px 0 rgba(74,54,46,.06); pointer-events: auto">
+      <a href="C-Pervenche.dc.html" aria-label="Léa Nolent Architecture, accueil" style="display: flex; flex-direction: column; align-items: center; line-height: 1.05; border: 1.5px solid #4A362E; border-radius: 999px; padding: 6px 20px; flex: none">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 16px">Léa Nolent</span>
+        <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 14px">Architecture</span>
+      </a>
+      <nav class="n1nav" aria-label="Navigation principale" style="display: flex; gap: 2px">
+        <a class="n1link" href="Page-APropos.dc.html">Qui suis-je</a>
+        <a class="n1link" href="Page-Projets.dc.html">Réalisations</a>
+        <a class="n1link" href="C-Pervenche.dc.html#methode">Méthode</a>
+        <a class="n1link" href="Page-Prestations.dc.html">Prestations</a>
+        <a class="n1link" href="Page-Temoignages.dc.html">Témoignages</a>
+        <a class="n1link" href="Page-Contact.dc.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <a class="n1tel" href="tel:+33635513889" aria-label="Appeler le 06 35 51 38 89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+        <a class="n1cta" href="Page-Contact.dc.html" style="padding: 9px 10px 9px 22px; border-radius: 999px; font-weight: 600; font-size: 15px">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- EN-TÊTE DU GUIDE -->
+  <section class="acc" style="position: relative; overflow: hidden; padding: 48px 32px 88px">
+    <div class="blob slow" aria-hidden="true" style="position: absolute; z-index: -1; width: 520px; height: 440px; left: -200px; bottom: -260px; background: #DDB7B1; opacity: .45"></div>
+    <div class="wrap seoh">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <p class="crumb"><a href="C-Pervenche.dc.html">Accueil</a> <span aria-hidden="true">/</span> <span>Guides</span> <span aria-hidden="true">/</span> <span aria-current="page">Auto-rénovation</span></p>
+        <p class="eyeb">Guide</p>
+        <h1 class="ttl" style="margin: 0; font-size: 58px; line-height: 1.02">Auto-rénovation&nbsp;: <br><span class="u">par où commencer</span>&nbsp;?</h1>
+        <p class="byline">Par <a href="Page-APropos.dc.html">Léa Nolent</a>, architecte inscrite à l’Ordre · Mis à jour le <time datetime="2026-12-17">17 décembre 2026</time></p>
+      </div>
+      <figure class="seofig gfig"><img src="/_blob/c7d2eab5d4dd20c3bbee3629e06f61f2" alt="La table basse et le banc du Studio 33, fabriqués avec le bois de l’ancienne mezzanine"></figure>
+    </div>
+  </section>
+  <section class="acc" style="position: relative; background: #EADFD2; padding: 72px 32px 110px">
+    <div class="gart">
+      <nav class="toc" aria-label="Sommaire"><a href="#etat">Que vérifier avant de commencer&nbsp;?</a><a href="#soi-meme">Que peut-on faire soi-même&nbsp;?</a><a href="#ordre">Dans quel ordre faire les travaux&nbsp;?</a><a href="#demarches">Quelles autorisations demander&nbsp;?</a><a href="#revente">Et si je revends&nbsp;?</a><a href="#exemple">Un exemple&nbsp;: 33&nbsp;m² à Marseille</a></nav>
+      <article class="art">
+<div class="bref"><span class="k">En bref</span> <p>Commencez par un état des lieux et un plan, pas par la démolition. Décidez ce que vous faites et ce que vous confiez, vérifiez les autorisations, puis suivez l’ordre des travaux. Gardez 10 à 15&nbsp;% du budget pour les imprévus.</p></div>
+<h2 id="etat">Que vérifier avant de commencer&nbsp;?</h2>
+<p>Structure, humidité, électricité, plomberie, isolation&nbsp;: ce qui doit être repris fixe le budget et l’ordre des travaux. Le choix de la cuisine vient après.</p>
+<h2 id="soi-meme">Que peut-on faire soi-même&nbsp;?</h2>
+<table><thead><tr><th>À votre portée</th><th>À confier ou à faire vérifier</th></tr></thead><tbody><tr><td>Dépose des revêtements, cloisons non porteuses</td><td>Mur porteur, ouverture dans la structure</td></tr><tr><td>Peinture, enduits, sols, faïence</td><td>Gaz, tableau électrique</td></tr><tr><td>Cuisine, rangements, menuiseries intérieures</td><td>Toiture, façade, travaux en hauteur</td></tr></tbody></table>
+<h2 id="ordre">Dans quel ordre faire les travaux&nbsp;?</h2>
+<ol><li>Démolition et évacuation</li><li>Gros œuvre et ouvertures</li><li>Réseaux&nbsp;: électricité, plomberie, ventilation</li><li>Isolation et cloisons</li><li>Enduits et sols</li><li>Menuiseries et cuisine</li><li>Peinture et finitions</li></ol>
+<h2 id="demarches">Quelles autorisations demander&nbsp;?</h2>
+<ul><li><strong>En mairie</strong>&nbsp;: une déclaration préalable ou un permis pour la façade, les fenêtres, une extension ou un garage de plus de 5&nbsp;m² transformé en pièce.</li><li><strong>En copropriété</strong>&nbsp;: un vote en assemblée générale pour un mur porteur, des fenêtres ou une climatisation.</li><li><strong>Pour l’électricité</strong>&nbsp;: si l’installation est entièrement refaite, une attestation du Consuel peut être exigée avant la remise sous tension.</li></ul>
+<h2 id="revente">Et si je revends&nbsp;?</h2>
+<p>Pendant dix ans, vous répondez des travaux faits vous-même comme un constructeur, garantie décennale comprise. Gardez les factures, les plans et des photos de chaque étape.</p>
+<h2 id="exemple">Un exemple&nbsp;: 33&nbsp;m² à Marseille</h2>
+<p>Pour le <a href="Page-Projet-Studio33.dc.html">Studio 33</a>, le propriétaire a fait les travaux avec ses proches, et appelé un maçon, un plombier, un menuisier et un électricien quand il le fallait. Budget&nbsp;: 20&nbsp;000&nbsp;€ de travaux et 4&nbsp;500&nbsp;€ pour mon accompagnement, de la visite avant achat au suivi du chantier.</p><p>Votre projet est plus simple&nbsp;? Un <a href="Page-Presta-Workshop.dc.html">workshop</a> ou quelques <a href="Page-Presta-AccompagnementChantier.dc.html">visites de chantier</a> suffisent.</p>
+<div class="ctabox"><p>Vous rénovez vous-même&nbsp;? Je vous guide.</p><a class="cta light" href="Page-Contact.dc.html" style="padding: 16px 26px; border-radius: 999px; font-weight: 600">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a></div>
+<div class="src"><p class="eyeb" style="margin: 0 0 12px">Sources</p><ul><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F17578" rel="noopener">Service-public.gouv.fr, déclaration préalable de travaux</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F36776" rel="noopener">Service-public.gouv.fr, transformer un garage en pièce de vie</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31513" rel="noopener">Service-public.gouv.fr, travaux en copropriété</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A18102" rel="noopener">Service-public.gouv.fr, vendre un logement après des travaux faits soi-même</a></li></ul></div>
+<nav class="alire" aria-label="À lire aussi"><p class="eyeb" style="margin: 0 0 12px">À lire aussi</p><ul><li><a href="Page-SEO-Architecte-Renovation.dc.html">Architecte rénovation</a></li><li><a href="Page-SEO-Architecte-Marseille.dc.html">Architecte à Marseille</a></li><li><a href="Page-Guide-Prix-Architecte.dc.html">Combien coûte un architecte pour une rénovation&nbsp;?</a></li></ul></nav>
+      </article>
+    </div>
+  </section>
+  <section class="pf3a">
+    <div class="pf3acard">
+      <span class="orn tl" aria-hidden="true">✦</span><span class="orn tr" aria-hidden="true">✦</span><span class="orn bl" aria-hidden="true">✦</span><span class="orn br" aria-hidden="true">✦</span>
+      <figure class="pf3apor">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="ph"><img src="/_blob/83a59d4b88d24fadbb31834978d327a7" alt="Portrait de Léa Nolent, architecte"></div>
+        <svg class="ring" viewBox="0 0 440 440" aria-hidden="true"><defs><path id="pf3ac" d="M220,220 m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0"></path></defs><circle class="dash" cx="220" cy="220" r="170"></circle><text><textPath href="#pf3ac" textLength="1175" lengthAdjust="spacing">Léa Nolent ✦ architecte ✦ rendez-vous découverte ✦ devis gratuit ✦ </textPath></text></svg>
+        <div class="pf3aseal" aria-hidden="true"><small>Devis</small><i>gratuit</i></div>
+      </figure>
+      <div class="pf3atx">
+        <p class="kick"><span aria-hidden="true">✦</span>On se rencontre&nbsp;?</p>
+        <h2 class="ttl">Un projet&nbsp;? <span class="u">Parlons-en.</span></h2>
+        <p class="lead">Un premier rendez-vous découverte pour faire le point <br>sur votre logement, vos envies et ce que vous pouvez faire vous-même.</p>
+        <p class="pf3arule" aria-hidden="true">✦</p>
+        <p class="pf3asig"><span>À très vite,</span><b>Léa<svg viewBox="0 0 150 26" aria-hidden="true"><path d="M4 16 C 30 4, 52 24, 78 13 S 124 6, 146 14"></path></svg></b></p>
+        <p class="pf3aplace">Aix-en-Provence · Marseille · Les Pennes-Mirabeau</p>
+        <div class="ctas">
+          <a class="cta" href="Page-Contact.dc.html">Réservez un rdv découverte <span class="ar" aria-hidden="true">→</span></a>
+          <a class="lnk" href="Page-Contact.dc.html">Demandez un devis gratuit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer id="pied" style="position: relative; background: #4A362E; color: #F4EEE6; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; padding: 96px 32px 28px; overflow: hidden">
+    <div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px">
+        <p class="ttl tag2" style="margin: 0; max-width: 460px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -0.02em; font-stretch: 90%">Votre rénovation, <span class="u" style="color: rgb(134, 166, 234)">vos mains</span>, <br>une architecte à vos côtés.</p>
+        <nav aria-label="Plan du site"><p class="colh">Explorer</p><div class="links"><a href="Page-APropos.dc.html">Qui suis-je <span class="ar" aria-hidden="true">→</span></a><a href="Page-Projets.dc.html">Réalisations <span class="ar" aria-hidden="true">→</span></a><a href="Page-Prestations.dc.html">Prestations <span class="ar" aria-hidden="true">→</span></a><a href="Page-Temoignages.dc.html">Témoignages <span class="ar" aria-hidden="true">→</span></a><a href="Page-Contact.dc.html">Contact <span class="ar" aria-hidden="true">→</span></a></div></nav>
+        <div><p class="colh">Contact</p><div class="links"><a href="tel:+33635513889">06 35 51 38 89</a><a href="mailto:lea.nolent@gmail.com">lea.nolent@gmail.com</a><span style="font-size: 15px; opacity: .7; margin-top: 6px">Aix-en-Provence · Marseille<br>Les Pennes-Mirabeau</span></div></div>
+        <div><p class="colh">Suivre</p><div class="links"><a href="https://www.instagram.com/lea.nolent.archi/">Instagram <span class="ar" aria-hidden="true">↗</span></a><a href="#contact">Google Business <span style="font-size: 13px; opacity: .6">[à venir]</span></a></div></div>
+        <nav aria-label="Architecte près de chez vous" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 36px; padding-top: 28px; border-top: 1px solid rgba(244,238,230,.2)"><p class="colh" style="margin: 0">Architecte</p><a href="Page-SEO-Architecte-Aix.dc.html">Architecte à Aix-en-Provence</a><a href="Page-SEO-Architecte-Marseille.dc.html">Architecte à Marseille</a><a href="Page-SEO-Architecte-PennesMirabeau.dc.html">Architecte aux Pennes-Mirabeau</a><a href="Page-SEO-Architecte-Renovation.dc.html">Architecte rénovation</a></nav>
+      </div>
+
+      <a class="wm" href="#accueil" aria-label="Léa Nolent Architecture, retour en haut de page" style="display: flex; flex-direction: column; color: #F4EEE6">
+        <span class="wordmark">Léa Nolent</span>
+        <span style="align-self: flex-end; margin-top: 10px; font-size: 13px; letter-spacing: .5em; text-transform: uppercase; font-weight: 600; color: #86A6EA">architecture</span>
+      </a>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; padding-top: 24px; border-top: 1px solid rgba(244,238,230,.2); font-size: 14px">
+        <span style="opacity: .75">© 2026 Léa Nolent Architecture · architecte inscrite à l’Ordre</span>
+        <div style="display: flex; align-items: center; gap: 24px">
+          <a href="Page-MentionsLegales.dc.html">mentions légales</a>
+          <a class="top" href="#accueil" aria-label="Revenir en haut de page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grain":{"editor":"range","default":0.6,"min":0,"max":1,"step":0.05},"$preview":{"width":1440,"height":5150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { grain: this.props.grain ?? 0.6 };
+  }
+}
+</script>
+</body>
+</html>

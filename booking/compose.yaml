@@ -1,0 +1,11 @@
+# Port : SERVICE_PORT (booking/config.ts) et deploy/nginx.conf — les changer ensemble.
+services:
+  booking:
+    build: { context: .., dockerfile: booking/Dockerfile }
+    container_name: lea-nolent-booking
+    ports: ["127.0.0.1:3400:3400"]
+    env_file: .env
+    environment: { BOOKING_LISTEN_HOST: "0.0.0.0" }
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 128m

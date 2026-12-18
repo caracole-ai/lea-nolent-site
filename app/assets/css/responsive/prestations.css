@@ -1,0 +1,20 @@
+/* Adaptations responsives — Prestations : la page des prestations et les 5 fiches.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px) */
+
+/* ===================================================================== mobile ≤ 760 px */
+@media (max-width:760px){
+  /* cartes « prestation » (.pcard) : page Prestations (empilées) et « Les autres prestations » des fiches (carrousel) */
+  :is(.p-prestations,.p-presta) .pcard{gap:12px;padding:24px 22px 22px;border-radius:24px}
+  :is(.p-prestations,.p-presta) .pcard:hover{transform:none}
+  :is(.p-prestations,.p-presta) .pcard .pn{font-size:25px}
+  :is(.p-prestations,.p-presta) .pcard .pd{font-size:15px}
+  .p-presta .pcard.mini{gap:10px;padding:22px 20px 18px}
+  .p-presta .pcard.mini .pn{font-size:22px}
+
+  /* « Ce que vous obtenez » : liste à 16 px */
+  .p-presta .ck{gap:12px}
+  .p-presta .ck li{font-size:16px}
+
+  /* image en arche du hero : pas de zoom au survol sur écran tactile */
+  .p-presta .archimg:hover img{transform:none}
+}

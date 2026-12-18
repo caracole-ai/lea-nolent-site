@@ -1,0 +1,19 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Footer — le grand logo (F1) */
+#pied a{color:#F4EEE6;text-decoration:none;transition:color .25s,opacity .25s}
+#pied a:hover{color:#86A6EA}
+#pied .colh{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#86A6EA}
+#pied .links{display:flex;flex-direction:column;gap:8px;font-size:17px}
+#pied .links a{display:inline-flex;align-items:center;gap:8px}
+#pied .links a .ar{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .links a:hover .ar{opacity:1;transform:none}
+#pied .wordmark{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(88px,17vw,264px);line-height:.82;letter-spacing:-0.045em;white-space:nowrap;font-variation-settings:"SOFT" 0,"opsz" 144}
+#pied .top{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(244,238,230,.5);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
+#pied .top:hover{background:#F4EEE6;border-color:#F4EEE6}
+#pied .top svg{stroke:#F4EEE6;transition:stroke .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+#pied .top:hover svg{stroke:#4A362E;transform:translateY(-3px)}
+#pied .tag2{grid-column:span 2}
+@media (max-width:700px){
+  #pied .tag2{grid-column:auto}
+}

@@ -1,0 +1,50 @@
+/* Mise en page commune : le conteneur « grainy » de toutes les maquettes.
+   Reprend le style en ligne du <div class="grainy"> des maquettes. */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Échelle du site : toutes les tailles sont en rem (converties au build depuis les px des maquettes).
+   La police racine à 0,75rem (12 px) affiche tout le site à 75 % des maquettes, sur toutes les tailles d'écran. */
+html{font-size:.75rem}
+body{background:#EADFD2}
+.grainy{--grain:.6;--header-h:104px;position:relative;background:#EADFD2;color:#4A362E;font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip}
+/* les ancres ne passent pas sous le header collant */
+.grainy section[id],.grainy [id].anchor{scroll-margin-top:110px}
+
+/* les images passent par <picture> (AVIF, WebP) : la balise ne doit pas peser dans la mise en page */
+picture{display:contents}
+picture > source{display:none}
+/* width/height posés sur chaque image (anti-décalage) : la hauteur suit la largeur quand la CSS ne la fixe pas */
+img{height:auto}
+
+/* lien d'évitement, visible au clavier seulement */
+.skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 20px;border-radius:999px;background:#4A362E;color:#F4EEE6;font-weight:600;transition:top .2s}
+.skip:focus{top:16px;color:#F4EEE6}
+:focus-visible{outline:2px solid #4F6EB8;outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* Boutons de la maquette mobile (menu, barre d'action, appels à l'action pleine largeur) :
+   54 px de haut au moins, toute la largeur quand ils portent l'action principale */
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;background:#4A362E;color:#F4EEE6;border:0;transition:transform .15s,background .2s}
+.btn:hover{color:#F4EEE6;background:#21150F}
+.btn:active{transform:scale(.97);background:#21150F}
+.btn .ar{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:14px;flex:none}
+.btn.light{background:#F4EEE6;color:#4A362E}
+.btn.light:active{background:#E4D6C8}
+.icbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid #E2D6C8;background:#FFFFFF;color:#4A362E;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform .15s}
+.icbtn:active{transform:scale(.92)}
+
+/* mobile : texte de base et grain de la maquette 390 px */
+@media (max-width:760px){
+  .grainy{--grain:.55;--header-h:70px;font-size:16px;line-height:1.55}
+  .grainy > main > section::before,.grainy > footer::before{background-size:360px}
+  .grainy section[id],.grainy [id].anchor{scroll-margin-top:76px}
+}
+
+/* grand écran : la maquette 1920 px passe le texte de base à 18 px */
+@media (min-width:1680px){
+  .grainy{--header-h:112px;font-size:18px}
+  .grainy section[id],.grainy [id].anchor{scroll-margin-top:120px}
+}

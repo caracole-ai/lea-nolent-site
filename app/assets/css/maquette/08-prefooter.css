@@ -1,0 +1,52 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Pré-footer 3A · L'invitation */
+.grainy > main > section.pf3a{background-color:#86A6EA}
+.pf3a{position:relative;overflow:hidden;padding:96px 32px 104px;color:#2E211B}
+.pf3a::after{content:"";position:absolute;z-index:-1;width:1100px;height:1100px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(244,238,230,.4),rgba(244,238,230,0) 60%);pointer-events:none}
+.pf3acard{position:relative;max-width:1260px;margin:0 auto;background:#F4EEE6;padding:76px 84px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:84px;align-items:center;box-shadow:inset 0 0 0 14px #F4EEE6,inset 0 0 0 15px rgba(46,33,27,.28),inset 0 0 0 19px #F4EEE6,inset 0 0 0 20px rgba(46,33,27,.16),0 40px 90px rgba(33,21,15,.22)}
+.pf3acard .orn{position:absolute;font-size:15px;line-height:1;color:#4F6EB8}
+.pf3acard .orn.tl{left:30px;top:28px}
+.pf3acard .orn.tr{right:30px;top:28px}
+.pf3acard .orn.bl{left:30px;bottom:28px}
+.pf3acard .orn.br{right:30px;bottom:28px}
+.pf3apor{position:relative;width:440px;height:440px;margin:0;justify-self:center}
+.pf3apor .halo{position:absolute;inset:58px;border-radius:50%;background:#86A6EA;transform:translate(16px,14px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pf3apor .ph{position:absolute;inset:58px;border-radius:50%;overflow:hidden;box-shadow:0 24px 50px rgba(33,21,15,.22)}
+.pf3apor .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pf3apor:hover .ph img{transform:scale(1.06)}
+.pf3apor:hover .halo{transform:translate(-14px,16px)}
+.pf3apor svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:pfspin 40s linear infinite}
+.pf3apor:hover svg.ring{animation-duration:14s}
+.pf3apor text{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;fill:#2E211B}
+.pf3apor .dash{fill:none;stroke:rgba(46,33,27,.4);stroke-width:1;stroke-dasharray:2 7}
+.pf3aseal{position:absolute;z-index:2;right:6px;bottom:22px;width:118px;height:118px;border-radius:50%;background:#4564AC;color:#F4EEE6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px rgba(33,21,15,.25);transform:rotate(-10deg);transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.pf3aseal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(244,238,230,.7)}
+.pf3aseal i{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1;font-weight:400}
+.pf3aseal small{margin-bottom:5px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.pf3apor:hover .pf3aseal{transform:rotate(6deg) scale(1.05)}
+.pf3atx{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.pf3a .kick{margin:0;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#4564AC}
+.pf3a h2{margin:0;font-size:84px;line-height:.96}
+.pf3a .ttl .u{white-space:nowrap;color:#2E211B !important;font-style:italic;text-decoration-color:#4F6EB8;text-decoration-thickness:.05em}
+.pf3a .lead{color:#2E211B}
+.pf3arule{align-self:stretch;display:flex;align-items:center;gap:16px;margin:2px 0;color:#4F6EB8;font-size:13px}
+.pf3arule::before,.pf3arule::after{content:"";flex:1;height:1px;background:rgba(46,33,27,.22)}
+.pf3asig{position:relative;margin:0;display:flex;align-items:baseline;gap:16px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144}
+.pf3asig span{font-size:22px}
+.pf3asig b{position:relative;font-weight:400;font-size:66px;line-height:1;letter-spacing:-0.02em}
+.pf3asig svg{position:absolute;left:-6px;bottom:-16px;width:150px;height:26px;overflow:visible}
+.pf3asig path{fill:none;stroke:#4F6EB8;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.pf3a:hover .pf3asig path{animation:pf3adraw 1.4s cubic-bezier(.2,.7,.2,1)}
+.pf3a .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:6px}
+.pf3a .cta{padding:18px 30px;border-radius:999px;font-weight:600;background:#2E211B}
+.pf3a .cta:hover{background:#21150F}
+.pf3a .lnk{color:#2E211B}
+.pf3aplace{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4A362E}
+@keyframes pfspin{to{transform:rotate(360deg)}}
+@keyframes pf3adraw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .pf3apor svg.ring{animation:none}
+  .pf3a:hover .pf3asig path{animation:none}
+  .pf3apor .halo,.pf3aseal,.pf3apor .ph img{transition:none}
+}

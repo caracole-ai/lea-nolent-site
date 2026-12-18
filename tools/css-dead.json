@@ -1,0 +1,238 @@
+[
+ {
+  "media": "",
+  "sel": ".row"
+ },
+ {
+  "media": "",
+  "sel": ".row:hover"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn .dot"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn:hover .dot"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn:hover .lift"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn .lift"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn .lbl,.stepbtn .cap"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn:hover .lbl,.stepbtn:hover .cap"
+ },
+ {
+  "media": "",
+  "sel": ".stepbtn .ul"
+ },
+ {
+  "media": "",
+  "sel": ".trackfill"
+ },
+ {
+  "media": "",
+  "sel": ".navbtn"
+ },
+ {
+  "media": "",
+  "sel": ".navbtn:hover"
+ },
+ {
+  "media": "@media (max-width:760px)",
+  "sel": ".stepbtn .lbl,.stepbtn .cap"
+ },
+ {
+  "media": "@media (max-width:760px)",
+  "sel": ".stepbtn .dot"
+ },
+ {
+  "media": "@media (max-width:760px)",
+  "sel": ".trackline"
+ },
+ {
+  "media": "@media (prefers-reduced-motion:reduce)",
+  "sel": ".stepbtn .dot,.fade,.trackfill,.stepbtn .ul"
+ },
+ {
+  "media": "",
+  "sel": ".play"
+ },
+ {
+  "media": "",
+  "sel": ".play:hover"
+ },
+ {
+  "media": "",
+  "sel": ".ring.r2"
+ },
+ {
+  "media": "",
+  "sel": ".h3a"
+ },
+ {
+  "media": "",
+  "sel": ".h3a.b"
+ },
+ {
+  "media": "",
+  "sel": ".h3a.c"
+ },
+ {
+  "media": "",
+  "sel": ".h3a img"
+ },
+ {
+  "media": "",
+  "sel": ".h3a:hover img"
+ },
+ {
+  "media": "",
+  "sel": ".h3ul"
+ },
+ {
+  "media": "",
+  "sel": ".p1f"
+ },
+ {
+  "media": "",
+  "sel": ".p1f > *"
+ },
+ {
+  "media": "",
+  "sel": ".p1f::before"
+ },
+ {
+  "media": "",
+  "sel": ".p1f::after"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover::before"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover::after"
+ },
+ {
+  "media": "",
+  "sel": ".p1f .ic"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover .ic"
+ },
+ {
+  "media": "",
+  "sel": ".p1f .t"
+ },
+ {
+  "media": "",
+  "sel": ".p1f .t em"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover .t"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover .t em"
+ },
+ {
+  "media": "",
+  "sel": ".p1f .d"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover .d"
+ },
+ {
+  "media": "",
+  "sel": ".p1f .go"
+ },
+ {
+  "media": "",
+  "sel": ".p1f:hover .go"
+ },
+ {
+  "media": "@media (prefers-reduced-motion:reduce)",
+  "sel": ".p1f,.p1f::before,.p1f::after,.p1f .ic,.p1f .go"
+ },
+ {
+  "media": "",
+  "sel": ".p1card"
+ },
+ {
+  "media": "",
+  "sel": ".p1card .grp + .grp"
+ },
+ {
+  "media": "",
+  "sel": ".p1card .gh"
+ },
+ {
+  "media": "",
+  "sel": ".p1card .rule"
+ },
+ {
+  "media": "",
+  "sel": ".p1it"
+ },
+ {
+  "media": "",
+  "sel": ".p1it:hover"
+ },
+ {
+  "media": "",
+  "sel": ".p1it .n"
+ },
+ {
+  "media": "",
+  "sel": ".p1it .p"
+ },
+ {
+  "media": "",
+  "sel": ".p1it .p small,.p1it .p small"
+ },
+ {
+  "media": "",
+  "sel": ".p1it .ds"
+ },
+ {
+  "media": "",
+  "sel": ".ctaband"
+ },
+ {
+  "media": "",
+  "sel": ".grainy > section.ctaband"
+ },
+ {
+  "media": "",
+  "sel": ".ctaband .halo2"
+ },
+ {
+  "media": "",
+  "sel": ".ctaband .ttl .u"
+ },
+ {
+  "media": "",
+  "sel": ".band.b3"
+ }
+]

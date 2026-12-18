@@ -1,0 +1,56 @@
+/* Adaptations responsives — Pages intérieures : qui suis-je, contact, témoignages, mentions légales, prestations et fiches prestation.
+   mobile ≤ 760 px (maquette 390 px) · tablette ≤ 1100 px · grand écran ≥ 1680 px (maquette 1920 px)
+   Règles génériques des composants communs de maquette/07-pages.css (aussi utilisés par les prestations,
+   les projets et les pages locales) ; ce qui est propre à une page vit dans son <style scoped>. */
+
+/* ===================================================================== tablette ≤ 1100 px */
+@media (max-width:1100px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bigq{gap:56px}
+  .legal{grid-template-columns:220px minmax(0,1fr);gap:48px}
+}
+
+/* ===================================================================== mobile ≤ 760 px */
+@media (max-width:760px){
+  /* fil d'Ariane : cible tactile agrandie sans changer la hauteur de la ligne */
+  .crumb{gap:8px;font-size:12.5px}
+  .crumb a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+  /* typographie : titres de section autour de 40 px (maquette mobile) */
+  .eyeb{gap:12px;font-size:11.5px;letter-spacing:.2em}
+  .eyeb::before{width:28px}
+  .lead{font-size:17px}
+  .h2{font-size:40px;line-height:1.02}
+
+  /* grilles en une colonne */
+  .grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tgrid{gap:16px}
+
+  /* cartes : rien ne dépend du survol */
+  .card{padding:28px 24px;border-radius:24px}
+  .card:hover,.tcard:hover{transform:none}
+  .card .ct{margin-top:16px;font-size:23px}
+  .tcard{gap:18px;padding:28px 24px 24px;border-radius:24px}
+  .tcard .qm{font-size:80px;height:32px}
+
+  /* grande citation (témoignages) */
+  .bigq{grid-template-columns:minmax(0,1fr);gap:36px}
+  .bigq blockquote{font-size:28px;line-height:1.25}
+
+  /* étapes numérotées */
+  .stp{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 0}
+  .stp .outline{font-size:64px}
+  .stp h3{font-size:26px}
+  .stp p{font-size:16px}
+
+  /* coordonnées : pas de décalage au survol sur écran tactile */
+  .cline:hover{padding-left:4px}
+
+  /* mentions légales : le sommaire passe au-dessus du texte */
+  .legal{grid-template-columns:minmax(0,1fr);gap:36px}
+  .toc{position:static;padding:12px;border-radius:20px}
+  .toc a{padding:10px 12px}
+  .legal section{padding-bottom:28px;margin-bottom:28px}
+  .legal h2{margin-bottom:12px;font-size:27px;line-height:1.15}
+  .legal p{font-size:16px}
+}

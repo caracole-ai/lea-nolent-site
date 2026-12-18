@@ -1,0 +1,72 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Guides : article lisible, réponse courte en tête */
+.art{max-width:780px;margin:0 auto}
+.art > * + *{margin-top:18px}
+.art h2{margin:56px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:38px;line-height:1.1;letter-spacing:-0.02em}
+.art p,.art li{font-size:18px;line-height:1.65}
+.art p{margin-bottom:0}
+.art ul,.art ol{margin-bottom:0;padding-left:1.3em;display:grid;gap:10px}
+.art li::marker{color:#4F6EB8;font-weight:700}
+.art a{font-weight:600;border-bottom:1.5px solid currentColor}
+.art table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.5}
+.art th,.art td{text-align:left;vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid rgba(74,54,46,.18)}
+.art th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#4F6EB8}
+.art td:first-child{font-weight:600}
+.bref{margin-top:0;background:#F4EEE6;border-left:3px solid #4F6EB8;padding:26px 30px;border-radius:0 20px 20px 0}
+.bref p{margin:0;font-size:19px}
+.bref .k{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#4F6EB8}
+.byline{margin:0;font-size:15px;opacity:.8}
+.byline a{font-weight:600;border-bottom:1px solid currentColor}
+.ctabox{margin-top:56px !important;background:#3A2A22;color:#F4EEE6;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ctabox p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1.15}
+.alire{margin-top:48px !important;padding-top:28px;border-top:1px solid rgba(74,54,46,.18)}
+.alire ul{list-style:none;padding:0;gap:8px}
+/* Guides : sommaire des mentions légales, photo en tête, sources */
+.acc .eyeb{color:#4F6EB8}
+.acc .ttl .u,.acc .stp h3 em,.acc .selb h3 em,.acc .seoprj em{color:#4F6EB8 !important}
+.seo .pbcard .gh{color:#4564AC}
+.seo .pbcard .it .n .u{text-decoration-color:#86A6EA}
+.seo .pb .hdb h2{margin:0;font-size:84px;line-height:.94}
+.seo .ideas.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.seo .idea h3{font-size:28px;margin:6px 0 10px}
+.seo .selb{min-height:430px}
+.seo .ideas:not(.four) .ph{aspect-ratio:1 / 1}
+.seo .selb h3{font-size:42px}
+.seo .credit{margin:36px 0 0;font-size:14px;opacity:.7}
+.locg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:80px;align-items:center}
+.locg .ph{position:relative;z-index:6;aspect-ratio:4 / 5;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px rgba(74,54,46,.16)}
+.locg .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.locg .tx{display:flex;flex-direction:column;gap:18px}
+.locg .steps2{margin-top:18px}
+.stp p a{font-weight:600;border-bottom:1px solid currentColor}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:80px;align-items:start}
+.qr .faq{max-width:none;margin:0}
+.qr .gcards{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px}
+.qr .gcards a{background:#EADFD2;padding:22px 24px}
+.qr .gcards .gt{font-size:22px}
+@media (max-width:900px){
+  .locg,.qr,.seoh,.ideas,.seo .ideas.four{grid-template-columns:minmax(0,1fr)}
+  .locg,.qr{gap:40px}
+  .seo .pb .hdb{grid-template-columns:minmax(0,1fr)}
+  .seo .pb .hdb h2{font-size:52px}
+  .pbcard{padding:40px 24px}
+}
+.acc .ttl .u{color:#4F6EB8 !important}
+.gart{display:grid;grid-template-columns:270px minmax(0,780px);gap:88px;align-items:start;justify-content:center}
+.gart .toc{background:#F4EEE6}
+.gart .toc a{border:0;font-weight:500;line-height:1.35}
+.gart .toc a:hover{background:#EADFD2}
+.gart .art{margin:0}
+.art h2{scroll-margin-top:130px}
+.src{margin-top:48px !important;padding-top:28px;border-top:1px solid rgba(74,54,46,.18)}
+.src ul{padding-left:1.1em;gap:6px}
+.src li{font-size:15px !important;line-height:1.5 !important}
+.src a{font-weight:500}
+.art .eyeb{font-size:12px}
+.art .note{font-size:16px;opacity:.8}
+.gfig img{aspect-ratio:5 / 4}
+@media (max-width:900px){
+  .gart,.seoh{grid-template-columns:minmax(0,1fr);gap:32px}
+  .gart .toc{position:static}
+}

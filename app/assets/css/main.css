@@ -1,0 +1,35 @@
+/* Feuille de style du site, dans l'ordre de la cascade.
+   1. polices hébergées
+   2. CSS des maquettes desktop 1440 px (générée, voir tools/build-css.py)
+   3. mise en page commune et utilitaires (écrits à la main)
+   4. adaptations : mobile (≤ 760 px), tablette (≤ 1100 px), grand écran (≥ 1680 px)
+
+   Points de rupture, les mêmes partout :
+   - mobile     : max-width: 760px   (maquette C-Pervenche-Mobile, 390 px)
+   - tablette   : max-width: 1100px  (la nav desktop disparaît, comme dans la maquette)
+   - grand écran: min-width: 1680px  (maquette C-Pervenche-XL, 1920 px) */
+@import './fonts.css';
+
+@import './maquette/00-base.css';
+@import './maquette/01-footer.css';
+@import './maquette/02-instagram.css';
+@import './maquette/03-header.css';
+@import './maquette/04-home.css';
+@import './maquette/05-prestations-colonnes.css';
+@import './maquette/06-base-calques.css';
+@import './maquette/07-pages.css';
+@import './maquette/08-prefooter.css';
+@import './maquette/09-formules.css';
+@import './maquette/10-seo.css';
+@import './maquette/11-guides.css';
+@import './maquette/12-carte.css';
+
+@import './layout.css';
+@import './utilities.css';
+
+@import './responsive/base.css';
+@import './responsive/home.css';
+@import './responsive/pages.css';
+@import './responsive/prestations.css';
+@import './responsive/projets.css';
+@import './responsive/seo-guides.css';

@@ -1,0 +1,79 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Deux façons de rénover : la barre pleine largeur en deux moitiés */
+#formules .fsplit{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fhalf{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;min-height:340px;box-sizing:border-box;padding:84px 72px;color:#4A362E}
+.fhalf + .fhalf{color:#F4EEE6}
+.fhalf::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(74,54,46,.06);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.fhalf + .fhalf::after{background:rgba(244,238,230,.06)}
+.fhalf:hover{color:#4A362E}
+.fhalf + .fhalf:hover{color:#F4EEE6}
+.fhalf:hover::after,.fhalf:focus-visible::after{transform:scaleY(1)}
+.fhalf .fno{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.fhalf + .fhalf .fno{color:#86A6EA}
+.fhalf .ft{display:block;font-size:64px;line-height:.98}
+.fhalf .ft .u{color:#4A362E;text-decoration-color:#86A6EA}
+.fhalf + .fhalf .ft .u{color:#86A6EA}
+.fhalf .fd{font-size:18px;line-height:1.5;max-width:420px}
+.fhalf .fgo{margin-top:auto;display:inline-flex;align-items:center;gap:14px;padding:16px 26px 16px 30px;border-radius:999px;background:#4A362E;color:#F4EEE6;font-size:16px;font-weight:600;transition:background .25s}
+.fhalf + .fhalf .fgo{background:#F4EEE6;color:#3A2A22}
+.fhalf:hover .fgo{background:#21150F}
+.fhalf + .fhalf:hover .fgo{background:#FFFFFF}
+.fhalf .fgo i{position:relative;display:block;width:22px;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.fhalf .fgo i::after{content:"";position:absolute;right:0;top:-3.5px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.fhalf:hover .fgo i{transform:translateX(5px)}
+#formules .ou{position:absolute;z-index:2;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:26px;color:#4A362E;pointer-events:none}
+/* En-tête des deux formules : le titre, puis une fourche qui descend vers chacune des deux moitiés */
+#formules .fhead{position:relative;z-index:3;height:300px;box-sizing:border-box;padding-top:72px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#formules .fkick{margin:0;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#4A362E}
+#formules .fkick::before,#formules .fkick::after{content:"";width:36px;height:1px;background:currentColor;opacity:.5}
+#formules .fhead h2{margin:0;display:flex;align-items:center;justify-content:center;gap:18px;font-size:60px;line-height:1;letter-spacing:-0.03em}
+#formules .fhead .n2{font-family:'Fraunces',Georgia,serif;font-style:normal;font-weight:400;font-size:132px;line-height:.72;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #4F6EB8;transform:translateY(4px)}
+#formules .fhead .ft2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+#formules .fork{position:absolute;left:0;right:0;bottom:0;height:58px;pointer-events:none}
+#formules .fork i{position:absolute;display:block;background:rgba(74,54,46,.45)}
+#formules .fork .st{left:50%;top:0;width:1px;height:20px}
+#formules .fork .br{left:25%;right:25%;top:20px;height:1px}
+#formules .fork .lg{top:20px;width:1px;height:38px}
+#formules .fork .lg.a{left:25%}
+#formules .fork .lg.b{left:75%}
+#formules .fork .dm{left:50%;top:16px;width:8px;height:8px;margin-left:-4px;background:#4F6EB8;transform:rotate(45deg)}
+#formules .fork .mk{position:absolute;bottom:-21px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#EADFD2;border:1.5px solid #86A6EA;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;color:#4A362E}
+#formules .fork .mk.a{left:25%}
+#formules .fork .mk.b{left:75%}
+#artisans .acta{display:inline-flex;align-items:center;gap:12px}
+#artisans .acta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#artisans .acta:hover .ar{transform:translateX(5px)}
+@media (max-width:860px){
+  #formules{background:#F4EEE6 !important}
+  #formules .fsplit{grid-template-columns:minmax(0,1fr)}
+  .fhalf,.fhalf + .fhalf{min-height:0;padding:56px 24px}
+  .fhalf + .fhalf{background:#3A2A22}
+  #formules .ou{top:auto;bottom:auto;display:none}
+  .fhalf .ft{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fhalf::after,.fhalf .fgo i,#artisans .acta .ar{transition:none !important}
+}
+.m3{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.m3 li{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 26px 34px;border-top:2px solid #4A362E;border-left:1px solid rgba(74,54,46,.35);transition:background .5s}
+.m3 li:first-child{border-left:0}
+.m3 li:hover{background:rgba(74,54,46,.04)}
+.m3 li:nth-child(1){min-height:250px}
+.m3 li:nth-child(2){min-height:310px}
+.m3 li:nth-child(3){min-height:370px}
+.m3 li:nth-child(4){min-height:430px}
+.m3 li:nth-child(5){min-height:490px}
+.m3 .no{font-family:'Fraunces',Georgia,serif;font-size:64px;line-height:.8;font-weight:400;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.3px #4F6EB8}
+.m3 h3{margin:6px 0 0;font-size:34px;line-height:1}
+.m3 .pr{margin:0;font-size:16px;line-height:1.45}
+.m3 .lv{margin:auto 0 0;font-size:14px;line-height:1.45;font-style:italic;opacity:.85}
+.m3 .ground{height:2px;background:#4A362E}
+@media (max-width:900px){
+  .m3{grid-template-columns:minmax(0,1fr)}
+  .m3 li{min-height:0 !important;border-left:0}
+}
+.m3 .lv .lk{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-style:normal;color:#4F6EB8}
+@media (prefers-reduced-motion:reduce){
+  .fhalf::after,.fhalf .fgo i{transition:none !important}
+}

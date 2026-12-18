@@ -1,0 +1,22 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Typo T1 : titres en Fraunces, texte en Instrument Sans */
+.ttl{font-family:'Fraunces',Georgia,serif !important;font-weight:380 !important;font-stretch:normal !important;letter-spacing:-0.03em !important;font-variation-settings:"SOFT" 60,"opsz" 144}
+.tcard .qm{font-family:'Fraunces',Georgia,serif}
+/* H3 · titre centré, trois arches qui montent et flottent */
+.h3trust{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.h3trust svg{color:#86A6EA}
+@media (prefers-reduced-motion:reduce){
+  .h3a,.h3ul,#accueil .h3r{animation:none}
+}
+@keyframes h3rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#accueil .h3r{animation:h3rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+#accueil .h3d1{animation-delay:.15s}
+#accueil .h3d2{animation-delay:.3s}
+#accueil .h3d3{animation-delay:.45s}
+#accueil .h3d4{animation-delay:.6s}
+#accueil .cta{display:inline-flex;align-items:center;gap:12px}
+#accueil .cta .ar{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#accueil .cta:hover .ar{transform:translateX(5px)}
+#accueil .lnk{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+#prestations div:has(> .p1f:hover) > .p1f:not(:hover){opacity:.5;filter:saturate(.7);transform:scale(.98)}

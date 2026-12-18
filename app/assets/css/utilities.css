@@ -1,0 +1,27 @@
+/* Utilitaires partagés.
+
+   Mot souligné en italique (.u) : pervenche par défaut dans les titres (règle de la maquette).
+   Quand la maquette posait une autre couleur à la main, utiliser un modificateur : */
+.u--pervenche{color:#86A6EA}
+.u--fonce{color:#4F6EB8}
+.u--brun{color:#4A362E;text-decoration-color:#4A362E}
+
+/* Retours à la ligne voulus par la maquette, propres à une taille d'écran.
+   Un <br> sans classe vaut partout ; .br-d seulement au-dessus de 760 px, .br-m seulement en dessous. */
+@media (max-width:760px){
+  br.br-d{display:none}
+}
+@media (min-width:761px){
+  br.br-m{display:none}
+}
+
+/* Variantes de texte propres à une taille d'écran (la maquette mobile raccourcit certains textes) */
+@media (max-width:760px){
+  .only-d{display:none !important}
+}
+@media (min-width:761px){
+  .only-m{display:none !important}
+}
+
+/* texte réservé aux lecteurs d'écran */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

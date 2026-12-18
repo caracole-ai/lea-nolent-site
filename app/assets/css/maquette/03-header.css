@@ -1,0 +1,16 @@
+/* Généré par tools/build-css.py depuis les maquettes : ne pas éditer à la main.
+   Les adaptations responsives vivent dans ../responsive/. */
+/* Nav — la capsule (N1) */
+.n1link{position:relative;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:500;transition:background .3s,color .3s}
+.n1link:hover{background:#F4EEE6;color:#21150F}
+.n1link.on{background:#EADFD2}
+.n1link.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#86A6EA}
+.n1tel{width:44px;height:44px;border-radius:50%;border:1.5px solid #E2D6C8;display:inline-flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.n1tel:hover{border-color:#4A362E;background:#F4EEE6}
+.n1cta{display:inline-flex;align-items:center;gap:10px;background:#4A362E;color:#F4EEE6;transition:background .3s}
+.n1cta:hover{background:#21150F;color:#F4EEE6}
+.n1cta .ar{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#86A6EA;color:#21150F;align-items:center;justify-content:center;font-size:13px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.n1cta:hover .ar{transform:rotate(-45deg)}
+@media (max-width:1100px){
+  .n1nav{display:none}
+}

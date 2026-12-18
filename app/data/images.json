@@ -1,0 +1,268 @@
+{
+  "chambre-niches-lumineuses": {
+    "src": "/images/chambre-niches-lumineuses.jpg",
+    "width": 1035,
+    "height": 745
+  },
+  "croquis-coupe-alcove": {
+    "src": "/images/croquis-coupe-alcove.jpg",
+    "width": 1112,
+    "height": 906
+  },
+  "house-vt-aix-collage-ambiance": {
+    "src": "/images/house-vt-aix-collage-ambiance.jpg",
+    "width": 1440,
+    "height": 1800
+  },
+  "house-vt-aix-sejour-cheminee": {
+    "src": "/images/house-vt-aix-sejour-cheminee.jpg",
+    "width": 1800,
+    "height": 1350
+  },
+  "house-vt-cinq-scenarios-3d": {
+    "src": "/images/house-vt-cinq-scenarios-3d.jpg",
+    "width": 1440,
+    "height": 1800
+  },
+  "house-vt-planche-analyse": {
+    "src": "/images/house-vt-planche-analyse.jpg",
+    "width": 1440,
+    "height": 1800
+  },
+  "house-vt-planche-preconisations": {
+    "src": "/images/house-vt-planche-preconisations.jpg",
+    "width": 1440,
+    "height": 1800
+  },
+  "house-vt-sejour-cuisine-cote": {
+    "src": "/images/house-vt-sejour-cuisine-cote.jpg",
+    "width": 1800,
+    "height": 1350
+  },
+  "house-vt-sejour-face-cheminee": {
+    "src": "/images/house-vt-sejour-face-cheminee.jpg",
+    "width": 1800,
+    "height": 1350
+  },
+  "le-garbin-calas-scenario-b-3d": {
+    "src": "/images/le-garbin-calas-scenario-b-3d.jpg",
+    "width": 1600,
+    "height": 1359
+  },
+  "le-garbin-calas-scenario-c-3d": {
+    "src": "/images/le-garbin-calas-scenario-c-3d.jpg",
+    "width": 1600,
+    "height": 1200
+  },
+  "le-garbin-scenario-a-3d": {
+    "src": "/images/le-garbin-scenario-a-3d.jpg",
+    "width": 1600,
+    "height": 1387
+  },
+  "le-garbin-scenario-a-dessus": {
+    "src": "/images/le-garbin-scenario-a-dessus.png",
+    "width": 1083,
+    "height": 907
+  },
+  "le-garbin-scenario-b-dessus": {
+    "src": "/images/le-garbin-scenario-b-dessus.png",
+    "width": 1017,
+    "height": 895
+  },
+  "le-garbin-scenario-c-dessus": {
+    "src": "/images/le-garbin-scenario-c-dessus.png",
+    "width": 1025,
+    "height": 888
+  },
+  "lea-nolent-portrait": {
+    "src": "/images/lea-nolent-portrait.jpg",
+    "width": 1000,
+    "height": 1000
+  },
+  "lea-nolent-rendez-vous-client": {
+    "src": "/images/lea-nolent-rendez-vous-client.jpg",
+    "width": 1095,
+    "height": 1642
+  },
+  "loft-milan-verriere": {
+    "src": "/images/loft-milan-verriere.jpg",
+    "width": 1451,
+    "height": 879
+  },
+  "nuit-prat-bureau-etageres-3d": {
+    "src": "/images/nuit-prat-bureau-etageres-3d.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-bureau-fauteuil-3d": {
+    "src": "/images/nuit-prat-bureau-fauteuil-3d.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-chambre-tete-de-lit-3d": {
+    "src": "/images/nuit-prat-chambre-tete-de-lit-3d.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-coin-nuit-voilages-3d": {
+    "src": "/images/nuit-prat-coin-nuit-voilages-3d.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-existant-bureau-bibliotheques": {
+    "src": "/images/nuit-prat-existant-bureau-bibliotheques.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-existant-canape": {
+    "src": "/images/nuit-prat-existant-canape.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-existant-lit-armoire": {
+    "src": "/images/nuit-prat-existant-lit-armoire.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-existant-murs-bordeaux": {
+    "src": "/images/nuit-prat-existant-murs-bordeaux.jpg",
+    "width": 1148,
+    "height": 900
+  },
+  "nuit-prat-marseille-chambre-3d": {
+    "src": "/images/nuit-prat-marseille-chambre-3d.jpg",
+    "width": 1560,
+    "height": 1800
+  },
+  "nuit-prat-plans-existant": {
+    "src": "/images/nuit-prat-plans-existant.png",
+    "width": 1480,
+    "height": 780
+  },
+  "nuit-prat-plans-projet": {
+    "src": "/images/nuit-prat-plans-projet.png",
+    "width": 1480,
+    "height": 780
+  },
+  "sejour-colore-banquette": {
+    "src": "/images/sejour-colore-banquette.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-coin-bureau": {
+    "src": "/images/studio-33-coin-bureau.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-coin-repas": {
+    "src": "/images/studio-33-coin-repas.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-cuisine-apres": {
+    "src": "/images/studio-33-cuisine-apres.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-cuisine-avant": {
+    "src": "/images/studio-33-cuisine-avant.jpg",
+    "width": 1800,
+    "height": 1243
+  },
+  "studio-33-cuisine-en-l": {
+    "src": "/images/studio-33-cuisine-en-l.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-cuisine-tomettes": {
+    "src": "/images/studio-33-cuisine-tomettes.jpg",
+    "width": 1629,
+    "height": 1086
+  },
+  "studio-33-evier-pierre": {
+    "src": "/images/studio-33-evier-pierre.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-marches-cloison-vitree": {
+    "src": "/images/studio-33-marches-cloison-vitree.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-marches-coin-nuit-pablo": {
+    "src": "/images/studio-33-marches-coin-nuit-pablo.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-marseille-sejour": {
+    "src": "/images/studio-33-marseille-sejour.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-pile-marseillaise-coin-repas": {
+    "src": "/images/studio-33-pile-marseillaise-coin-repas.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-placards-estrade": {
+    "src": "/images/studio-33-placards-estrade.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-plan-anime": {
+    "src": "/images/studio-33-plan-anime.gif",
+    "width": 432,
+    "height": 768,
+    "animated": true
+  },
+  "studio-33-plan-existant": {
+    "src": "/images/studio-33-plan-existant.png",
+    "width": 800,
+    "height": 1370
+  },
+  "studio-33-plan-projet": {
+    "src": "/images/studio-33-plan-projet.png",
+    "width": 720,
+    "height": 620
+  },
+  "studio-33-salle-de-bain-apres": {
+    "src": "/images/studio-33-salle-de-bain-apres.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-33-salle-de-bain-avant": {
+    "src": "/images/studio-33-salle-de-bain-avant.jpg",
+    "width": 1800,
+    "height": 1350
+  },
+  "studio-33-sejour-avant": {
+    "src": "/images/studio-33-sejour-avant.jpg",
+    "width": 1800,
+    "height": 1350
+  },
+  "studio-33-sejour-bureau-canape": {
+    "src": "/images/studio-33-sejour-bureau-canape.jpg",
+    "width": 1800,
+    "height": 1200
+  },
+  "studio-33-table-basse-bois-recupere": {
+    "src": "/images/studio-33-table-basse-bois-recupere.jpg",
+    "width": 1200,
+    "height": 1800
+  },
+  "studio-mezzanine-verriere": {
+    "src": "/images/studio-mezzanine-verriere.jpg",
+    "width": 1642,
+    "height": 1095
+  },
+  "texture-grain": {
+    "src": "/images/texture-grain.jpg",
+    "width": 1080,
+    "height": 1080
+  },
+  "visite-avant-achat-salon-cheminee": {
+    "src": "/images/visite-avant-achat-salon-cheminee.jpg",
+    "width": 1076,
+    "height": 717
+  }
+}

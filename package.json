@@ -1,0 +1,36 @@
+{
+  "name": "lea-nolent-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit -p .nuxt/tsconfig.app.json && vue-tsc --noEmit -p .nuxt/tsconfig.server.json",
+    "booking:dev": "node --env-file=booking/.env --watch booking/server.ts",
+    "booking:test": "node --test \"booking/**/*.test.ts\" \"shared/booking/**/*.test.ts\"",
+    "booking:check": "tsc -p booking/tsconfig.json",
+    "booking:probe": "node --env-file=booking/.env booking/scripts/probe.ts",
+    "images": "node tools/build-images.mjs",
+    "maquettes": "python3 tools/serve-maquettes.py 4401"
+  },
+  "dependencies": {
+    "@nuxt/image": "^2.2.1",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "playwright": "^1.66.0",
+    "postcss-pxtorem": "^6.1.0",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.3"
+  },
+  "overrides": {
+    "readdir-glob": "^4.0.0",
+    "tar": "^8.0.2"
+  }
+}
