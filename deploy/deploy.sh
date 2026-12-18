@@ -28,10 +28,10 @@ bash deploy/git-a-jour.sh
 
 npm run booking:test
 
-# Les pages : envoyées d'ici à la première mise en ligne seulement. Ensuite, elles partent du Mac de Léa
+# Les pages : envoyées d'ici à la première mise en ligne seulement. Ensuite, elles partent de l'ordinateur de Léa
 # (npm run publier), seul à avoir ses mises à jour : les renvoyer d'ici les effacerait en ligne.
 if ssh "$DEPLOY_HOST" 'test -f /var/www/lea-nolent/index.html'; then
-  echo "Pages déjà en ligne : non renvoyées (elles sont publiées depuis le Mac de Léa)."
+  echo "Pages déjà en ligne : non renvoyées (elles sont publiées depuis l'ordinateur de Léa)."
 else
   npm run generate
   rsync -a --delete .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"

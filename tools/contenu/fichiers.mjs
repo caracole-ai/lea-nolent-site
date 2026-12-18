@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { join, extname, dirname } from 'node:path'
 import { ETAT_FILE, PHOTOS, TEXTES, ignore, rubrique } from './config.mjs'
+import { texteDocument } from './documents.mjs'
 
 const run = promisify(execFile)
 
@@ -83,7 +84,9 @@ export async function inventaire(dossier) {
 export async function lireTexte(chemin) {
   const mode = TEXTES[extname(chemin).toLowerCase()]
   if (mode === 'brut') return readFile(chemin, 'utf8')
-  if (mode === 'textutil') {
+  if (mode === 'document') {
+    // hors de macOS (Windows) : .docx et .odt lus directement, .doc et .rtf refusés avec un message clair
+    if (process.platform !== 'darwin') return texteDocument(chemin, extname(chemin).toLowerCase())
     // textutil : outil de macOS, lit Word, RTF et OpenDocument
     const { stdout } = await run('textutil', ['-convert', 'txt', '-stdout', chemin], { maxBuffer: 32 * 1024 * 1024 })
     return stdout

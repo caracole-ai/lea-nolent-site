@@ -1,0 +1,2 @@
+# Fins de ligne LF partout, sur Mac comme sur Windows : bash refuse un script en CRLF.
+* text=auto eol=lf

@@ -40,14 +40,14 @@ export const RUBRIQUES = [
 export const TEXTES = {
   '.txt': 'brut',
   '.md': 'brut',
-  '.docx': 'textutil',
-  '.doc': 'textutil',
-  '.rtf': 'textutil',
-  '.odt': 'textutil',
+  '.docx': 'document',
+  '.doc': 'document',
+  '.rtf': 'document',
+  '.odt': 'document',
   '.pdf': 'pdf',
 }
 
-/** extensions de photos acceptées ; HEIC passe par sips (macOS), sharp ne le décode pas ; GIF copié tel quel (animation) */
+/** extensions de photos acceptées ; HEIC passe par sips (macOS seulement), sharp ne le décode pas ; GIF copié tel quel (animation) */
 export const PHOTOS = ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.tif', '.tiff', '.avif', '.gif']
 
 /** fichiers et dossiers ignorés : système, verrous d'Office, modèles (« _Modèle projet ») */

@@ -15,6 +15,7 @@ const run = promisify(execFile)
 async function ouvrir(chemin) {
   const ext = extname(chemin).toLowerCase()
   if (ext === '.heic' || ext === '.heif') {
+    if (process.platform !== 'darwin') throw new Error(`${basename(chemin)} : une photo HEIC (iPhone) ne se lit que sur Mac. L'exporter en JPEG, puis la remettre dans le dossier.`)
     const tmp = await mkdtemp(join(tmpdir(), 'contenu-heic-'))
     const jpg = join(tmp, basename(chemin, extname(chemin)) + '.jpg')
     await run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '95', chemin, '--out', jpg])

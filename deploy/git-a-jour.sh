@@ -2,7 +2,7 @@
 # Garde-fou de deploy.sh, sur la machine du développeur. On exige :
 #   - aucune modification non enregistrée (git status vide) ;
 #   - si le dépôt a un serveur « origin » : être à jour avec lui.
-# Les pages de Léa ne passent pas par là : elles partent de son Mac (deploy/publier.sh).
+# Les pages de Léa ne passent pas par là : elles partent de son ordinateur (deploy/publier.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

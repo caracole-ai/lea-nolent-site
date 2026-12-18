@@ -46,7 +46,8 @@ et propose-lui un court message à lui envoyer, qui décrit le besoin ou l'erreu
 3. `npm run contenu -- dossier`. S'il n'est pas configuré, c'est la première fois : lis
    [reference/installation.md](reference/installation.md).
    Si `npm` est introuvable (« command not found »), demande à Léa de quitter complètement Claude
-   (Cmd+Q) et de le rouvrir sur ce dossier ; si ça persiste, c'est pour son développeur.
+   (Mac : Cmd+Q ; Windows : clic droit sur l'icône Claude près de l'horloge, puis Quitter) et de le
+   rouvrir sur ce dossier ; si ça persiste, c'est pour son développeur.
 4. `npm run contenu -- etat` : la liste de ce qui a changé dans son dossier depuis la dernière publication.
 
 Si elle demande un changement sans passer par son dossier (un prix, une phrase de l'accueil),
@@ -121,10 +122,10 @@ Règles communes à toutes les rubriques :
 1. `npm run typecheck` : aucune erreur.
    Puis relis tes changements contre `CLAUDE.md` : liens par `path()`, chiffres depuis `app/data/`,
    entrée `PAGES` (titre, description, `updated`), JSON-LD du type de page, maillage, `seo/llms.txt`.
-2. Un serveur de développement tourne peut-être déjà (une séance précédente) : `lsof -nP -iTCP:3000 -sTCP:LISTEN`.
+2. Un serveur de développement tourne peut-être déjà (une séance précédente) : `curl -fsS -o /dev/null http://localhost:3000/`.
    S'il répond, réutilise-le (Nuxt refuse d'en lancer un second dans le même dépôt) ; sinon `npm run dev`
    en arrière-plan. Ouvre chaque page touchée dans le navigateur de Léa :
-   `open http://localhost:3000/realisations/<adresse>/`.
+   `open http://localhost:3000/realisations/<adresse>/` (sur Windows : `start` à la place de `open`).
 3. Regarde-la aussi toi-même si Google Chrome est installé (`curl` ne suffit pas : la page se construit
    dans le navigateur). Une capture par section, à chaque largeur, chacune dans son fichier :
    `node tools/shoot.mjs <url> .cache/apercu-<page>-<n>-1440.png --width=1440 --scroll --selector="main > section:nth-of-type(<n>)"`,

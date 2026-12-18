@@ -44,7 +44,7 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 |---|---|
 | `etat [--json]` | nouveaux, modifiés, renommés probables (moitié des fichiers en commun), supprimés, fichiers mal rangés ou non pris en charge |
 | `diff "<élément>"` | mots changés dans les textes (`git diff --word-diff`) |
-| `lire "<fichier>"` | texte d'un Word, RTF, ODT (`textutil`, macOS), txt ou md |
+| `lire "<fichier>"` | texte d'un Word, RTF, ODT, txt ou md (`textutil` sur Mac ; sur Windows, `.docx` et `.odt` seulement, lus par `tools/contenu/documents.mjs`) |
 | `apercus "<élément>"` | vignettes 800 px dans `.cache/contenu-apercus/`, pour que Claude regarde les photos |
 | `image "<fichier>" <nom> [--remplacer] [--doublon]` | import (refusé si le fichier est identique à une image déjà publiée, sauf `--doublon`) : orientation EXIF appliquée, 2 400 px de large au plus, métadonnées retirées (GPS compris), JPEG qualité 82 ; PNG gardé en PNG, GIF copié tel quel ; HEIC converti par `sips` (macOS) |
 | `retirer-image <nom>` | retire une image importée (fichier et registres) |
@@ -58,15 +58,16 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 `npm run publier` (`deploy/publier.sh`), lancé par Claude après le « oui » de Léa. Pages seulement : ni le
 service de rendez-vous ni nginx (pour eux : `deploy/deploy.sh`, chez le développeur).
 
-**Le Mac de Léa est seul à publier les pages.** `deploy.sh` ne les envoie qu'à la toute première mise en
-ligne : l'envoi (`rsync --delete`) remplace tout le site, et seul le Mac de Léa a toujours ses dernières pages.
+**L'ordinateur de Léa est seul à publier les pages.** `deploy.sh` ne les envoie qu'à la toute première mise
+en ligne : l'envoi remplace tout le site, et seul l'ordinateur de Léa a toujours ses dernières pages.
 
 1. Tout est enregistré (la session de Claude fait le commit), puis `git pull --rebase` : le code du
    développeur, lu sur GitHub sans compte ; `npm ci` si les dépendances ont changé. Pas de connexion ou
    un conflit : rien ne part.
-2. `npm run generate`, puis `tools/check-site.mjs` sur le site généré servi en local. Au moindre problème,
+2. `npm run generate`, puis `tools/check-site.mjs` sur le site généré servi en local (`tools/servir.mjs`). Au moindre problème,
    rien ne part. Tant que des mentions entre crochets (`[à compléter]`, `[à venir]`) restent, la publication est bloquée.
-3. `rsync` vers `/var/www/lea-nolent/`, puis contrôle de l'accueil en ligne.
+3. Envoi : une archive `tar` par `ssh` (Windows n'a pas `rsync`), dépliée à côté du site puis mise en place
+   par le `rsync` du VPS dans `/var/www/lea-nolent/` ; puis contrôle de l'accueil en ligne.
 4. `git push` : ce que Léa vient de publier part sur GitHub (sauvegarde, et copie pour le développeur).
    Un échec ne retire pas le site, déjà en ligne : le script l'affiche (« Sauvegarde GitHub : NON FAITE »),
    Claude le dit à Léa, et la publication suivante rattrape.
@@ -76,6 +77,12 @@ ligne : l'envoi (`rsync --delete`) remplace tout le site, et seul le Mac de Léa
 Léa reçoit un zip, l'ouvre dans Claude et dit « Initialise le projet » : Claude fait tout (skill
 `.claude/skills/initialiser-projet`). Compter 30 minutes en visio, dont 10 à 20 d'attente si macOS doit
 installer git.
+
+Mac ou PC Windows : mêmes scripts. Sur Mac, l'installation a été rejouée en entier avec le vrai jeton et
+le vrai VPS (2026-12-18). **Sur Windows, elle n'a jamais tourné sur un vrai PC** : seules les parties
+communes ont été essayées (clé, API Hostinger, envoi des pages, recette), plus l'archive Node pour
+Windows. À la première installation sur PC, garder la main : Claude y transmet l'erreur exacte, on
+corrige ici, il récupère la correction (`git pull --rebase`) et relance.
 
 **Avant la visio** (développeur) :
 
@@ -91,21 +98,26 @@ installer git.
 **Pendant la visio** :
 
 1. Léa installe l'application Claude (claude.ai/download) et s'y connecte ; Google Chrome si elle ne l'a pas.
-2. Elle dézippe le paquet et range le dossier `site-lea-nolent` où elle veut sur son Mac, sauf dans un
-   dossier synchronisé (iCloud Drive, Dropbox, Google Drive ; Bureau et Documents si iCloud les
-   synchronise) : le script le détecte et le refuse. Le dossier personnel (Finder, Aller > Départ) convient toujours.
+   **Sur PC, elle installe aussi Git pour Windows** (https://git-scm.com/download/win, tous les choix
+   par défaut) avant d'ouvrir Claude : il apporte `git` et le `bash` dont les scripts ont besoin.
+2. Elle dézippe le paquet (sur PC : clic droit, « Extraire tout ») et range le dossier `site-lea-nolent`
+   où elle veut, sauf dans un dossier synchronisé (iCloud Drive, OneDrive, Dropbox, Google Drive ; sur Mac,
+   Bureau et Documents si iCloud les synchronise ; sur PC, Bureau et Documents quand OneDrive les a pris) :
+   le script le détecte et le refuse. Le dossier personnel convient toujours (Mac : Finder, Aller > Départ ;
+   PC : `C:\Utilisateurs\<son nom>`).
 3. Dans Claude, onglet **Code**, elle choisit ce dossier et dit : « Initialise le projet ».
    Elle accepte les demandes d'autorisation, et colle son jeton Hostinger quand Claude le demande.
    Si macOS propose d'installer les « outils de développement en ligne de commande » : Installer,
    attendre la fin, puis le dire à Claude.
-4. Claude lui montre une ligne `ssh-ed25519 …` à vous envoyer. Vous autorisez son Mac à écrire dans le dépôt :
+4. Claude lui montre une ligne `ssh-ed25519 …` à vous envoyer. Vous autorisez son ordinateur à écrire dans le dépôt :
    ```bash
    echo 'ssh-ed25519 AAAA… site-lea-nolent@…' > /tmp/lea.pub
-   gh repo deploy-key add /tmp/lea.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Mac de Léa"
+   gh repo deploy-key add /tmp/lea.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Ordinateur de Léa"
    ```
    Elle dit à Claude que c'est fait : l'installation se termine, puis Claude crée avec elle son dossier
-   de contenu (conseiller iCloud Drive, qui en garde une copie).
-5. Elle **quitte complètement Claude (Cmd+Q)** et le rouvre sur le même dossier : c'est ce qui permet à
+   de contenu (conseiller iCloud Drive ou OneDrive, qui en garde une copie).
+5. Elle **quitte complètement Claude** (Mac : Cmd+Q ; PC : clic droit sur l'icône Claude près de l'horloge,
+   Quitter) et le rouvre sur le même dossier : c'est ce qui permet à
    Claude de trouver Node par la suite. Elle rouvrira toujours ce dossier.
 6. **Essai** : elle modifie une phrase d'un `texte.txt`, dit « mets à jour le site », regarde l'aperçu,
    puis dit « mets en ligne ».
@@ -113,17 +125,17 @@ installer git.
 Ce que fait `deploy/installer.sh`, que Claude relance jusqu'à « Installation terminée » : refus d'un
 dossier synchronisé (la synchronisation casserait `node_modules` et l'historique git) ;
 outils git de macOS ; jeton attendu dans `~/.config/lea-nolent/hostinger.token`, où Claude l'écrit ; Node 22 dans
-`~/.local/node` si besoin, sans mot de passe ; `npm ci` ; une clé `~/.config/lea-nolent/cle`, ajoutée au
+`~/.local/node` si besoin, sans mot de passe (sur PC, ajouté au `Path` de l'utilisateur Windows) ; `npm ci` ; une clé `~/.config/lea-nolent/cle`, ajoutée au
 VPS par l'API Hostinger et utilisée aussi pour GitHub ; `deploy/.env.publication` ; contrôle des deux accès.
 Rien n'est écrit dans `~/.ssh`. Plusieurs VPS sur le compte : `VPS_ID=<id>` devant `bash` (le script les liste).
 
-| Sur le Mac de Léa | Donne accès à |
+| Sur l'ordinateur de Léa | Donne accès à |
 |---|---|
 | `~/.config/lea-nolent/hostinger.token` | tout son compte Hostinger (c'est le sien) ; ne sert qu'à l'installation |
 | `~/.config/lea-nolent/cle` | le VPS en `root`, et l'écriture dans ce seul dépôt GitHub (clé de déploiement) |
 
-Mac perdu ou changé : `gh repo deploy-key delete`, retirer la clé dans hPanel (VPS, « Clés SSH »), puis
-refaire un paquet et l'installation sur le nouveau. Ses pages reviennent avec le dépôt, son contenu avec iCloud.
+Ordinateur perdu ou changé : `gh repo deploy-key delete`, retirer la clé dans hPanel (VPS, « Clés SSH »), puis
+refaire un paquet et l'installation sur le nouveau. Ses pages reviennent avec le dépôt, son contenu avec iCloud ou OneDrive.
 
 Les autorisations courantes de la session (outil de contenu, `git add`/`commit`/`pull`, `npm run dev`,
 aperçus) sont accordées dans `.claude/settings.json`. `npm run publier` ne l'est pas : Claude demande
