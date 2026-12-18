@@ -15,6 +15,7 @@
       "Bash(git commit:*)",
       "Bash(git pull --rebase)",
       "Bash(npm ci)",
+      "Bash(bash deploy/installer.sh)",
       "Bash(git remote get-url origin)",
       "Bash(open http://localhost:3000/*)",
       "Bash(lsof -nP -iTCP:3000 -sTCP:LISTEN)",

@@ -73,45 +73,48 @@ ligne : l'envoi (`rsync --delete`) remplace tout le site, et seul le Mac de Léa
 
 ## Installer chez Léa
 
-Léa n'installe rien elle-même : elle colle un message dans Claude, qui fait tout. Compter 30 minutes
-en visio, dont 10 à 20 d'attente si macOS doit installer git. Une seule commande, `deploy/installer.sh`,
-qui se relance sans risque autant de fois qu'il faut et dit à chaque fois ce qui reste à faire.
+Léa reçoit un zip, l'ouvre dans Claude et dit « Initialise le projet » : Claude fait tout (skill
+`.claude/skills/initialiser-projet`). Compter 30 minutes en visio, dont 10 à 20 d'attente si macOS doit
+installer git.
 
-**Avant la visio** (développeur) : le VPS est préparé et le site mis en ligne une première fois
-(`docs/RENDEZ-VOUS.md`) ; le jeton d'API Hostinger de Léa est créé (hPanel, profil, « API »).
+**Avant la visio** (développeur) :
+
+1. Le VPS est préparé et le site mis en ligne une première fois (`docs/RENDEZ-VOUS.md`).
+2. Le jeton d'API Hostinger de Léa (hPanel, profil, « API ») est dans `~/.config/lea-nolent/hostinger.token`
+   sur votre machine. Sans lui, le paquet se fait quand même, et Claude le demandera à Léa.
+3. Tout est poussé sur GitHub, puis :
+   ```bash
+   npm run paquet -- https://www.domaine.fr [adresse-du-service-de-contact]
+   ```
+   Le paquet `paquet/site-lea-nolent.zip` est une copie du dépôt GitHub avec son historique, plus
+   `deploy/.env.installation` (adresse du site, jeton). L'envoyer à Léa par un canal privé.
 
 **Pendant la visio** :
 
-1. Léa installe l'application Claude (claude.ai/download), s'y connecte, et installe Google Chrome
-   si elle ne l'a pas (Claude s'en sert pour regarder les pages).
-2. Dans Claude, onglet **Code**, elle choisit n'importe quel dossier (par exemple Téléchargements) et
-   colle le message que vous lui envoyez, complété :
-   > Installe mon site. D'abord, écris ce jeton dans le fichier ~/.config/lea-nolent/hostinger.token : `<jeton Hostinger>`
-   > Ensuite lance cette commande, et dis-moi simplement ce que je dois faire :
-   > `curl -fsSL https://raw.githubusercontent.com/caracole-ai/lea-nolent-site/main/deploy/installer.sh | bash -s -- https://www.domaine.fr`
-
-   (Ajouter l'adresse du service de contact après celle du site si `NUXT_PUBLIC_CONTACT_ENDPOINT` est utilisé.)
-   Elle accepte les demandes d'autorisation de Claude. Si macOS propose d'installer les « outils de
-   développement en ligne de commande » : Installer, attendre la fin, puis dire à Claude de relancer.
-3. Le script se termine en affichant une ligne `ssh-ed25519 …` : Léa vous l'envoie. Vous autorisez son Mac
-   à écrire dans le dépôt, depuis votre machine :
+1. Léa installe l'application Claude (claude.ai/download) et s'y connecte ; Google Chrome si elle ne l'a pas.
+2. Elle dézippe le paquet et glisse le dossier `site-lea-nolent` dans son **dossier personnel**
+   (Finder, menu Aller > Départ). Pas dans Bureau, Documents ni iCloud : le script le refuserait.
+3. Dans Claude, onglet **Code**, elle choisit ce dossier et dit : « Initialise le projet ».
+   Elle accepte les demandes d'autorisation. Si macOS propose d'installer les « outils de développement
+   en ligne de commande » : Installer, attendre la fin, puis le dire à Claude.
+4. Claude lui montre une ligne `ssh-ed25519 …` à vous envoyer. Vous autorisez son Mac à écrire dans le dépôt :
    ```bash
    echo 'ssh-ed25519 AAAA… site-lea-nolent@…' > /tmp/lea.pub
    gh repo deploy-key add /tmp/lea.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Mac de Léa"
    ```
-   Léa dit à Claude de relancer la commande : elle doit finir par « Installation terminée ».
-4. Léa **quitte complètement Claude (Cmd+Q)**, le rouvre, onglet Code, et choisit le dossier
-   **Sites/lea-nolent-site** de son dossier personnel. Elle rouvrira toujours celui-là : c'est là que
-   Claude connaît son site (le quitter-rouvrir sert aussi à ce que Claude trouve Node).
-5. Elle dit : « Installe mon dossier de contenu ». Conseiller un dossier iCloud Drive, qui en garde une copie.
+   Elle dit à Claude que c'est fait : l'installation se termine, puis Claude crée avec elle son dossier
+   de contenu (conseiller iCloud Drive, qui en garde une copie).
+5. Elle **quitte complètement Claude (Cmd+Q)** et le rouvre sur le même dossier : c'est ce qui permet à
+   Claude de trouver Node par la suite. Elle rouvrira toujours ce dossier.
 6. **Essai** : elle modifie une phrase d'un `texte.txt`, dit « mets à jour le site », regarde l'aperçu,
    puis dit « mets en ligne ».
 
-Ce que fait le script : site récupéré dans `~/Sites/lea-nolent-site` (hors de Documents, souvent synchronisé
-par iCloud, ce qui casserait `node_modules`) ; Node 22 dans `~/.local/node` si besoin, sans mot de passe ;
-`npm ci` ; une clé `~/.config/lea-nolent/cle`, ajoutée au VPS par l'API Hostinger et utilisée aussi pour
-GitHub ; `deploy/.env.publication` ; contrôle des deux accès. Rien n'est écrit dans `~/.ssh`.
-Plusieurs VPS sur le compte : `VPS_ID=<id>` devant `bash` (le script les liste).
+Ce que fait `deploy/installer.sh`, que Claude relance jusqu'à « Installation terminée » : refus d'un
+dossier placé dans Bureau, Documents ou iCloud (la synchronisation casserait `node_modules` et l'historique) ;
+outils git de macOS ; jeton rangé dans `~/.config/lea-nolent/` et retiré du dossier du site ; Node 22 dans
+`~/.local/node` si besoin, sans mot de passe ; `npm ci` ; une clé `~/.config/lea-nolent/cle`, ajoutée au
+VPS par l'API Hostinger et utilisée aussi pour GitHub ; `deploy/.env.publication` ; contrôle des deux accès.
+Rien n'est écrit dans `~/.ssh`. Plusieurs VPS sur le compte : `VPS_ID=<id>` devant `bash` (le script les liste).
 
 | Sur le Mac de Léa | Donne accès à |
 |---|---|
@@ -119,7 +122,7 @@ Plusieurs VPS sur le compte : `VPS_ID=<id>` devant `bash` (le script les liste).
 | `~/.config/lea-nolent/cle` | le VPS en `root`, et l'écriture dans ce seul dépôt GitHub (clé de déploiement) |
 
 Mac perdu ou changé : `gh repo deploy-key delete`, retirer la clé dans hPanel (VPS, « Clés SSH »), puis
-refaire l'installation sur le nouveau. Ses pages reviennent avec le dépôt, son contenu avec iCloud.
+refaire un paquet et l'installation sur le nouveau. Ses pages reviennent avec le dépôt, son contenu avec iCloud.
 
 Les autorisations courantes de la session (outil de contenu, `git add`/`commit`/`pull`, `npm run dev`,
 aperçus) sont accordées dans `.claude/settings.json`. `npm run publier` ne l'est pas : Claude demande

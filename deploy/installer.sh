@@ -1,24 +1,22 @@
 #!/usr/bin/env bash
 # Installe le site sur le Mac de Léa, pour qu'elle le mette à jour et le publie avec Claude.
-# Lancé par Claude, sur son Mac (docs/CONTENU.md, « Installer chez Léa ») :
+# Lancé par Claude quand Léa dit « Initialise le projet » (skill initialiser-projet), dans le dossier
+# du paquet qu'elle a dézippé (deploy/empaqueter.sh, docs/CONTENU.md « Installer chez Léa ») :
 #
-#   curl -fsSL https://raw.githubusercontent.com/caracole-ai/lea-nolent-site/main/deploy/installer.sh \
-#     | bash -s -- https://www.domaine.fr [adresse-du-service-de-contact]
+#   bash deploy/installer.sh
 #
-# ou, une fois le site sur le Mac :   bash deploy/installer.sh https://www.domaine.fr [...]
-#
-# Avant : le jeton d'API Hostinger de Léa dans ~/.config/lea-nolent/hostinger.token.
-# Le script : récupère le site dans ~/Sites/lea-nolent-site (hors d'iCloud), installe Node si besoin
-# (dans le dossier de Léa, sans mot de passe) et les dépendances, crée la clé de publication, la fait
-# accepter par le VPS grâce au jeton, écrit deploy/.env.publication, puis vérifie les deux accès :
-# le VPS (envoi des pages) et GitHub (sauvegarde). Rien n'est écrit dans ~/.ssh.
-# Il se relance sans risque, autant de fois qu'il faut. Plusieurs VPS sur le compte : VPS_ID=<id>.
+# Réglages : deploy/.env.installation, glissé dans le paquet (adresse du site, jeton Hostinger).
+# Le script installe Node si besoin (dans le dossier de Léa, sans mot de passe) et les dépendances,
+# crée la clé de publication, la fait accepter par le VPS grâce au jeton, écrit deploy/.env.publication,
+# puis vérifie les deux accès : le VPS (envoi des pages) et GitHub (sauvegarde). Rien n'est écrit dans ~/.ssh.
+# Il se relance sans risque, autant de fois qu'il faut, et dit à chaque fois ce qui reste à faire.
+# Codes de sortie : 2 outils macOS à installer, 3 un accès manque, 4 dossier mal placé, 1 autre erreur.
+# Plusieurs VPS sur le compte : VPS_ID=<id>.
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-SITE_URL="${1:?Adresse du site manquante (ex. https://www.domaine.fr)}"
-CONTACT_ENDPOINT="${2:-}"
-DEPOT="https://github.com/caracole-ai/lea-nolent-site.git"
-DEST="$HOME/Sites/lea-nolent-site"
+INSTALL_FILE=deploy/.env.installation
+ENV_FILE=deploy/.env.publication
 CONFIG_DIR="$HOME/.config/lea-nolent"
 TOKEN_FILE="$CONFIG_DIR/hostinger.token"
 CLE="$CONFIG_DIR/cle"
@@ -28,27 +26,41 @@ NODE_MAJEUR=22
 NODE_DIR="$HOME/.local/node"
 # API publique de Hostinger ; HOSTINGER_API_URL ne sert qu'aux essais du script.
 API="${HOSTINGER_API_URL:-https://developers.hostinger.com}"
-ENV_FILE=deploy/.env.publication
 
-# 0. Lancé depuis internet (pas encore de site sur ce Mac) : le récupérer, puis continuer depuis lui.
-ICI="${BASH_SOURCE[0]:-}"
-if [[ -z "$ICI" || ! -f "$(dirname "$ICI")/publier.sh" ]]; then
-  if ! xcode-select -p >/dev/null 2>&1; then
-    xcode-select --install >/dev/null 2>&1 || true
-    echo "macOS propose d'installer les « outils de développement en ligne de commande » (pour git) :" >&2
-    echo "cliquer Installer, attendre la fin (10 à 20 minutes), puis relancer cette même commande." >&2
-    exit 2
-  fi
-  if [[ -d "$DEST/.git" ]]; then
-    git -C "$DEST" pull --rebase --quiet || echo "Site déjà présent dans $DEST (non mis à jour)." >&2
-  else
-    mkdir -p "$(dirname "$DEST")"
-    git clone --quiet "$DEPOT" "$DEST"
-    echo "Site récupéré dans $DEST"
-  fi
-  exec bash "$DEST/deploy/installer.sh" "$@"
+# 0a. L'emplacement : iCloud (Bureau, Documents, iCloud Drive) abîmerait le site, qui compte des
+#     dizaines de milliers de petits fichiers et un historique git.
+case "$(pwd -P)/" in
+  "$HOME/Desktop/"* | "$HOME/Documents/"* | "$HOME/Library/Mobile Documents/"*)
+    echo "Ce dossier est dans Bureau, Documents ou iCloud : le site ne peut pas y fonctionner." >&2
+    echo "Le déplacer dans le dossier personnel (Finder, menu Aller > Départ), rouvrir Claude sur le dossier déplacé, puis redemander l'initialisation." >&2
+    exit 4 ;;
+esac
+
+# 0b. git (outils de développement de macOS)
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install >/dev/null 2>&1 || true
+  echo "macOS propose d'installer les « outils de développement en ligne de commande » (pour git) :" >&2
+  echo "cliquer Installer, attendre la fin (10 à 20 minutes), puis relancer." >&2
+  exit 2
 fi
-cd "$(dirname "$ICI")/.."
+
+# 0c. Les réglages du paquet. Le jeton est rangé hors du dossier du site, puis retiré du fichier.
+mkdir -p "$CONFIG_DIR"
+chmod 700 "$CONFIG_DIR"
+SITE_URL=""
+CONTACT_ENDPOINT=""
+HOSTINGER_TOKEN=""
+if [[ -f "$INSTALL_FILE" ]]; then
+  # shellcheck disable=SC1090
+  source "$INSTALL_FILE"
+fi
+if [[ -n "$HOSTINGER_TOKEN" ]]; then
+  printf '%s\n' "$HOSTINGER_TOKEN" > "$TOKEN_FILE"
+  chmod 600 "$TOKEN_FILE"
+  grep -v '^HOSTINGER_TOKEN=' "$INSTALL_FILE" > "$INSTALL_FILE.tmp" && mv "$INSTALL_FILE.tmp" "$INSTALL_FILE"
+fi
+[[ -n "$SITE_URL" ]] || { echo "Adresse du site manquante : SITE_URL dans $INSTALL_FILE (paquet incomplet, à refaire par le développeur)." >&2; exit 1; }
+[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : le demander à Léa (son développeur le lui a donné) et l'écrire dans $TOKEN_FILE, puis relancer." >&2; exit 1; }
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -91,8 +103,6 @@ git config user.email >/dev/null || git config user.email "lea@$(hostname -s).lo
 
 # 3. La clé de publication : une seule, pour le VPS (envoi des pages) et pour GitHub (sauvegarde).
 #    Le site se lit sur GitHub sans compte (https) ; seul l'envoi passe par la clé.
-mkdir -p "$CONFIG_DIR"
-chmod 700 "$CONFIG_DIR"
 if [[ ! -f "$CLE" ]]; then
   ssh-keygen -q -t ed25519 -N "" -C "site-lea-nolent@$(hostname -s)" -f "$CLE"
 fi
@@ -103,7 +113,6 @@ fi
 git config core.sshCommand "$SSH_CMD"
 
 # 4. Le VPS, trouvé avec le jeton ; la clé y est ajoutée si elle n'y est pas déjà
-[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : $TOKEN_FILE" >&2; exit 1; }
 chmod 600 "$TOKEN_FILE"
 # le jeton passe par un fichier d'en-tête, pas par la ligne de commande (visible des autres processus)
 printf 'Authorization: Bearer %s\n' "$(tr -d '[:space:]' < "$TOKEN_FILE")" > "$TMP/auth"
@@ -175,7 +184,7 @@ else
   echo
   cat "$CLE.pub"
   echo
-  echo "Quand il a répondu que c'est fait, relancer cette même commande."
+  echo "Quand il a répondu que c'est fait, relancer."
 fi
 [[ "$VPS_OK" == oui && "$GITHUB_OK" == oui ]] || exit 3
-echo "Installation terminée : ce Mac peut publier le site (npm run publier)."
+echo "Installation terminée : ce Mac peut publier le site."

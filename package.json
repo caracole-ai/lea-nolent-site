@@ -16,6 +16,7 @@
     "images": "node tools/build-images.mjs",
     "contenu": "node tools/contenu/cli.mjs",
     "publier": "bash deploy/publier.sh",
+    "paquet": "bash deploy/empaqueter.sh",
     "maquettes": "python3 tools/serve-maquettes.py 4401"
   },
   "dependencies": {

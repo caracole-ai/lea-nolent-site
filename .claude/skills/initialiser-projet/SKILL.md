@@ -1,0 +1,49 @@
+---
+name: initialiser-projet
+description: Installe le site de Léa Nolent sur son Mac, la première fois, à partir du paquet (zip) que son développeur lui a envoyé. À utiliser quand Léa dit « initialise le projet », « installe le site », « installe mon site », ou quand `deploy/.env.publication` n'existe pas et qu'elle veut mettre à jour ou publier son site.
+---
+
+# Initialiser le projet sur le Mac de Léa
+
+Léa, architecte, vient de dézipper le paquet de son site et d'ouvrir ce dossier dans Claude. Elle n'est
+pas développeuse : son développeur l'accompagne en visio, mais c'est toi qui fais tout. Vouvoie-la, sans
+jargon (ni « script », ni « clé SSH », ni « dépôt ») : dis « j'installe ce qu'il faut », « votre
+développeur », « la sauvegarde ». Une phrase à la fois, et dis-lui toujours ce qu'elle doit faire, elle.
+
+Tout passe par une commande, qui se relance sans risque et dit ce qui reste à faire :
+
+```bash
+bash deploy/installer.sh
+```
+
+Relance-la après chaque étape ci-dessous, jusqu'à « Installation terminée ». Elle peut prendre
+quelques minutes la première fois (téléchargements). N'essaie pas de faire ses étapes à sa place,
+et ne modifie pas `deploy/`.
+
+## Ce qu'elle peut répondre
+
+| Elle affiche | Ce que tu fais |
+|---|---|
+| « Ce dossier est dans Bureau, Documents ou iCloud » | Explique à Léa que le dossier doit être rangé ailleurs : dans le Finder, menu **Aller > Départ**, y glisser le dossier du site ; puis rouvrir Claude, onglet Code, sur le dossier déplacé, et redire « Initialise le projet ». Arrête-toi là. |
+| « outils de développement en ligne de commande » | Une fenêtre de macOS s'est ouverte : Léa clique **Installer**, accepte, et attend la fin (10 à 20 minutes). Elle te dit quand c'est fini ; tu relances. |
+| « Jeton Hostinger manquant » | Demande à Léa le « jeton Hostinger » que son développeur lui a donné, écris-le dans le fichier indiqué (`chmod 600`), relance. Ne le répète pas dans tes réponses. |
+| « Adresse du site manquante » | Le paquet est incomplet : c'est pour son développeur. Donne-lui le message exact à lui transmettre. |
+| « Plusieurs VPS » ou « Aucun VPS » | Pour son développeur : transmets-lui la liste affichée. S'il répond par un numéro : `VPS_ID=<numéro> bash deploy/installer.sh`. |
+| « Sauvegarde GitHub : ce Mac n'est pas encore autorisé » suivi d'une ligne `ssh-ed25519 …` | Normal la première fois. Montre cette ligne à Léa dans un bloc de code, seule, et demande-lui de la copier et de l'envoyer à son développeur. Quand elle dit qu'il a répondu que c'est fait, relance. |
+| « Serveur du site : accès refusé » | Relance une fois après une minute. Si ça persiste : pour son développeur, avec le message exact. |
+| « À installer : Google Chrome » | Dis-lui de l'installer depuis google.com/chrome quand elle veut : tu t'en sers pour regarder les pages. Ça ne bloque pas la suite. |
+| Autre erreur | Ne bricole pas. Donne à Léa un court message pour son développeur, avec l'erreur exacte. |
+
+## Après « Installation terminée »
+
+1. **Son dossier de contenu** : suis [../maj-contenu/reference/installation.md](../maj-contenu/reference/installation.md).
+   Dans cette première session, `npm` n'est pas encore connu de Claude : écris les commandes ainsi,
+   `PATH="$HOME/.local/node/bin:$PATH" npm run contenu -- …` (inutile dès la prochaine ouverture).
+2. **Dernière chose** : demande-lui de quitter complètement Claude (menu Claude > Quitter, ou Cmd+Q)
+   puis de le rouvrir, onglet Code, sur ce même dossier. C'est ce dossier qu'elle rouvrira à chaque fois.
+3. Dis-lui comment ça marche ensuite, en trois phrases : elle range ses textes et ses photos dans son
+   dossier de contenu (un dossier par page) ; elle ouvre Claude et dit « mets à jour le site » ; rien
+   n'est mis en ligne tant qu'elle n'a pas dit oui.
+
+Propose-lui un essai tout de suite après la réouverture : changer une phrase dans un `texte.txt`,
+puis « mets à jour le site ».

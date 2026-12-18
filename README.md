@@ -61,6 +61,7 @@ Préparation du VPS (une fois), certificat et clés du service : `docs/RENDEZ-VO
 | `npm run booking:probe -- <adresse>` | Sonde sur le vrai compte cal.com : réserve puis annule deux rendez-vous |
 | `npm run contenu -- <commande>` | Outil de contenu : compare le dossier de Léa à ce qui est publié, lit ses textes, importe ses photos (`docs/CONTENU.md`) |
 | `npm run publier` | Publie les pages depuis le Mac de Léa (récupération du code, génération, recette, envoi, sauvegarde sur GitHub) ; réglages écrits par `deploy/installer.sh` dans `deploy/.env.publication` |
+| `npm run paquet -- <url du site>` | Fabrique le zip à envoyer à Léa pour installer le site sur son Mac (`deploy/empaqueter.sh`, `docs/CONTENU.md`) |
 | `npm run images` | Recopie et renomme les images de la maquette dans `public/images/`, génère `app/data/images.json` (dimensions, photos du dossier de Léa comprises) et les fonds WebP |
 | `npm run maquettes` | Affiche les maquettes comme sur le canvas : http://127.0.0.1:4401/C-Pervenche.dc.html |
 
@@ -96,6 +97,7 @@ tools/                   scripts de préparation et de comparaison
 tools/contenu/           outil de contenu : dossier de Léa → site (npm run contenu)
 contenu/                 état publié du dossier de Léa : empreintes, copie des textes, photos importées, modèle du dossier
 .claude/skills/maj-contenu/  skill de Claude pour les mises à jour de Léa
+.claude/skills/initialiser-projet/  skill de Claude pour l'installation sur le Mac de Léa
 docs/PORTAGE.md          règles pour porter une maquette en page
 CLAUDE.md                règles permanentes de toute page créée ou modifiée : gabarits, aucune valeur en dur, SEO, GEO
 docs/CONTENU.md          mises à jour de contenu par Léa : principe, commandes, publication, installation chez elle

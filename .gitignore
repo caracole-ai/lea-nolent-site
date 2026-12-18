@@ -13,3 +13,4 @@ dist
 tools/.shots
 contenu/dossier.local.json
 deploy/.env.publication
+paquet
