@@ -67,3 +67,16 @@ test('un ping raté ne lève rien', async () => {
   assert.equal(monitor.state.ok, true)
   assert.equal(logs.length, 1)
 })
+
+test('sans URL de ping : les contrôles tournent, rien ne part', async () => {
+  const calls: unknown[] = []
+  const monitor = createMonitor({
+    checkHealth: async () => ({ ok: false, reason: 'google' }),
+    pingUrl: null,
+    fetchImpl: (async (url: string) => { calls.push(url); return new Response('OK') }) as unknown as typeof fetch,
+  })
+  for (let n = 0; n < MONITOR_FAIL_THRESHOLD; n++) await monitor.runCheck()
+  await monitor.reportBookingFailure('booking_error')
+  assert.equal(monitor.state.ok, false)
+  assert.deepEqual(calls, [])
+})

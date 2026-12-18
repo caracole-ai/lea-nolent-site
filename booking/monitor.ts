@@ -19,7 +19,8 @@ export interface MonitorState {
 
 export interface MonitorOptions {
   checkHealth: () => Promise<Health>
-  pingUrl: string
+  /** `null` : pas de check healthchecks.io ; les contrôles tournent, personne n'est alerté (`server.ts`). */
+  pingUrl: string | null
   fetchImpl?: typeof fetch
   log?: (entry: Record<string, unknown>) => void
 }
@@ -30,6 +31,7 @@ export function createMonitor({ checkHealth, pingUrl, fetchImpl = fetch, log = (
 
   /** Un ping raté ne lève rien : il est journalisé, en code. */
   async function ping(suffix: '' | '/fail', code?: string): Promise<void> {
+    if (!pingUrl) return
     try {
       await fetchImpl(pingUrl + suffix, {
         method: suffix ? 'POST' : 'GET',

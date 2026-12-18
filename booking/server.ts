@@ -9,10 +9,12 @@ import { createMonitor } from './monitor.ts'
 /**
  * Le service de rendez-vous : le point d'entrée du conteneur
  * (`lea-nolent-booking`) et de `npm run booking:dev`. Tout est lu AU
- * DÉMARRAGE ; une valeur manquante l'empêche de démarrer.
+ * DÉMARRAGE ; une valeur manquante l'empêche de démarrer, sauf `HC_PING_URL` :
+ * laissée vide, le service tourne SANS alerte (les contrôles continuent, la
+ * page se replie toute seule sur le téléphone), et le dit dans son journal.
  */
 const apiKey = assertEnv('CAL_API_KEY')
-const pingUrl = assertEnv('HC_PING_URL')
+const pingUrl = process.env.HC_PING_URL || null
 const host = assertEnv('BOOKING_LISTEN_HOST')
 const eventTypeId = assertEventTypeId()
 
@@ -25,5 +27,6 @@ const handle = createApp({ cal, monitor, limits: createLimits(), log })
 
 createServer((req, res) => void handle(req, res)).listen(SERVICE_PORT, host, () => {
   log({ t: new Date().toISOString(), route: 'start', code: `listening:${host}:${SERVICE_PORT}` })
+  if (!pingUrl) log({ t: new Date().toISOString(), route: 'start', code: 'monitor_no_ping' })
   monitor.start()
 })

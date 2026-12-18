@@ -46,6 +46,8 @@ navigateur ──► site (nginx, même domaine) ──► service booking/ (Doc
 
 Compte gratuit sur https://healthchecks.io (adresse de Léa, ou celle de la personne qui maintient le site), check **`lea-nolent-rdv`**, **Period 15 min**, **Grace 30 min**, alertes par e-mail. Copier l'**URL de ping** (`https://hc-ping.com/<uuid>`).
 
+Sans `HC_PING_URL` (laissée vide dans le `.env`), le service démarre quand même : les contrôles ci-dessous tournent et la page se replie seule sur le téléphone et le formulaire, mais **personne n'est alerté**. Le journal du conteneur le dit au démarrage (`monitor_no_ping`). C'est l'état du VPS depuis le 2026-12-18 ; à compléter dès que le check existe.
+
 Toutes les 10 minutes, le service vérifie, dans l'ordre :
 
 | Code d'alerte | Ce qui ne va pas | Que faire |
