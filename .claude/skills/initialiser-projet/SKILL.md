@@ -24,9 +24,9 @@ et ne modifie pas `deploy/`.
 
 | Elle affiche | Ce que tu fais |
 |---|---|
-| « Ce dossier est dans Bureau, Documents ou iCloud » | Explique à Léa que le dossier doit être rangé ailleurs : dans le Finder, menu **Aller > Départ**, y glisser le dossier du site ; puis rouvrir Claude, onglet Code, sur le dossier déplacé, et redire « Initialise le projet ». Arrête-toi là. |
+| « Ce dossier est synchronisé » | Explique à Léa que le dossier du site ne peut pas rester dans un dossier synchronisé avec iCloud (ou Dropbox, Google Drive) : elle le glisse ailleurs, par exemple dans son dossier personnel (Finder, menu **Aller > Départ**) ; puis elle rouvre Claude, onglet Code, sur le dossier déplacé, et redit « Initialise le projet ». Arrête-toi là. |
 | « outils de développement en ligne de commande » | Une fenêtre de macOS s'est ouverte : Léa clique **Installer**, accepte, et attend la fin (10 à 20 minutes). Elle te dit quand c'est fini ; tu relances. |
-| « Jeton Hostinger manquant » | Demande à Léa le « jeton Hostinger » que son développeur lui a donné, écris-le dans le fichier indiqué (`chmod 600`), relance. Ne le répète pas dans tes réponses. |
+| « Jeton Hostinger manquant » | Normal la première fois. Demande à Léa son « jeton d'API Hostinger » : elle le colle dans la conversation. Si elle ne l'a pas encore, elle le crée dans son espace Hostinger (hpanel.hostinger.com : son profil, en haut à droite, puis « API »), son développeur peut la guider. Écris-le dans le fichier indiqué (`printf '%s\n' '<jeton>' > <fichier>`, puis `chmod 600`), relance. Ne le répète pas dans tes réponses. |
 | « Adresse du site manquante » | Le paquet est incomplet : c'est pour son développeur. Donne-lui le message exact à lui transmettre. |
 | « Plusieurs VPS » ou « Aucun VPS » | Pour son développeur : transmets-lui la liste affichée. S'il répond par un numéro : `VPS_ID=<numéro> bash deploy/installer.sh`. |
 | « Sauvegarde GitHub : ce Mac n'est pas encore autorisé » suivi d'une ligne `ssh-ed25519 …` | Normal la première fois. Montre cette ligne à Léa dans un bloc de code, seule, et demande-lui de la copier et de l'envoyer à son développeur. Quand elle dit qu'il a répondu que c'est fait, relance. |

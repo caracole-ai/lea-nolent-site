@@ -5,7 +5,8 @@
 #
 #   bash deploy/installer.sh
 #
-# Réglages : deploy/.env.installation, glissé dans le paquet (adresse du site, jeton Hostinger).
+# Réglages : l'adresse du site, dans deploy/.env.installation (glissé dans le paquet), et le jeton d'API
+# Hostinger, que Léa donne à Claude, dans ~/.config/lea-nolent/hostinger.token.
 # Le script installe Node si besoin (dans le dossier de Léa, sans mot de passe) et les dépendances,
 # crée la clé de publication, la fait accepter par le VPS grâce au jeton, écrit deploy/.env.publication,
 # puis vérifie les deux accès : le VPS (envoi des pages) et GitHub (sauvegarde). Rien n'est écrit dans ~/.ssh.
@@ -27,14 +28,24 @@ NODE_DIR="$HOME/.local/node"
 # API publique de Hostinger ; HOSTINGER_API_URL ne sert qu'aux essais du script.
 API="${HOSTINGER_API_URL:-https://developers.hostinger.com}"
 
-# 0a. L'emplacement : iCloud (Bureau, Documents, iCloud Drive) abîmerait le site, qui compte des
-#     dizaines de milliers de petits fichiers et un historique git.
-case "$(pwd -P)/" in
-  "$HOME/Desktop/"* | "$HOME/Documents/"* | "$HOME/Library/Mobile Documents/"*)
-    echo "Ce dossier est dans Bureau, Documents ou iCloud : le site ne peut pas y fonctionner." >&2
-    echo "Le déplacer dans le dossier personnel (Finder, menu Aller > Départ), rouvrir Claude sur le dossier déplacé, puis redemander l'initialisation." >&2
-    exit 4 ;;
-esac
+# 0a. L'emplacement : n'importe où sur le Mac, sauf un dossier synchronisé (iCloud, Dropbox, Google Drive,
+#     OneDrive). La synchronisation abîmerait le site : des dizaines de milliers de petits fichiers, et un
+#     historique git. Bureau et Documents ne sont refusés que si iCloud les synchronise.
+ICI="$(pwd -P)"
+synchronise() {
+  case "$ICI/" in
+    "$HOME/Library/Mobile Documents/"* | "$HOME/Library/CloudStorage/"* | */Dropbox/* | */"Google Drive"/* | */OneDrive*/*) return 0 ;;
+    "$HOME/Desktop/"*) if [[ "$(defaults read com.apple.finder FXICloudDriveDesktop 2>/dev/null)" == 1 ]]; then return 0; fi ;;
+    "$HOME/Documents/"*) if [[ "$(defaults read com.apple.finder FXICloudDriveDocuments 2>/dev/null)" == 1 ]]; then return 0; fi ;;
+  esac
+  # la réponse de macOS lui-même : ce dossier est-il stocké dans iCloud ?
+  [[ "$(osascript -l JavaScript -e 'function run(a){ObjC.import("Foundation");var u=$.NSURL.fileURLWithPath(a[0]);var v=Ref();u.getResourceValueForKeyError(v,$.NSURLIsUbiquitousItemKey,null);return v[0].boolValue?"oui":"non"}' "$ICI" 2>/dev/null)" == oui ]]
+}
+if synchronise; then
+  echo "Ce dossier est synchronisé (iCloud, ou un autre service) : le site ne peut pas y fonctionner." >&2
+  echo "Le glisser dans un dossier qui ne l'est pas, par exemple le dossier personnel (Finder, menu Aller > Départ), rouvrir Claude sur le dossier déplacé, puis redemander l'initialisation." >&2
+  exit 4
+fi
 
 # 0b. git (outils de développement de macOS)
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -44,23 +55,17 @@ if ! xcode-select -p >/dev/null 2>&1; then
   exit 2
 fi
 
-# 0c. Les réglages du paquet. Le jeton est rangé hors du dossier du site, puis retiré du fichier.
+# 0c. L'adresse du site (réglages du paquet) et le jeton Hostinger, que Léa donne à Claude
 mkdir -p "$CONFIG_DIR"
 chmod 700 "$CONFIG_DIR"
 SITE_URL=""
 CONTACT_ENDPOINT=""
-HOSTINGER_TOKEN=""
 if [[ -f "$INSTALL_FILE" ]]; then
   # shellcheck disable=SC1090
   source "$INSTALL_FILE"
 fi
-if [[ -n "$HOSTINGER_TOKEN" ]]; then
-  printf '%s\n' "$HOSTINGER_TOKEN" > "$TOKEN_FILE"
-  chmod 600 "$TOKEN_FILE"
-  grep -v '^HOSTINGER_TOKEN=' "$INSTALL_FILE" > "$INSTALL_FILE.tmp" && mv "$INSTALL_FILE.tmp" "$INSTALL_FILE"
-fi
 [[ -n "$SITE_URL" ]] || { echo "Adresse du site manquante : SITE_URL dans $INSTALL_FILE (paquet incomplet, à refaire par le développeur)." >&2; exit 1; }
-[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : le demander à Léa (son développeur le lui a donné) et l'écrire dans $TOKEN_FILE, puis relancer." >&2; exit 1; }
+[[ -s "$TOKEN_FILE" ]] || { echo "Jeton Hostinger manquant : le demander à Léa et l'écrire dans $TOKEN_FILE, puis relancer." >&2; exit 1; }
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

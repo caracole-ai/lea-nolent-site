@@ -80,23 +80,24 @@ installer git.
 **Avant la visio** (développeur) :
 
 1. Le VPS est préparé et le site mis en ligne une première fois (`docs/RENDEZ-VOUS.md`).
-2. Le jeton d'API Hostinger de Léa (hPanel, profil, « API ») est dans `~/.config/lea-nolent/hostinger.token`
-   sur votre machine. Sans lui, le paquet se fait quand même, et Claude le demandera à Léa.
-3. Tout est poussé sur GitHub, puis :
+2. Tout est poussé sur GitHub, puis :
    ```bash
    npm run paquet -- https://www.domaine.fr [adresse-du-service-de-contact]
    ```
    Le paquet `paquet/site-lea-nolent.zip` est une copie du dépôt GitHub avec son historique, plus
-   `deploy/.env.installation` (adresse du site, jeton). L'envoyer à Léa par un canal privé.
+   `deploy/.env.installation` (l'adresse du site). Aucun secret dedans.
+3. Léa a son jeton d'API Hostinger sous la main (hPanel, profil, « API »), ou le crée pendant la visio.
 
 **Pendant la visio** :
 
 1. Léa installe l'application Claude (claude.ai/download) et s'y connecte ; Google Chrome si elle ne l'a pas.
-2. Elle dézippe le paquet et glisse le dossier `site-lea-nolent` dans son **dossier personnel**
-   (Finder, menu Aller > Départ). Pas dans Bureau, Documents ni iCloud : le script le refuserait.
+2. Elle dézippe le paquet et range le dossier `site-lea-nolent` où elle veut sur son Mac, sauf dans un
+   dossier synchronisé (iCloud Drive, Dropbox, Google Drive ; Bureau et Documents si iCloud les
+   synchronise) : le script le détecte et le refuse. Le dossier personnel (Finder, Aller > Départ) convient toujours.
 3. Dans Claude, onglet **Code**, elle choisit ce dossier et dit : « Initialise le projet ».
-   Elle accepte les demandes d'autorisation. Si macOS propose d'installer les « outils de développement
-   en ligne de commande » : Installer, attendre la fin, puis le dire à Claude.
+   Elle accepte les demandes d'autorisation, et colle son jeton Hostinger quand Claude le demande.
+   Si macOS propose d'installer les « outils de développement en ligne de commande » : Installer,
+   attendre la fin, puis le dire à Claude.
 4. Claude lui montre une ligne `ssh-ed25519 …` à vous envoyer. Vous autorisez son Mac à écrire dans le dépôt :
    ```bash
    echo 'ssh-ed25519 AAAA… site-lea-nolent@…' > /tmp/lea.pub
@@ -110,8 +111,8 @@ installer git.
    puis dit « mets en ligne ».
 
 Ce que fait `deploy/installer.sh`, que Claude relance jusqu'à « Installation terminée » : refus d'un
-dossier placé dans Bureau, Documents ou iCloud (la synchronisation casserait `node_modules` et l'historique) ;
-outils git de macOS ; jeton rangé dans `~/.config/lea-nolent/` et retiré du dossier du site ; Node 22 dans
+dossier synchronisé (la synchronisation casserait `node_modules` et l'historique git) ;
+outils git de macOS ; jeton attendu dans `~/.config/lea-nolent/hostinger.token`, où Claude l'écrit ; Node 22 dans
 `~/.local/node` si besoin, sans mot de passe ; `npm ci` ; une clé `~/.config/lea-nolent/cle`, ajoutée au
 VPS par l'API Hostinger et utilisée aussi pour GitHub ; `deploy/.env.publication` ; contrôle des deux accès.
 Rien n'est écrit dans `~/.ssh`. Plusieurs VPS sur le compte : `VPS_ID=<id>` devant `bash` (le script les liste).
