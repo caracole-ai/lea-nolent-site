@@ -18,9 +18,16 @@ const withBrowser = process.argv.includes('--browser')
 
 // chemins du registre des pages (lu tel quel : pas de transpilation TypeScript ici)
 const registry = await readFile(join(root, 'app', 'data', 'pages.ts'), 'utf8')
-const paths = [...registry.matchAll(/path: '([^']+)'/g)].map(m => m[1])
+const entries = [...registry.matchAll(/^  (\w+): \{\n    path: '([^']+)'/gm)].map(m => ({ key: m[1], path: m[2] }))
+// pages hors ligne (PAGES_HORS_LIGNE) : elles doivent répondre 404, et rien d'autre n'y est contrôlé
+const offline = (registry.match(/PAGES_HORS_LIGNE[^=]*= \[([^\]]*)\]/)?.[1].match(/\w+/g)) ?? []
+const paths = entries.filter(e => !offline.includes(e.key)).map(e => e.path)
 
 const problems = []
+for (const e of entries.filter(e => offline.includes(e.key))) {
+  const res = await fetch(base + e.path)
+  if (res.status !== 404) problems.push(`${e.path.padEnd(52)} page hors ligne, mais servie (statut ${res.status})`)
+}
 const seen = { title: new Map(), description: new Map() }
 const pick = (html, re) => (html.match(re) || [])[1]
 
