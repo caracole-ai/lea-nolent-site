@@ -15,6 +15,8 @@ export const CAL_VERSIONS = { slots: '2024-09-04', bookings: '2026-02-25', event
 /** ≥ la fenêtre de réservation réglée dans cal.com, qui filtre elle-même. */
 export const SLOTS_LOOKAHEAD_DAYS = 28
 export const SLOTS_CACHE_MS = 60_000
+/** La durée du rendez-vous change rarement : relue dans cal.com toutes les dix minutes. */
+export const DURATION_CACHE_MS = 10 * 60_000
 export const CAL_TIMEOUT_MS = 8_000
 export const MONITOR_INTERVAL_MS = 10 * 60_000
 /** Échecs consécutifs avant l'alerte. */

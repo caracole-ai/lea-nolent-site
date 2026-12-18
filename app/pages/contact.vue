@@ -70,7 +70,7 @@ usePageSeo('contact', { breadcrumb: crumb })
         <div class="creneau-head">
           <span class="rdv-k">Rendez-vous découverte</span>
           <h2 class="ttl creneau-title">Choisissez votre <span class="u">créneau</span></h2>
-          <p class="creneau-txt">Ce que vous avez écrit dans le formulaire part avec le rendez-vous&nbsp;: Léa saura de quoi vous voulez parler.</p>
+          <p class="creneau-txt creneau-intro">Un jour, puis une heure&nbsp;: la confirmation arrive par e-mail, avec de quoi déplacer ou annuler le rendez-vous.</p>
         </div>
         <ClientOnly>
           <ContactCreneau />
@@ -119,11 +119,13 @@ usePageSeo('contact', { breadcrumb: crumb })
 
 /* prise de rendez-vous : même carte que le formulaire (ContactForm) */
 .creneau{position:relative;padding:0 32px 120px}
-.creneau-card{display:flex;flex-direction:column;gap:32px;padding:52px 52px 48px;border-radius:36px;background:#FBF7F2;box-shadow:0 24px 60px rgba(74,54,46,.08)}
+/* border-box : la carte s'aligne sur la grille du formulaire, au-dessus */
+.creneau-card{box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:52px 52px 48px;border-radius:36px;background:#FBF7F2;box-shadow:0 24px 60px rgba(74,54,46,.08)}
 .creneau-head{display:flex;flex-direction:column;gap:12px}
 .creneau .rdv-k{color:#4F6EB8}
 .creneau-title{margin:0;font-size:40px;line-height:1}
 .creneau-txt{margin:0;font-size:16px;opacity:.8}
+.creneau-intro{max-width:640px}
 
 /* ===== tablette ≤ 1100 px */
 @media (max-width:1100px){
@@ -150,7 +152,7 @@ usePageSeo('contact', { breadcrumb: crumb })
   .cv-v{font-size:17px;overflow-wrap:anywhere}
   .zone{padding:24px 20px;border-radius:28px}
   .creneau{padding:0 20px 64px}
-  .creneau-card{padding:32px 20px 28px;border-radius:28px;gap:24px}
+  .creneau-card{padding:32px 20px 28px;border-radius:28px;gap:16px}
   .creneau-title{font-size:34px}
 }
 </style>

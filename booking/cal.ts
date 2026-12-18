@@ -113,6 +113,14 @@ export function createCal({ apiKey, eventTypeId, fetchImpl = fetch }: { apiKey: 
   const getEventType = () => call(`/event-types/${eventTypeId}`, CAL_VERSIONS.eventTypes)
   const checkGoogle = () => call('/calendars/google/check', null)
 
+  /** La durée du rendez-vous, en minutes : réglée dans cal.com (`lengthInMinutes`), jamais recopiée dans le code. */
+  async function getDuration(): Promise<number> {
+    const { status, body } = await getEventType()
+    const minutes = (body as { data?: { lengthInMinutes?: unknown } })?.data?.lengthInMinutes
+    if (status !== 200 || typeof minutes !== 'number' || !(minutes > 0)) throw new Error(`cal.com /event-types : ${status}`)
+    return minutes
+  }
+
   /**
    * Dans l'ordre : la clé, le type d'événement, la connexion Google Agenda, la
    * présence de créneaux. Une erreur réseau ou un délai dépassé à n'importe
@@ -142,7 +150,7 @@ export function createCal({ apiKey, eventTypeId, fetchImpl = fetch }: { apiKey: 
     }
   }
 
-  return { getSlots, getUpcomingSlots, postBooking, createBooking, cancelBooking, getMe, getEventType, checkGoogle, checkHealth }
+  return { getSlots, getUpcomingSlots, postBooking, createBooking, cancelBooking, getMe, getEventType, getDuration, checkGoogle, checkHealth }
 }
 
 export type Cal = ReturnType<typeof createCal>

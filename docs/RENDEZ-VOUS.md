@@ -22,7 +22,7 @@ navigateur ──► site (nginx, même domaine) ──► service booking/ (Doc
 | `booking/monitor.ts` | La surveillance (healthchecks.io) |
 | `booking/limits.ts` | Un rendez-vous à venir par adresse mail, 3 réservations par IP et par jour |
 | `booking/scripts/probe.ts` | La sonde : vérifie la configuration sur le vrai compte |
-| `app/components/pages/ContactCreneau.vue` | L'interface (3 étapes) |
+| `app/components/pages/ContactCreneau.vue` | L'interface (3 étapes) : un calendrier par semaines, les heures du jour choisi (matin, après-midi), puis les informations et la confirmation |
 | `app/composables/useContactDraft.ts` | Les champs partagés avec le formulaire de contact |
 | `deploy/` | vhost nginx, en-têtes, script de mise en ligne |
 
@@ -44,9 +44,9 @@ navigateur ──► site (nginx, même domaine) ──► service booking/ (Doc
 
 ## 2. La surveillance (healthchecks.io)
 
-Compte gratuit sur https://healthchecks.io (adresse de Léa, ou celle de la personne qui maintient le site), check **`lea-nolent-rdv`**, **Period 15 min**, **Grace 30 min**, alertes par e-mail. Copier l'**URL de ping** (`https://hc-ping.com/<uuid>`).
+Compte gratuit sur https://healthchecks.io (adresse de Léa, ou celle de la personne qui maintient le site), check **`lea-nolent-rdv`**, **Period 15 min**, **Grace 30 min**, alertes par e-mail. Le check en place depuis le 2026-12-18 est réglé à 2 h et 2 h : une panne que le service voit lui-même alerte aussitôt (ping `/fail`), un conteneur ou un VPS tombé seulement au bout de 4 h sans ping. Copier l'**URL de ping** (`https://hc-ping.com/<uuid>`).
 
-Sans `HC_PING_URL` (laissée vide dans le `.env`), le service démarre quand même : les contrôles ci-dessous tournent et la page se replie seule sur le téléphone et le formulaire, mais **personne n'est alerté**. Le journal du conteneur le dit au démarrage (`monitor_no_ping`). C'est l'état du VPS depuis le 2026-12-18 ; à compléter dès que le check existe.
+Sans `HC_PING_URL` (laissée vide dans le `.env`), le service démarre quand même : les contrôles ci-dessous tournent et la page se replie seule sur le téléphone et le formulaire, mais **personne n'est alerté**. Le journal du conteneur le dit au démarrage (`monitor_no_ping`). Le VPS a tourné ainsi quelques heures le 2026-12-18 ; l'adresse de ping y est depuis le soir même.
 
 Toutes les 10 minutes, le service vérifie, dans l'ordre :
 
@@ -136,5 +136,7 @@ Sans `booking/.env`, le service refuse de démarrer, et la section affiche « mo
 - **Port 3400** écrit à trois endroits : `booking/config.ts` (`SERVICE_PORT`), `booking/compose.yaml`, `deploy/nginx.conf`. Les changer ensemble.
 - **Le service ne journalise jamais un champ du formulaire ni une IP** (`app.test.ts` le vérifie) : les mentions légales affirment que le site n'en garde aucune copie.
 - **Les limites vivent en mémoire** : un redémarrage les remet à zéro. Un visiteur qui annule puis veut réserver à nouveau est bloqué jusqu'à l'heure de son premier rendez-vous ou jusqu'au redémarrage suivant. Le message le renvoie au lien de sa confirmation.
+- **La durée affichée** (« 30 minutes ») n'est écrite nulle part dans le code : `/api/booking/slots` la rend avec les créneaux (`minutes`, lu dans le type d'événement de cal.com, `getDuration`). Si cal.com ne la rend pas, la page ne l'affiche pas.
+- **Le calendrier** montre des semaines entières, du premier au dernier jour libre : du lundi au vendredi, et le samedi ou le dimanche seulement si Léa y ouvre un créneau dans cal.com. Un jour sans créneau est en pointillé.
 - **Les libellés et les types de projet** viennent de `shared/booking/rules.ts` (`CONTACT_LABELS`, `PROJECT_TYPES`) : le formulaire de contact, la réservation et les notes de Léa les partagent.
 - **La page publique cal.com** (`cal.com/<utilisateur>/…`) existe aussi. Elle n'est liée nulle part, mais elle fonctionne.

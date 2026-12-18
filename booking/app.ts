@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { API_BASE, HONEYPOT_FIELD, type ErrorCode } from '../shared/booking/rules.ts'
 import { validateBooking } from '../shared/booking/validate.ts'
 import type { Cal } from './cal.ts'
-import { MAX_BODY_BYTES, SLOTS_CACHE_MS } from './config.ts'
+import { DURATION_CACHE_MS, MAX_BODY_BYTES, SLOTS_CACHE_MS } from './config.ts'
 import type { createLimits } from './limits.ts'
 import type { Monitor } from './monitor.ts'
 import { hasStart, toDays, type Days } from './slots.ts'
@@ -17,7 +17,7 @@ import { hasStart, toDays, type Days } from './slots.ts'
  * n'en garde aucune copie.
  */
 export interface AppDeps {
-  cal: Pick<Cal, 'getUpcomingSlots' | 'createBooking'>
+  cal: Pick<Cal, 'getUpcomingSlots' | 'getDuration' | 'createBooking'>
   monitor: Pick<Monitor, 'state' | 'reportBookingFailure'>
   limits: ReturnType<typeof createLimits>
   log?: (entry: Record<string, unknown>) => void
@@ -40,6 +40,7 @@ class HttpError extends Error {
 
 export function createApp({ cal, monitor, limits, log = () => {}, now = Date.now }: AppDeps) {
   let cache: { at: number, days: Days } | null = null
+  let duration: { at: number, minutes: number } | null = null
   /** Le verrou : une promesse chaînée — deux visiteurs sur le même créneau, un seul gagne. */
   let queue: Promise<unknown> = Promise.resolve()
 
@@ -58,6 +59,19 @@ export function createApp({ cal, monitor, limits, log = () => {}, now = Date.now
   async function cachedDays(): Promise<Days> {
     if (cache && now() - cache.at < SLOTS_CACHE_MS) return cache.days
     return freshDays()
+  }
+
+  /**
+   * La durée du rendez-vous, affichée avec les créneaux. Si cal.com ne la rend
+   * pas, la dernière valeur lue sert encore ; sans aucune, les créneaux partent
+   * sans elle et la page ne l'affiche pas.
+   */
+  async function cachedMinutes(): Promise<number | undefined> {
+    if (duration && now() - duration.at < DURATION_CACHE_MS) return duration.minutes
+    try {
+      duration = { at: now(), minutes: await cal.getDuration() }
+    } catch { /* la valeur précédente, s'il y en a une */ }
+    return duration?.minutes
   }
 
   function readBody(req: IncomingMessage): Promise<string> {
@@ -90,7 +104,8 @@ export function createApp({ cal, monitor, limits, log = () => {}, now = Date.now
   async function slots(): Promise<Reply> {
     if (monitor.state.ok !== true) return { status: 503, body: { error: 'unavailable' }, code: 'unavailable' }
     try {
-      return { status: 200, body: await cachedDays() }
+      const [days, minutes] = await Promise.all([cachedDays(), cachedMinutes()])
+      return { status: 200, body: { ...days, minutes } }
     } catch {
       return { status: 503, body: { error: 'unavailable' }, code: 'cal_error' }
     }

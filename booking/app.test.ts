@@ -12,15 +12,17 @@ const SLOT = '2026-10-05T08:30:00.000Z'
 const SLOTS: SlotsData = { '2026-10-05': [{ start: '2026-10-05T10:30:00.000+02:00' }, { start: '2026-10-05T11:00:00.000+02:00' }] }
 const REQUEST = { start: SLOT, name: 'Jeanne', email: 'jeanne@example.fr', phone: '06 12 34 56 78', channel: 'visio', city: 'Aix-en-Provence', message: 'Un T3 à rénover' }
 
-async function harness(opts: { outcome?: BookingOutcome, state?: MonitorState, slots?: () => SlotsData } = {}) {
+async function harness(opts: { outcome?: BookingOutcome, state?: MonitorState, slots?: () => SlotsData, duration?: () => number } = {}) {
   const logs: Record<string, unknown>[] = []
   const failures: string[] = []
   let slotCalls = 0
+  let durationCalls = 0
   let bookings = 0
   const state: MonitorState = opts.state ?? { ok: true, failures: 0 }
   const handle = createApp({
     cal: {
       getUpcomingSlots: async () => { slotCalls++; return (opts.slots ?? (() => SLOTS))() },
+      getDuration: async () => { durationCalls++; return (opts.duration ?? (() => 30))() },
       createBooking: async (req) => { bookings++; return opts.outcome ?? { kind: 'ok', start: req.start } },
     },
     monitor: { state, reportBookingFailure: async (code) => { failures.push(code) } },
@@ -34,7 +36,7 @@ async function harness(opts: { outcome?: BookingOutcome, state?: MonitorState, s
     fetch(`${base}/book`, { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) })
   return {
     base, post, logs, failures, state,
-    counts: () => ({ slotCalls, bookings }),
+    counts: () => ({ slotCalls, durationCalls, bookings }),
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   }
 }
@@ -56,9 +58,10 @@ test('slots : jours convertis, en cache ; 503 quand la surveillance est en panne
   const h = await harness()
   const res = await fetch(`${h.base}/slots`)
   assert.equal(res.status, 200)
-  assert.deepEqual(await res.json(), { days: [{ date: '2026-10-05', starts: [SLOT, '2026-10-05T09:00:00.000Z'] }] })
+  assert.deepEqual(await res.json(), { days: [{ date: '2026-10-05', starts: [SLOT, '2026-10-05T09:00:00.000Z'] }], minutes: 30 })
   await fetch(`${h.base}/slots`)
   assert.equal(h.counts().slotCalls, 1)
+  assert.equal(h.counts().durationCalls, 1)
   h.state.ok = false
   const down = await fetch(`${h.base}/slots`)
   assert.equal(down.status, 503)
@@ -72,6 +75,14 @@ test('rien n’est proposé ni réservé avant un premier contrôle réussi', as
   assert.equal((await h.post(REQUEST)).status, 503)
   assert.equal(h.counts().slotCalls, 0)
   assert.equal(h.counts().bookings, 0)
+  await h.close()
+})
+
+test('slots : sans la durée, les créneaux partent quand même', async () => {
+  const h = await harness({ duration: () => { throw new Error('x') } })
+  const res = await fetch(`${h.base}/slots`)
+  assert.equal(res.status, 200)
+  assert.deepEqual(Object.keys(await res.json()), ['days'])
   await h.close()
 })
 
