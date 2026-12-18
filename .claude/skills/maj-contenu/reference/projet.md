@@ -22,7 +22,10 @@ Pars de celle qui ressemble le plus au nouveau projet et garde sa structure.
 | `<ProjetNav>` puis `<PreFooter />` | toutes | toujours, en fin de page |
 
 Chemin des fichiers : `app/pages/realisations/<adresse>.vue`. Le tableau `.facts` s'écrit dans la fiche
-(sa formulation varie d'un projet à l'autre) ; les chiffres viennent de `infos.txt`.
+(sa formulation varie d'un projet à l'autre), mais ses chiffres viennent de `PROJETS`, jamais en dur
+(`CLAUDE.md` §2) : `{{ p.ville }}`, `{{ p.surface }}&nbsp;m²`, `{{ montant(p.budgetTravaux) }}`,
+`{{ montant(p.honoraires) }}`. Les quatre fiches existantes écrivent encore leurs chiffres en dur :
+ne pas copier ce point-là.
 
 ## Nouveau projet
 

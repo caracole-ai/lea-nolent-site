@@ -169,7 +169,8 @@ export function detailsCarte(p: Projet): Detail[] {
   return [{ terme: 'Accompagnement', valeur: p.accompagnement }, info[p.carte.info]]
 }
 
-function montant(n: number | null): string {
+/** montant en euros, ou « Non communiqué » (budget ou prix non publié) */
+export function montant(n: number | null): string {
   return n === null ? 'Non communiqué' : euros(n)
 }
 

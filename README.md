@@ -97,6 +97,7 @@ tools/contenu/           outil de contenu : dossier de Léa → site (npm run co
 contenu/                 état publié du dossier de Léa : empreintes, copie des textes, photos importées, modèle du dossier
 .claude/skills/maj-contenu/  skill de Claude pour les mises à jour de Léa
 docs/PORTAGE.md          règles pour porter une maquette en page
+CLAUDE.md                règles permanentes de toute page créée ou modifiée : gabarits, aucune valeur en dur, SEO, GEO
 docs/CONTENU.md          mises à jour de contenu par Léa : principe, commandes, publication, installation chez elle
 docs/RENDEZ-VOUS.md      prise de rendez-vous : cal.com, surveillance, VPS, sonde, pièges
 ```

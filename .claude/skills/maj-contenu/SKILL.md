@@ -11,6 +11,10 @@ Léa range son contenu dans un dossier sur sa machine. Un sous-dossier d'une rub
 `tools/contenu/cli.mjs` constate ce qui a changé et prépare les fichiers (textes lisibles, photos converties).
 Toi, tu rédiges les pages, tu les montres à Léa, et tu publies quand elle dit oui.
 
+**Les règles permanentes du dépôt (`CLAUDE.md`) s'appliquent à chaque page créée ou modifiée** :
+réutiliser les gabarits et la direction artistique, aucune valeur en dur, référencement (SEO) et
+moteurs IA (GEO) traités à chaque mise à jour. Relis-les avant de toucher à une page.
+
 ## Avec Léa
 
 - Elle n'est pas développeuse. Pas de jargon : ni « commit », ni « build », ni « composant ».
@@ -112,6 +116,8 @@ Règles communes à toutes les rubriques :
 ## 4. Vérifier, puis montrer à Léa
 
 1. `npm run typecheck` : aucune erreur.
+   Puis relis tes changements contre `CLAUDE.md` : liens par `path()`, chiffres depuis `app/data/`,
+   entrée `PAGES` (titre, description, `updated`), JSON-LD du type de page, maillage, `seo/llms.txt`.
 2. Un serveur de développement tourne peut-être déjà (une séance précédente) : `lsof -nP -iTCP:3000 -sTCP:LISTEN`.
    S'il répond, réutilise-le (Nuxt refuse d'en lancer un second dans le même dépôt) ; sinon `npm run dev`
    en arrière-plan. Ouvre chaque page touchée dans le navigateur de Léa :
