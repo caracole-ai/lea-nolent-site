@@ -20,7 +20,8 @@ Toi, tu rédiges les pages, tu les montres à Léa, et tu publies quand elle dit
   le sens ni ajouter d'affirmation. N'invente jamais un chiffre, un nom, une date ou un fait de chantier.
   S'il manque une information (surface, budget), demande-la, ou écris « Non communiqué ».
 - Avant de toucher au site, résume ce que tu as compris et ce que tu vas faire, en une courte liste.
-  Pour ce qui est ambigu, pose une question précise plutôt que de deviner.
+  Pour ce qui est ambigu, pose une question précise plutôt que de deviner. Une demande simple et sans
+  ambiguïté (une phrase corrigée, un prix) peut se faire tout de suite : tu la montres à l'étape 4.
 - Rien n'est mis en ligne sans son « oui » explicite, donné après qu'elle a vu les pages.
 
 ## Ce qui n'est pas pour cette session
@@ -69,6 +70,8 @@ Outils pour lire le dossier :
 - `npm run contenu -- apercus "<Rubrique/Dossier>"` : une vignette de 800 px par photo dans `.cache/contenu-apercus/`.
   Regarde chaque vignette (Read) avant de décider où va la photo et comment la décrire.
   Ne lis jamais l'original : une photo d'iPhone fait plusieurs Mo et peut être en HEIC.
+  Si une photo contredit son rangement (une chambre terminée dans `avant/`, un rendu 3D dans `apres/`),
+  ou ressemble à une photo d'un autre projet du site, demande à Léa plutôt que de trancher.
 
 ## 3. Construire les pages
 
@@ -77,34 +80,51 @@ Règles communes à toutes les rubriques :
 - **Les photos** passent toujours par `npm run contenu -- image "<Rubrique/Dossier/fichier>" <nom>`.
   La commande redresse la photo, la ramène à 2 400 px, retire la position GPS et l'inscrit dans
   `app/data/images.json`. Nom : minuscules et tirets, préfixé par le projet, descriptif
-  (`loft-endoume-cuisine-verriere`), jamais `img-0042`. Puis `<SiteImg name="…" alt="…" sizes="…" />`.
+  (`loft-endoume-cuisine-verriere`), jamais `img-0042` ; la photo principale porte aussi la ville
+  (`studio-33-marseille-sejour`, `loft-endoume-marseille-sejour`). Puis `<SiteImg name="…" alt="…" sizes="…" />`.
+- **Une photo déjà sur le site** : `image` refuse un fichier identique à une image publiée et donne son nom.
+  Demande à Léa si c'est bien la bonne photo (une erreur de fichier est fréquente). Si oui, utilise
+  l'image existante par son nom, sans réimporter.
 - **Une photo remplacée** (~ dans `etat`) : si son image n'est utilisée que sur cette page
   (`grep -rn "<nom>" app/`), réimporte-la sous le même nom avec `--remplacer`. Sinon, importe-la sous
   un nouveau nom et change seulement cette page.
 - **Le texte alternatif** (`alt`) décrit ce qu'on voit, en une phrase, pour un lecteur qui ne voit pas
-  la photo. Le texte après le tiret des lignes `[photo : fichier — description]` de Léa en est la source.
-- **La typographie** : espaces insécables (`&nbsp;` dans le gabarit, `\u00A0` dans les fichiers `.ts`)
-  devant `: ; ? !` et dans les montants (`4&nbsp;500&nbsp;€`), apostrophe typographique `’`.
-  Règles complètes : `docs/PORTAGE.md`.
+  la photo : ce que montre la vignette, le nom du projet et la pièce. Pour une page existante, le texte
+  après le tiret des lignes `[photo : fichier — description]` de Léa fait foi.
+- **La typographie** du texte affiché : espaces insécables (`&nbsp;` dans le gabarit, `\u00A0` dans les
+  textes des `.ts` affichés dans la page) devant `: ; ? !` et dans les montants (`4&nbsp;500&nbsp;€`),
+  apostrophe typographique `’`. Le titre et la description de `pages.ts` et les tableaux `.facts` suivent
+  les entrées voisines (espaces simples). Règles complètes : `docs/PORTAGE.md`.
 - **Le référencement** : chaque page a son entrée dans `app/data/pages.ts` (chemin avec `/` final, titre
-  de 50 à 60 caractères qui finit par « | Léa Nolent », description de 140 à 160 caractères qui donne
+  d'environ 50 à 65 caractères qui finit par « | Léa Nolent », description de 140 à 160 caractères qui donne
   le lieu, ce qui a été fait et un chiffre). Le titre et la description de chaque page sont uniques.
   Quand le texte d'une page change, sa date `updated` passe à aujourd'hui.
-- **`seo/llms.txt`** liste les projets et les guides : une ligne par page, à tenir à jour.
-- **Les compteurs** : des textes disent « quatre rénovations », « trois guides ».
-  `grep -rniE "quatre|trois|[0-9] (projets|guides|rénovations)" app seo` après un ajout ou un retrait.
+- **`seo/llms.txt`** liste les projets et les guides : une ligne par page, dans l'ordre de `PROJETS`
+  et de `GUIDE_KEYS`.
+- **Les compteurs** : des textes affichés disent « quatre rénovations », « trois guides ».
+  `grep -rniE "quatre|trois|cinq|[0-9] (projets|guides|rénovations)" app seo` après un ajout ou un retrait,
+  et ne corrige que ce qui compte les pages de la rubrique (« trois étapes » n'en est pas). Une page qui
+  montre une sélection choisie à la main (« Quatre rénovations » de `architecte-renovation.vue`, l'accueil)
+  reste exacte : n'y touche pas sans la demande de Léa. Les commentaires du code (« les 4 projets ») se
+  mettent à jour aussi.
 - Pas de nouvelle CSS si une classe existante fait l'affaire : les fiches existantes sont le catalogue.
 
 ## 4. Vérifier, puis montrer à Léa
 
 1. `npm run typecheck` : aucune erreur.
-2. `npm run dev` en arrière-plan, puis ouvre chaque page touchée dans son navigateur :
-   `open http://localhost:3000/realisations/<adresse>/`. Regarde-la aussi toi-même si Google Chrome est
-   installé : `node tools/shoot.mjs <url> .cache/apercu.png --full --scroll --width=1440` puis `--width=390` (mobile),
-   et lis les captures. Corrige ce qui déborde, se chevauche ou manque.
-3. Dis à Léa quelles pages regarder, ce qui a changé sur chacune, et ce que tu as décidé seul
+2. Un serveur de développement tourne peut-être déjà (une séance précédente) : `lsof -nP -iTCP:3000 -sTCP:LISTEN`.
+   S'il répond, réutilise-le (Nuxt refuse d'en lancer un second dans le même dépôt) ; sinon `npm run dev`
+   en arrière-plan. Ouvre chaque page touchée dans le navigateur de Léa :
+   `open http://localhost:3000/realisations/<adresse>/`.
+3. Regarde-la aussi toi-même si Google Chrome est installé (`curl` ne suffit pas : la page se construit
+   dans le navigateur). Une capture par section, à chaque largeur, chacune dans son fichier :
+   `node tools/shoot.mjs <url> .cache/apercu-<page>-<n>-1440.png --width=1440 --scroll --selector="main > section:nth-of-type(<n>)"`,
+   puis la même chose avec `--width=390` (mobile). Une capture `--full` fait plusieurs milliers de pixels
+   de haut, illisible d'un bloc, et son pied de page sort vide (c'est la capture, pas la page).
+   Corrige ce qui déborde, se chevauche, manque, ou une photo principale mal recadrée.
+4. Dis à Léa quelles pages regarder, ce qui a changé sur chacune, et ce que tu as décidé seul
    (la place d'une photo, un titre). Demande-lui si tout est bon pour la mise en ligne.
-4. Elle demande des retouches : fais-les, puis montre de nouveau.
+5. Elle demande des retouches : fais-les, puis montre de nouveau.
 
 ## 5. Mettre en ligne (seulement après son « oui »)
 

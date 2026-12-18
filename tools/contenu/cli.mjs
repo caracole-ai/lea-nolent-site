@@ -6,7 +6,7 @@
 //   npm run contenu -- diff "Projets/Studio 33"      ce qui a changé dans les textes de l'élément
 //   npm run contenu -- lire "<fichier>"              texte d'un fichier (Word, RTF, ODT, txt, md)
 //   npm run contenu -- apercus "Projets/Loft"        vignettes des photos, à regarder avant de les nommer
-//   npm run contenu -- image "<fichier>" <nom> [--remplacer]   importe une photo dans le site
+//   npm run contenu -- image "<fichier>" <nom> [--remplacer] [--doublon]   importe une photo dans le site
 //   npm run contenu -- retirer-image <nom>           retire une photo importée
 //   npm run contenu -- valider "Projets/Loft" [--page cle]     l'élément est intégré : enregistre son état
 //   npm run contenu -- renommer "<ancien>" "<nouveau>"          suit un dossier renommé
@@ -155,7 +155,21 @@ const commandes = {
     const dossier = await dossierLea()
     const abs = isAbsolute(p) ? p : join(dossier, nfc(p))
     const origine = isAbsolute(p) ? undefined : nfc(p)
-    const r = await importer(abs, nom, { remplacer: option('remplacer'), origine, empreinte: await empreinte(abs) })
+    const e = await empreinte(abs)
+    // même fichier déjà publié (autre projet, autre guide) : réutiliser son nom plutôt qu'en faire un doublon
+    if (!option('doublon')) {
+      const deja = new Set()
+      for (const f of await readdir(IMAGES_PUBLIC_DIR)) {
+        if (f.includes('.') && await empreinte(join(IMAGES_PUBLIC_DIR, f)) === e) deja.add(f.replace(/\.[^.]+$/, ''))
+      }
+      for (const el of Object.values((await lireEtat()).elements)) {
+        for (const f of Object.values(el.fichiers)) if (f.empreinte === e && f.image) deja.add(f.image)
+      }
+      for (const [n, v] of Object.entries(await imagesContenu())) if (v.empreinte === e) deja.add(n)
+      deja.delete(nom)
+      if (deja.size) throw new Error(`Cette photo est déjà sur le site : ${[...deja].join(', ')}. Vérifier avec Léa que c'est la bonne ; si oui, utiliser ce nom dans la page sans réimporter (ou --doublon pour l'importer quand même).`)
+    }
+    const r = await importer(abs, nom, { remplacer: option('remplacer'), origine, empreinte: e })
     console.log(`${r.src} : ${r.width}×${r.height} (original ${r.avant}). Utiliser <SiteImg name="${nom}" …>.`)
   },
 
