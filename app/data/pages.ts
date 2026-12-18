@@ -192,3 +192,14 @@ export type PageKey = keyof typeof PAGES
 export function path(key: PageKey, hash?: string): string {
   return hash ? `${PAGES[key].path}#${hash}` : PAGES[key].path
 }
+
+/**
+ * Pages du registre qui ne sont pas publiées : pas de route (nuxt.config.ts), pas de lien de menu
+ * (navigation.ts), pas de ligne dans le sitemap. `temoignages` : ses témoignages sont fictifs
+ * (temoignages.ts) ; à retirer de cette liste avec le premier vrai témoignage.
+ */
+export const PAGES_HORS_LIGNE: readonly PageKey[] = ['temoignages']
+
+export function enLigne(key: PageKey): boolean {
+  return !PAGES_HORS_LIGNE.includes(key)
+}

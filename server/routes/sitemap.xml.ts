@@ -1,9 +1,10 @@
-// Sitemap : toutes les pages du registre app/data/pages.ts, avec leur date de mise à jour réelle.
-import { PAGES } from '../../app/data/pages'
+// Sitemap : les pages publiées du registre app/data/pages.ts, avec leur date de mise à jour réelle.
+import { enLigne, PAGES, type PageKey } from '../../app/data/pages'
 
 export default defineEventHandler((event) => {
   const { siteUrl } = useRuntimeConfig(event).public
-  const urls = Object.values(PAGES).map((p) => {
+  const pages = (Object.keys(PAGES) as PageKey[]).filter(enLigne).map(key => PAGES[key])
+  const urls = pages.map((p) => {
     const priority = 'priority' in p ? `\n    <priority>${p.priority}</priority>` : ''
     return `  <url>\n    <loc>${siteUrl}${p.path}</loc>\n    <lastmod>${p.updated}</lastmod>${priority}\n  </url>`
   })

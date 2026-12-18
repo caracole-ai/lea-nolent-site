@@ -2,7 +2,8 @@
 //
 // ATTENTION : ces témoignages sont FICTIFS. Ils ont été inventés pour visualiser le rendu de la maquette
 // (« Pablo, Marseille 5e », « Isabelle et Claude, Aix-en-Provence »…). Ils doivent être remplacés par de
-// vrais témoignages, avec l'accord écrit des clients, avant toute mise en ligne, ou la section masquée
+// vrais témoignages, avec l'accord écrit des clients, avant toute mise en ligne ; d'ici là la page est hors ligne
+// (`PAGES_HORS_LIGNE`, pages.ts)
 // (HANDOFF-SEO.md §1.1). Ne jamais les publier en données structurées (Review, AggregateRating).
 import type { ImageName } from '~/components/SiteImg.vue'
 

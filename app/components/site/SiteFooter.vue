@@ -38,7 +38,6 @@ const isAnchor = (to: string) => to.startsWith('#')
           <div class="links">
             <a :href="SITE.instagram.url">Instagram <span class="ar" aria-hidden="true">↗</span></a>
             <a v-if="SITE.googleBusinessUrl" :href="SITE.googleBusinessUrl">Google Business <span class="ar" aria-hidden="true">↗</span></a>
-            <span v-else class="soon">Google Business <small>[à venir]</small></span>
           </div>
         </div>
         <nav class="archi" aria-label="Architecte près de chez vous">
@@ -70,7 +69,6 @@ const isAnchor = (to: string) => to.startsWith('#')
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:40px}
 .tag2{margin:0;max-width:460px;font-size:clamp(26px,2.4vw,34px);line-height:1.15;letter-spacing:-0.02em;font-stretch:90%}
 .zones{font-size:15px;opacity:.7;margin-top:6px}
-.soon small{font-size:13px;opacity:.6}
 .archi{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 36px;padding-top:28px;border-top:1px solid rgba(244,238,230,.2)}
 .archi .colh{margin:0}
 .wm{display:flex;flex-direction:column;color:#F4EEE6}
@@ -87,7 +85,7 @@ const isAnchor = (to: string) => to.startsWith('#')
   .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .cols > .tag2{grid-column:1 / -1;margin-bottom:6px}
   .links{gap:0 !important;font-size:16px !important}
-  .links a,.links .soon{display:flex !important;align-items:center;min-height:40px}
+  .links a{display:flex !important;align-items:center;min-height:40px}
   .links .ar{display:none}
   .mail{font-size:14px;word-break:break-all}
   .zones{display:block;margin-top:6px;font-size:13.5px}

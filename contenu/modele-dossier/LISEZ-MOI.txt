@@ -53,8 +53,8 @@ AJOUTER UN TÉMOIGNAGE
 
 Copiez « _Modèle témoignage » dans « Témoignages », renommez-le avec le nom du client, remplissez-le.
 Il faut l'accord écrit du client (un mail suffit) : sans lui, Claude ne publiera pas le témoignage.
-Note : les témoignages actuellement sur le site sont des exemples inventés pour la maquette.
-Votre premier vrai témoignage les remplacera.
+Note : la page Témoignages n'est pas encore en ligne, ses exemples ont été inventés pour la maquette.
+Votre premier vrai témoignage la fera apparaître.
 
 
 CE QUI DEMANDE VOTRE ACCORD

@@ -11,7 +11,7 @@
         <h2 class="ttl te-h2">Un aperçu <br class="br-m">de <span class="u">leur bonheur</span></h2>
         <p class="hint only-m">Glissez <AppIcon name="chevron-right" :size="16" :stroke-width="2" /></p>
       </div>
-      <!-- FICTIF : à remplacer par de vrais témoignages avant mise en ligne (HANDOFF-SEO.md §1.1) -->
+      <!-- FICTIF : section hors ligne tant que `temoignages` est dans PAGES_HORS_LIGNE (app/data/pages.ts, HANDOFF-SEO.md §1.1) -->
       <div class="tgrid" role="region" aria-label="Témoignages, 3 avis à faire défiler">
         <figure class="tcard">
           <span class="qm" aria-hidden="true">“</span>

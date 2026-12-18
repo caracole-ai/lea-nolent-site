@@ -1,7 +1,7 @@
 // Menus du header et du footer, d'après les maquettes.
 // Sur l'accueil, la navigation principale mène aux sections de la page (maquette C-Pervenche) ;
 // ailleurs, elle mène aux pages (maquettes Page-*).
-import { path, type PageKey } from './pages'
+import { enLigne, path, type PageKey } from './pages'
 
 export interface NavItem {
   label: string
@@ -12,13 +12,16 @@ export interface NavItem {
   section?: string
 }
 
+/** Le lien « Témoignages » ne sort pas tant que la page est hors ligne (`PAGES_HORS_LIGNE`, pages.ts). */
+const siTemoignages = (item: NavItem): NavItem[] => (enLigne('temoignages') ? [item] : [])
+
 export const MAIN_NAV_HOME: NavItem[] = [
   { label: 'Qui suis-je', to: '#apropos', section: 'apropos' },
   // mène à la page Réalisations, mais s'allume au passage de la section #projets de l'accueil
   { label: 'Réalisations', to: path('realisations'), page: 'realisations', section: 'projets' },
   { label: 'Méthode', to: '#methode', section: 'methode' },
   { label: 'Prestations', to: '#prestations', section: 'prestations' },
-  { label: 'Témoignages', to: '#temoignages', section: 'temoignages' },
+  ...siTemoignages({ label: 'Témoignages', to: '#temoignages', section: 'temoignages' }),
   { label: 'Contact', to: '#contact', section: 'contact' },
 ]
 
@@ -27,7 +30,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Réalisations', to: path('realisations'), page: 'realisations' },
   { label: 'Méthode', to: path('home', 'methode') },
   { label: 'Prestations', to: path('prestations'), page: 'prestations' },
-  { label: 'Témoignages', to: path('temoignages'), page: 'temoignages' },
+  ...siTemoignages({ label: 'Témoignages', to: path('temoignages'), page: 'temoignages' }),
   { label: 'Contact', to: path('contact'), page: 'contact' },
 ]
 
@@ -36,7 +39,7 @@ export const FOOTER_EXPLORE_HOME: NavItem[] = [
   { label: 'Projets', to: path('realisations') },
   { label: 'Prestations', to: '#prestations' },
   { label: 'Méthode', to: '#methode' },
-  { label: 'Témoignages', to: '#temoignages' },
+  ...siTemoignages({ label: 'Témoignages', to: '#temoignages' }),
   { label: 'À propos', to: '#apropos' },
   { label: 'Guides', to: path('guides') },
 ]
@@ -45,7 +48,7 @@ export const FOOTER_EXPLORE: NavItem[] = [
   { label: 'Qui suis-je', to: path('quiSuisJe') },
   { label: 'Réalisations', to: path('realisations') },
   { label: 'Prestations', to: path('prestations') },
-  { label: 'Témoignages', to: path('temoignages') },
+  ...siTemoignages({ label: 'Témoignages', to: path('temoignages') }),
   { label: 'Contact', to: path('contact') },
   { label: 'Guides', to: path('guides') },
 ]

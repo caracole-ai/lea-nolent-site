@@ -19,7 +19,7 @@ export const SITE = {
     handle: 'lea.nolent.archi',
     url: 'https://www.instagram.com/lea.nolent.archi/',
   },
-  // fiche Google Business Profile : à créer par Léa (HANDOFF-SEO.md §6), affichée « [à venir] » d'ici là
+  // fiche Google Business Profile : à créer par Léa (HANDOFF-SEO.md §6), absente du footer d'ici là
   googleBusinessUrl: null as string | null,
   zones: ['Aix-en-Provence', 'Marseille', 'Les Pennes-Mirabeau'],
   // ville et code postal seulement : l'adresse complète n'est pas publiée (HANDOFF-SEO.md §3.1)

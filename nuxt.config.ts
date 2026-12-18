@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { SERVICE_PORT } from './booking/config'
 import { API_BASE } from './shared/booking/rules'
+import { PAGES, PAGES_HORS_LIGNE } from './app/data/pages'
 
 // Site de Léa Nolent Architecture — Nuxt 4, généré en statique (`npm run generate`).
 // Tout le contenu est dans le HTML servi : rien n'attend le JavaScript (HANDOFF-SEO.md §4).
@@ -92,6 +93,13 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    // Les pages hors ligne du registre (app/data/pages.ts) n'ont pas de route : elles répondent 404.
+    'pages:extend'(pages) {
+      for (const key of PAGES_HORS_LIGNE) {
+        const i = pages.findIndex(p => `${p.path}/` === PAGES[key].path)
+        if (i !== -1) pages.splice(i, 1)
+      }
+    },
     // contrôle au build du serveur seulement (generate, build) : `nuxt prepare` et le typecheck
     // n'en ont pas besoin, et ne déclenchent pas ce hook
     'nitro:build:before'() {
