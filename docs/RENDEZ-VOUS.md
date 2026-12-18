@@ -89,6 +89,19 @@ VPS Hostinger de Léa, Ubuntu 24.04. Les commandes sont à lancer en `root` sur 
    nano /opt/lea-nolent-booking/booking/.env    # contenu : booking/.env.example, rempli
    chmod 600 /opt/lea-nolent-booking/booking/.env
    ```
+5. **L'utilisateur de publication** : la machine de Léa publie les pages (`npm run publier`) sous un
+   utilisateur sans droits d'administration, propriétaire du seul dossier du site. Sa clé ne peut ni
+   toucher à nginx, ni au service, ni au système (`docs/CONTENU.md`, « Installer chez Léa ») :
+   ```bash
+   adduser --disabled-password --gecos "" publication
+   chown -R publication:publication /var/www/lea-nolent
+   install -d -m 700 -o publication -g publication /home/publication/.ssh
+   # clé publique de la machine de Léa (~/.ssh/lea-nolent-vps.pub), sans redirection ni terminal :
+   echo 'no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… machine-de-lea' \
+     >> /home/publication/.ssh/authorized_keys
+   chown publication:publication /home/publication/.ssh/authorized_keys
+   chmod 600 /home/publication/.ssh/authorized_keys
+   ```
 
 ## 4. Vérifier le compte (la sonde)
 

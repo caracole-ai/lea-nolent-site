@@ -29,6 +29,8 @@ bash deploy/git-a-jour.sh
 npm run booking:test
 npm run generate
 rsync -a --delete .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"
+# les pages appartiennent à l'utilisateur de publication, qui doit pouvoir les remplacer (npm run publier)
+ssh "$DEPLOY_HOST" 'chown -R publication:publication /var/www/lea-nolent'
 
 # Le service de rendez-vous : sources seulement ; le .env vit sur le VPS, déposé une fois à la main
 # (docs/RENDEZ-VOUS.md) — sans lui, le déploiement s'arrête ici.

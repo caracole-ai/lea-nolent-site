@@ -67,32 +67,73 @@ Les témoignages actuels, fictifs, n'ont pas été exportés.
 
 ## Installer chez Léa
 
-Une fois, par le développeur, sur la machine de Léa (macOS : `sips` et `textutil` sont fournis par le système) :
+Une fois, par le développeur, sur la machine de Léa (macOS : `sips` et `textutil` sont fournis par le système).
+Léa n'a ni compte GitHub ni accès à l'hébergement : sa machine reçoit deux clés SSH, chacune limitée
+à une seule chose.
+
+| Clé | Donne accès à | Ne permet pas |
+|---|---|---|
+| `~/.ssh/lea-nolent-github` | écrire dans le dépôt `caracole-ai/lea-nolent-site` (clé de déploiement) | aucun autre dépôt, ni le compte, ni ses réglages |
+| `~/.ssh/lea-nolent-vps` | remplacer les pages du site, sous l'utilisateur `publication` du VPS | nginx, le service de rendez-vous, le système, le compte Hostinger |
+
+Le jeton d'API Hostinger reste chez le développeur : il sert à préparer le VPS, le domaine et le certificat
+(`docs/RENDEZ-VOUS.md` §3), jamais à publier.
 
 1. **Outils** : Node 22 ou plus, git, Google Chrome (facultatif : captures et contrôles de Claude),
-   Claude Code (application Claude, onglet Code, ou CLI) connecté à son compte.
-2. **Dépôt** : le cloner depuis le dépôt git privé partagé avec Léa, puis `npm install`.
-   Sans dépôt partagé, les deux copies (la sienne, celle du développeur) divergent ;
-   `git-a-jour.sh` le signale à chaque publication.
-3. **Publication** : une clé SSH dédiée à cette machine, autorisée sur le VPS (`~/.ssh/authorized_keys`),
-   puis `deploy/.env.publication` :
+   Claude Code (application Claude, onglet Code, ou CLI) connecté au compte de Léa.
+2. **Les clés**, sur la machine de Léa :
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C "machine-de-lea github" -f ~/.ssh/lea-nolent-github
+   ssh-keygen -t ed25519 -N "" -C "machine-de-lea vps" -f ~/.ssh/lea-nolent-vps
+   cat >> ~/.ssh/config <<'EOF'
+
+   Host github-lea-nolent
+     HostName github.com
+     User git
+     IdentityFile ~/.ssh/lea-nolent-github
+     IdentitiesOnly yes
+
+   Host lea-nolent-vps
+     HostName <ip-du-vps>
+     User publication
+     IdentityFile ~/.ssh/lea-nolent-vps
+     IdentitiesOnly yes
+   EOF
    ```
-   DEPLOY_HOST=root@<ip-du-vps>
+3. **Autoriser les clés**, depuis la machine du développeur :
+   - GitHub : `gh repo deploy-key add lea-nolent-github.pub --repo caracole-ai/lea-nolent-site --allow-write --title "Machine de Léa"` ;
+   - VPS : `lea-nolent-vps.pub` dans `/home/publication/.ssh/authorized_keys` (`docs/RENDEZ-VOUS.md` §3, étape 5).
+   Pour retirer l'accès d'une machine perdue ou changée : `gh repo deploy-key delete`, et la ligne de
+   `authorized_keys`.
+4. **Le dépôt** :
+   ```bash
+   git clone git@github-lea-nolent:caracole-ai/lea-nolent-site.git ~/Sites/lea-nolent-site
+   cd ~/Sites/lea-nolent-site && npm install
+   git config user.name "Léa Nolent" && git config user.email "<son adresse>"
+   ```
+5. **La publication** : `deploy/.env.publication` (jamais versionné) :
+   ```
+   DEPLOY_HOST=lea-nolent-vps
    NUXT_PUBLIC_SITE_URL=https://www.domaine.fr
    NUXT_PUBLIC_CONTACT_ENDPOINT=…   (si configuré, même valeur que pour deploy.sh)
    ```
-4. **Le dossier** : ouvrir Claude Code dans le dépôt et dire « installe mon dossier de contenu ».
+   Contrôle : `ssh lea-nolent-vps true` ne doit rien afficher, et `git push --dry-run` doit passer.
+6. **Le dossier** : ouvrir Claude Code dans le dépôt et dire « installe mon dossier de contenu ».
    Le skill lance `initialiser` (conseiller un dossier synchronisé : iCloud Drive ou Google Drive).
-5. **Essai** : modifier une phrase d'un `texte.txt`, demander à Claude de mettre à jour le site, vérifier
+7. **Essai** : modifier une phrase d'un `texte.txt`, demander à Claude de mettre à jour le site, vérifier
    l'aperçu, puis annuler la modification dans le dossier.
 
 Les autorisations courantes de la session (outil de contenu, `git add`/`commit`, `npm run dev`, aperçus)
 sont accordées dans `.claude/settings.json`. `npm run publier` et `git push` ne le sont pas :
 Claude Code demande à Léa de confirmer, ce qui double son « oui ».
 
+Le dépôt est public : tout ce qui y entre (textes, photos, `contenu/etat.json`) est lisible par tous.
+Les photos de Léa n'y entrent qu'après sa validation, puisqu'elles sont publiées sur le site au même moment.
+
 ## Côté développeur
 
-- Avant de travailler : `git pull --rebase`, pour récupérer ce que Léa a publié.
+- Dépôt : https://github.com/caracole-ai/lea-nolent-site (public). Avant de travailler : `git pull --rebase`,
+  pour récupérer ce que Léa a publié.
 - Un changement de structure d'une fiche (nouveau bloc, nouveau champ de `Projet`) se reporte dans
   `.claude/skills/maj-contenu/reference/`, qui sert de catalogue à Claude.
 - Ajouter une rubrique (par exemple « Prestations ») : `RUBRIQUES` dans `tools/contenu/config.mjs`,

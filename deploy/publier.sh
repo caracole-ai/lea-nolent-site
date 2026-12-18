@@ -4,7 +4,7 @@
 # Lancé par Léa via Claude (skill maj-contenu), ou à la main :   npm run publier
 #
 # Réglages de la machine dans deploy/.env.publication (jamais versionné) :
-#   DEPLOY_HOST=root@<ip-du-vps>
+#   DEPLOY_HOST=publication@<ip-du-vps>   (utilisateur sans droits d'administration, docs/RENDEZ-VOUS.md §3)
 #   NUXT_PUBLIC_SITE_URL=https://www.domaine.fr
 #   NUXT_PUBLIC_CONTACT_ENDPOINT=…   (facultatif ; même valeur que pour deploy.sh, elle est inscrite dans les pages)
 set -euo pipefail
