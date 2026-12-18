@@ -102,7 +102,19 @@ if ! node_ok; then
   mkdir -p "$NODE_DIR"
   if [[ "$OS" == windows ]]; then
     # un zip, avec un dossier en tête ; node.exe et npm sont à sa racine (pas de bin/)
-    unzip -q "$TMP/$ARCHIVE" -d "$TMP/node"
+    # Git pour Windows n'a pas `unzip`, et son `tar` ne lit pas les zips : celui de Windows (bsdtar) les
+    # lit, PowerShell aussi (plus lent).
+    mkdir -p "$TMP/node"
+    TAR_WINDOWS="$(cygpath -u "${SYSTEMROOT:-C:\\Windows}")/System32/tar.exe"
+    if command -v unzip >/dev/null; then
+      unzip -q "$TMP/$ARCHIVE" -d "$TMP/node"
+    elif [[ -x "$TAR_WINDOWS" ]]; then
+      "$TAR_WINDOWS" -xf "$(cygpath -w "$TMP/$ARCHIVE")" -C "$(cygpath -w "$TMP/node")"
+    else
+      ZIP_WIN="$(cygpath -w "$TMP/$ARCHIVE")" DEST_WIN="$(cygpath -w "$TMP/node")" powershell.exe -NoProfile -NonInteractive -Command \
+        'Expand-Archive -LiteralPath $env:ZIP_WIN -DestinationPath $env:DEST_WIN -Force'
+    fi
+    [[ -f "$TMP/node/${ARCHIVE%.zip}/node.exe" ]] || { echo "Archive Node non dépliée ($ARCHIVE)." >&2; exit 1; }
     rmdir "$NODE_DIR"
     mv "$TMP/node/${ARCHIVE%.zip}" "$NODE_DIR"
     # Claude lit le PATH de l'utilisateur Windows à son ouverture, pas les profils du shell
