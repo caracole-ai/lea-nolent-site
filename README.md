@@ -37,6 +37,8 @@ Le service de rendez-vous a ses propres variables (`CAL_API_KEY`, `CAL_EVENT_TYP
 DEPLOY_HOST=root@<ip-du-vps> NUXT_PUBLIC_SITE_URL=https://www.domaine.fr deploy/deploy.sh
 ```
 
+Le script refuse de partir si des modifications ne sont pas enregistrées, ou si la copie est en retard sur le serveur git : Léa publie aussi depuis sa machine (`deploy/git-a-jour.sh`). Avant de travailler, `git pull --rebase`.
+
 Préparation du VPS (une fois), certificat et clés du service : `docs/RENDEZ-VOUS.md`. Le script génère le site, l'envoie, reconstruit le conteneur du service et installe le vhost nginx (`deploy/nginx.conf`, `deploy/headers.conf`), qui règle déjà les points ci-dessous.
 
 ### Hébergement : ce que règle le vhost
@@ -57,7 +59,9 @@ Préparation du VPS (une fois), certificat et clés du service : `docs/RENDEZ-VO
 | `npm run booking:test` | Tests du service et de la validation commune |
 | `npm run booking:check` | Types du service (le typecheck du site ne couvre pas `booking/`) |
 | `npm run booking:probe -- <adresse>` | Sonde sur le vrai compte cal.com : réserve puis annule deux rendez-vous |
-| `npm run images` | Recopie et renomme les images de la maquette dans `public/images/`, génère `app/data/images.json` (dimensions) et les fonds WebP |
+| `npm run contenu -- <commande>` | Outil de contenu : compare le dossier de Léa à ce qui est publié, lit ses textes, importe ses photos (`docs/CONTENU.md`) |
+| `npm run publier` | Publie les pages seulement (génération, recette, envoi), depuis la machine de Léa ou la vôtre ; réglages dans `deploy/.env.publication` |
+| `npm run images` | Recopie et renomme les images de la maquette dans `public/images/`, génère `app/data/images.json` (dimensions, photos du dossier de Léa comprises) et les fonds WebP |
 | `npm run maquettes` | Affiche les maquettes comme sur le canvas : http://127.0.0.1:4401/C-Pervenche.dc.html |
 
 Outils de comparaison (`tools/`, Google Chrome requis) :
@@ -89,7 +93,11 @@ deploy/                  vhost nginx, en-têtes, script de mise en ligne sur le 
 public/                  polices, images, icônes
 maquettes/               maquettes Claude Design et leurs images (source de vérité)
 tools/                   scripts de préparation et de comparaison
+tools/contenu/           outil de contenu : dossier de Léa → site (npm run contenu)
+contenu/                 état publié du dossier de Léa : empreintes, copie des textes, photos importées, modèle du dossier
+.claude/skills/maj-contenu/  skill de Claude pour les mises à jour de Léa
 docs/PORTAGE.md          règles pour porter une maquette en page
+docs/CONTENU.md          mises à jour de contenu par Léa : principe, commandes, publication, installation chez elle
 docs/RENDEZ-VOUS.md      prise de rendez-vous : cal.com, surveillance, VPS, sonde, pièges
 ```
 

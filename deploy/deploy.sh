@@ -23,6 +23,9 @@ if [[ -n "${NUXT_PUBLIC_CONTACT_ENDPOINT:-}" ]]; then
   FORM_ACTION="$FORM_ACTION $ENDPOINT_ORIGIN"
 fi
 
+# Copie à jour et tout enregistré : sinon on effacerait en ligne ce que Léa a publié (deploy/git-a-jour.sh).
+bash deploy/git-a-jour.sh
+
 npm run booking:test
 npm run generate
 rsync -a --delete .output/public/ "$DEPLOY_HOST:/var/www/lea-nolent/"

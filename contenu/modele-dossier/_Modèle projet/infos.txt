@@ -1,0 +1,19 @@
+Nom du projet : 
+Localisation : 
+Surface : 
+Budget travaux : 
+Réalisation : 
+Mon accompagnement : 
+Prix de ma prestation : 
+Façons de travailler : 
+
+---
+Aide (cette partie n'est pas publiée) :
+Localisation : la ville, avec l'arrondissement si besoin (Marseille 8e).
+Surface : la surface concernée par le projet, en m².
+Budget travaux : le montant des travaux, ou vide pour « Non communiqué ».
+Réalisation : qui a fait les travaux (auto-rénovation, une entreprise, des artisans…).
+Mon accompagnement : ce que vous avez fait (visite, conception, 3D, suivi de chantier…).
+Prix de ma prestation : votre prix, ou vide pour ne pas le publier.
+Façons de travailler : une ou plusieurs parmi « en auto-rénovation », « avec une entreprise »,
+« avec des vues 3D » (ce sont les filtres de la page Réalisations).

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run contenu:*)",
+      "Bash(npm run -s contenu:*)",
+      "Bash(npm run dev)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run generate)",
+      "Bash(node tools/shoot.mjs:*)",
+      "Bash(node tools/check-site.mjs:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add -A)",
+      "Bash(git commit:*)",
+      "Bash(git pull --rebase)",
+      "Bash(git remote get-url origin)",
+      "Bash(open http://localhost:3000/*)",
+      "Read(.cache/**)",
+      "Edit(app/**)",
+      "Edit(seo/**)",
+      "Edit(contenu/**)",
+      "Write(app/**)"
+    ]
+  }
+}

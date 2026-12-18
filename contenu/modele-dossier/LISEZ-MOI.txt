@@ -1,0 +1,82 @@
+LE CONTENU DE VOTRE SITE
+========================
+
+Ce dossier, c'est votre site. Ce que vous rangez ici, Claude le met en ligne.
+Vous ajoutez, vous modifiez, vous rangez, puis vous dites à Claude : « J'ai mis à jour mon dossier ».
+Il regarde ce qui a changé, vous montre les pages avant de publier, et ne publie qu'avec votre accord.
+
+
+LES TROIS RUBRIQUES
+-------------------
+
+Projets/        un dossier par projet       = une page dans « Réalisations »
+Guides/         un dossier par article      = une page dans « Guides »
+Témoignages/    un dossier par témoignage   = une carte sur la page « Témoignages »
+
+La règle à retenir : un nouveau dossier dans une rubrique, c'est une nouvelle page.
+Ce qui est rangé ailleurs (à la racine de ce dossier, ou dans un dossier inconnu) est ignoré :
+Claude vous le signalera.
+
+
+AJOUTER UN PROJET
+-----------------
+
+1. Copiez le dossier « _Modèle projet » dans « Projets ».
+2. Renommez-le avec le nom du projet (ce nom devient le titre de la page : « Loft Endoume »).
+3. Remplissez « infos.txt » : ville, surface, budget, qui a fait les travaux, votre mission, votre prix.
+   Laissez vide ce que vous ne voulez pas publier : Claude écrira « Non communiqué ».
+4. Écrivez le texte dans « texte.txt » (ou dans un fichier Word, ça marche aussi) :
+   la demande, ce que vous avez proposé, ce qui a été fait. En vrac si vous voulez : Claude met en forme.
+5. Ajoutez les photos dans le dossier. Vous pouvez les ranger en sous-dossiers pour aider Claude :
+      avant/    apres/    3D/    plans/
+   Les photos de l'iPhone (HEIC) sont acceptées. Claude les réduit et retire leur position GPS.
+6. Dites à Claude : « J'ai ajouté un projet ».
+
+Pour placer une photo à un endroit précis du texte, écrivez dans le texte :
+   [photo : cuisine-apres.jpg]
+Sinon, Claude choisit lui-même où mettre chaque photo.
+
+
+MODIFIER UNE PAGE
+-----------------
+
+Chaque projet et chaque guide déjà en ligne a son dossier, avec le texte de la page dans « texte.txt ».
+Corrigez une phrase, ajoutez un paragraphe, remplacez une photo par une autre (en gardant le même nom
+de fichier, ou en ajoutant la nouvelle) : Claude voit exactement ce qui a changé.
+
+Les lignes [photo : …] indiquent quelle photo est à quel endroit. Le texte après le tiret décrit
+la photo pour les personnes malvoyantes et pour Google : vous pouvez le corriger aussi.
+
+
+AJOUTER UN TÉMOIGNAGE
+---------------------
+
+Copiez « _Modèle témoignage » dans « Témoignages », renommez-le avec le nom du client, remplissez-le.
+Il faut l'accord écrit du client (un mail suffit) : sans lui, Claude ne publiera pas le témoignage.
+Note : les témoignages actuellement sur le site sont des exemples inventés pour la maquette.
+Votre premier vrai témoignage les remplacera.
+
+
+CE QUI DEMANDE VOTRE ACCORD
+---------------------------
+
+- Supprimer un dossier ne supprime pas la page : Claude vous demandera si vous voulez la retirer du site.
+- Renommer un dossier peut changer l'adresse de la page : Claude vous demandera.
+- Rien n'est publié sans que vous ayez vu la page et dit oui.
+
+
+TOUT LE RESTE
+-------------
+
+Un prix, une phrase de la page d'accueil, vos horaires, votre présentation : pas besoin de dossier,
+demandez-le simplement à Claude, avec vos mots. Par exemple :
+   « Passe le prix de la visite avant achat à 180 € »
+   « Sur la page Qui suis-je, ajoute que je parle italien »
+
+
+QUELQUES CONSEILS
+-----------------
+
+- Ne publiez que des photos que vous avez le droit de montrer, et des chiffres que le client accepte.
+- Gardez une copie de ce dossier (iCloud, Google Drive ou un disque) : c'est la source de votre site.
+- Les dossiers qui commencent par « _ » (les modèles) ne sont jamais publiés.

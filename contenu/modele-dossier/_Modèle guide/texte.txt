@@ -1,0 +1,11 @@
+# Titre du guide
+
+Écrivez ici l'article, en vrac si vous voulez : Claude le met en forme
+(intertitres, sommaire, encadré « En bref »). Effacez ces lignes d'aide avant d'écrire.
+
+## Un intertitre
+
+Un paragraphe.
+
+Sources (les textes officiels que vous citez, avec leur adresse) :
+- 

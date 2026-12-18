@@ -14,6 +14,8 @@
     "booking:check": "tsc -p booking/tsconfig.json",
     "booking:probe": "node --env-file=booking/.env booking/scripts/probe.ts",
     "images": "node tools/build-images.mjs",
+    "contenu": "node tools/contenu/cli.mjs",
+    "publier": "bash deploy/publier.sh",
     "maquettes": "python3 tools/serve-maquettes.py 4401"
   },
   "dependencies": {

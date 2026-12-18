@@ -1,0 +1,15 @@
+Nom affiché : 
+Lieu et logement : 
+Prestations suivies : 
+Accord écrit du client pour publier : oui / non
+
+Témoignage :
+
+
+---
+Aide (cette partie n'est pas publiée) :
+Nom affiché : comme le client l'accepte (« Isabelle et Claude », « Pablo »).
+Lieu et logement : « Aix-en-Provence · maison individuelle ».
+Prestations suivies : « visite avant achat · workshop ».
+Accord écrit : un mail du client suffit. Sans accord, le témoignage n'est pas publié.
+Vous pouvez ajouter une photo du projet dans ce dossier.

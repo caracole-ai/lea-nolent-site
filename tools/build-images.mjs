@@ -2,9 +2,13 @@
 //
 // Entrée  : maquettes/assets/<id>.<ext>   (récupérées depuis le canvas Claude Design)
 //           tools/image-names.json         (id -> nom de fichier parlant)
+//           contenu/images.json            (photos importées du dossier de Léa : npm run contenu -- image)
 // Sortie  : public/images/<nom>.<ext>      (source unique, optimisée à la volée par @nuxt/image)
 //           public/images/bg/<nom>.webp    (images posées en fond CSS, déjà compressées)
 //           app/data/images.json           (dimensions de chaque image, pour width/height)
+//
+// Une image importée du dossier de Léa sous le nom d'une image de la maquette l'emporte sur elle :
+// son fichier n'est pas écrasé par celui de la maquette.
 //
 // Usage : npm run images
 import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises'
@@ -30,6 +34,10 @@ const BACKGROUNDS = {
 }
 
 const names = JSON.parse(await readFile(join(root, 'tools', 'image-names.json'), 'utf8'))
+const contenu = JSON.parse(await readFile(join(root, 'contenu', 'images.json'), 'utf8').catch((e) => {
+  if (e.code === 'ENOENT') return '{}'
+  throw e
+}))
 await mkdir(bgDir, { recursive: true })
 
 const files = await readdir(assetsDir)
@@ -37,6 +45,7 @@ const manifest = {}
 for (const [id, name] of Object.entries(names)) {
   const file = files.find(f => f.startsWith(id + '.'))
   if (!file) throw new Error(`Image manquante : ${id} (${name})`)
+  if (contenu[name]) continue
   const ext = extname(file).toLowerCase()
   const src = join(assetsDir, file)
   await copyFile(src, join(outDir, name + ext))
@@ -56,6 +65,8 @@ for (const [id, name] of Object.entries(names)) {
     await pipeline.webp({ quality: bg.quality }).toFile(join(bgDir, name + '.webp'))
   }
 }
+
+for (const [name, { source, empreinte, ...entree }] of Object.entries(contenu)) manifest[name] = entree
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)))
 await mkdir(join(root, 'app', 'data'), { recursive: true })

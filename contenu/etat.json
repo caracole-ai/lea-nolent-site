@@ -1,0 +1,263 @@
+{
+  "elements": {
+    "Guides/Auto-rénovation, par où commencer": {
+      "type": "guide",
+      "page": "guideAuto",
+      "fichiers": {
+        "texte.txt": {
+          "empreinte": "97b21dfc3450e40f05747919edf19b66294e6933"
+        },
+        "photos/studio-33-table-basse-bois-recupere.jpg": {
+          "empreinte": "f295e7d0abc3307a694604758f13cc956b637bf8",
+          "image": "studio-33-table-basse-bois-recupere"
+        }
+      }
+    },
+    "Guides/Combien coûte un architecte": {
+      "type": "guide",
+      "page": "guidePrix",
+      "fichiers": {
+        "texte.txt": {
+          "empreinte": "5854b8b16bd5465afb3de601f514932d87a207bb"
+        },
+        "photos/lea-nolent-rendez-vous-client.jpg": {
+          "empreinte": "af7c459fd60b374d7f65e112280ed3b5418008ca",
+          "image": "lea-nolent-rendez-vous-client"
+        }
+      }
+    },
+    "Guides/Rénover dans le centre ancien d’Aix": {
+      "type": "guide",
+      "page": "guideAix",
+      "fichiers": {
+        "texte.txt": {
+          "empreinte": "cc8b718e54c597f700690877fe1e539dc82925bf"
+        },
+        "photos/house-vt-aix-sejour-cheminee.jpg": {
+          "empreinte": "799181c788bb257a86a0c20b4b88021be94e3615",
+          "image": "house-vt-aix-sejour-cheminee"
+        }
+      }
+    },
+    "Projets/Dressing Le Garbin": {
+      "type": "projet",
+      "page": "garbin",
+      "fichiers": {
+        "infos.txt": {
+          "empreinte": "14b5e5c544ed449ea75246a2e4017c5b941c3076"
+        },
+        "texte.txt": {
+          "empreinte": "14025997fb4d0af70f5f783bcc4e1723f4f67887"
+        },
+        "photos/le-garbin-calas-scenario-b-3d.jpg": {
+          "empreinte": "0719cdb7376906b298a7abf73a3152ae72c26cf4",
+          "image": "le-garbin-calas-scenario-b-3d"
+        },
+        "photos/le-garbin-scenario-a-dessus.png": {
+          "empreinte": "d529dedd831f2775532aa248e4ca34f5cdcea8d3",
+          "image": "le-garbin-scenario-a-dessus"
+        },
+        "photos/le-garbin-scenario-a-3d.jpg": {
+          "empreinte": "e2553fa5dbe84d017144c372726c172467cae1b2",
+          "image": "le-garbin-scenario-a-3d"
+        },
+        "photos/le-garbin-scenario-b-dessus.png": {
+          "empreinte": "0ae050947bfdf842798e56d87ec7d2841e87f128",
+          "image": "le-garbin-scenario-b-dessus"
+        },
+        "photos/le-garbin-scenario-c-dessus.png": {
+          "empreinte": "8bb03306b43eb34ca78ee809e1a11c2fc4a7eff8",
+          "image": "le-garbin-scenario-c-dessus"
+        },
+        "photos/le-garbin-calas-scenario-c-3d.jpg": {
+          "empreinte": "cf7019f00dc4db4b2d7d4c265a705503da7f1dab",
+          "image": "le-garbin-calas-scenario-c-3d"
+        }
+      }
+    },
+    "Projets/House V.T.": {
+      "type": "projet",
+      "page": "houseVt",
+      "fichiers": {
+        "infos.txt": {
+          "empreinte": "3127e5edb753cf9816d8f1690a09052385e36862"
+        },
+        "texte.txt": {
+          "empreinte": "5bdd3d8a7be61a82f41bb1e519dfff5f6b66648e"
+        },
+        "photos/house-vt-aix-collage-ambiance.jpg": {
+          "empreinte": "038960eb253297afe819d4d3d8d840d993fc12d9",
+          "image": "house-vt-aix-collage-ambiance"
+        },
+        "photos/house-vt-sejour-face-cheminee.jpg": {
+          "empreinte": "91e017cabae0239dbf61982639dd70432bc7b29e",
+          "image": "house-vt-sejour-face-cheminee"
+        },
+        "photos/house-vt-sejour-cuisine-cote.jpg": {
+          "empreinte": "b692cc9a1f31f2a612238b8e7afb79bd61af6396",
+          "image": "house-vt-sejour-cuisine-cote"
+        },
+        "photos/house-vt-aix-sejour-cheminee.jpg": {
+          "empreinte": "799181c788bb257a86a0c20b4b88021be94e3615",
+          "image": "house-vt-aix-sejour-cheminee"
+        },
+        "photos/house-vt-planche-analyse.jpg": {
+          "empreinte": "620d5c79cd086f078fbb873938a1d285a8f06bfe",
+          "image": "house-vt-planche-analyse"
+        },
+        "photos/house-vt-planche-preconisations.jpg": {
+          "empreinte": "0cb3a16f9911cd81c9ac2a6a4eb8c493568ae639",
+          "image": "house-vt-planche-preconisations"
+        },
+        "photos/house-vt-cinq-scenarios-3d.jpg": {
+          "empreinte": "ccf8fb5a97e864327546adcfc1baa6b56ba3f079",
+          "image": "house-vt-cinq-scenarios-3d"
+        }
+      }
+    },
+    "Projets/Nuit Prat": {
+      "type": "projet",
+      "page": "nuitPrat",
+      "fichiers": {
+        "infos.txt": {
+          "empreinte": "592accad2b05d82c2430d9f3fb1c8ce1826f6e39"
+        },
+        "texte.txt": {
+          "empreinte": "31356b8bbf8c6482387c05e6eba7c2edf105f8f8"
+        },
+        "photos/nuit-prat-marseille-chambre-3d.jpg": {
+          "empreinte": "832ac8629f0573c4c3d3dd72b56e2432bbee401f",
+          "image": "nuit-prat-marseille-chambre-3d"
+        },
+        "photos/nuit-prat-existant-lit-armoire.jpg": {
+          "empreinte": "569cdbf57a8cf21fd1bde1c11111a1475753cfab",
+          "image": "nuit-prat-existant-lit-armoire"
+        },
+        "photos/nuit-prat-bureau-etageres-3d.jpg": {
+          "empreinte": "106a62910ac63534ae1a5d7b744f9b239df75b9c",
+          "image": "nuit-prat-bureau-etageres-3d"
+        },
+        "photos/nuit-prat-existant-murs-bordeaux.jpg": {
+          "empreinte": "eb99f74bb5cd1c6dfcb6e8730825c463aff9726e",
+          "image": "nuit-prat-existant-murs-bordeaux"
+        },
+        "photos/nuit-prat-bureau-fauteuil-3d.jpg": {
+          "empreinte": "9aa01c8afa21183a54fdbf201b7a21bc873169ee",
+          "image": "nuit-prat-bureau-fauteuil-3d"
+        },
+        "photos/nuit-prat-existant-bureau-bibliotheques.jpg": {
+          "empreinte": "3b9fc482b32d3d95f66b65a9c1d2856ef96f97ac",
+          "image": "nuit-prat-existant-bureau-bibliotheques"
+        },
+        "photos/nuit-prat-chambre-tete-de-lit-3d.jpg": {
+          "empreinte": "ae8173dd9a6a7bd76d8b1fb95fb6da088c6e4682",
+          "image": "nuit-prat-chambre-tete-de-lit-3d"
+        },
+        "photos/nuit-prat-existant-canape.jpg": {
+          "empreinte": "6c9f51d4796ac1edc7ca564507190c87d04238d5",
+          "image": "nuit-prat-existant-canape"
+        },
+        "photos/nuit-prat-coin-nuit-voilages-3d.jpg": {
+          "empreinte": "49972ad73fbf254bd72ea76ba9433bb910b0dd7c",
+          "image": "nuit-prat-coin-nuit-voilages-3d"
+        },
+        "photos/nuit-prat-plans-existant.png": {
+          "empreinte": "fa8f60baab8e6488c3e4baca2048bd1daed2cf48",
+          "image": "nuit-prat-plans-existant"
+        },
+        "photos/nuit-prat-plans-projet.png": {
+          "empreinte": "42dad19ac355bdf488da42d93332a8a9c2759eab",
+          "image": "nuit-prat-plans-projet"
+        }
+      }
+    },
+    "Projets/Studio 33": {
+      "type": "projet",
+      "page": "studio33",
+      "fichiers": {
+        "infos.txt": {
+          "empreinte": "2f71cd11ea18f5831fd157c30e851e99cc75cdbb"
+        },
+        "texte.txt": {
+          "empreinte": "8a1d5871b977051d5632e73cab3582a1013f43e5"
+        },
+        "photos/studio-33-marseille-sejour.jpg": {
+          "empreinte": "7fd6c9dfa59d62b3a5e6338ed46ef0e31201b2cd",
+          "image": "studio-33-marseille-sejour"
+        },
+        "photos/studio-33-sejour-avant.jpg": {
+          "empreinte": "367d8c0cdc5902c486b9c40e7bb8a72462b358de",
+          "image": "studio-33-sejour-avant"
+        },
+        "photos/studio-33-cuisine-avant.jpg": {
+          "empreinte": "c5eb1f7c3744d02f32c23e79e4c9e122162d4961",
+          "image": "studio-33-cuisine-avant"
+        },
+        "photos/studio-33-cuisine-apres.jpg": {
+          "empreinte": "28d88618e00ec6f5d5ab8ee53b2373d876cfb795",
+          "image": "studio-33-cuisine-apres"
+        },
+        "photos/studio-33-salle-de-bain-avant.jpg": {
+          "empreinte": "9b13959f8ba16eaa341a6b61bcee70d183475e81",
+          "image": "studio-33-salle-de-bain-avant"
+        },
+        "photos/studio-33-salle-de-bain-apres.jpg": {
+          "empreinte": "9d43a294b025ebf635c6050a7de53d4b592b9f22",
+          "image": "studio-33-salle-de-bain-apres"
+        },
+        "photos/studio-33-plan-existant.png": {
+          "empreinte": "4d6674ea1ce9136abb520cc57b13ffe874d029d7",
+          "image": "studio-33-plan-existant"
+        },
+        "photos/studio-33-plan-projet.png": {
+          "empreinte": "e2cb8840aba8cb7c954edcfd4c37793eb7fe1243",
+          "image": "studio-33-plan-projet"
+        },
+        "photos/studio-33-plan-anime.gif": {
+          "empreinte": "40af6f7169e2fa26e15fee3ad5e56b7214bfee9c",
+          "image": "studio-33-plan-anime"
+        },
+        "photos/studio-33-marches-cloison-vitree.jpg": {
+          "empreinte": "c0e06ba9f2f46cec779f245760cd77fe1e53731e",
+          "image": "studio-33-marches-cloison-vitree"
+        },
+        "photos/studio-33-placards-estrade.jpg": {
+          "empreinte": "f6487650e0058011e37943c62ef18f838eb31fc6",
+          "image": "studio-33-placards-estrade"
+        },
+        "photos/studio-33-table-basse-bois-recupere.jpg": {
+          "empreinte": "f295e7d0abc3307a694604758f13cc956b637bf8",
+          "image": "studio-33-table-basse-bois-recupere"
+        },
+        "photos/studio-33-coin-bureau.jpg": {
+          "empreinte": "412d21bb842e52b3273e0e8725f286913d5361b0",
+          "image": "studio-33-coin-bureau"
+        },
+        "photos/studio-33-evier-pierre.jpg": {
+          "empreinte": "5478a94bc0491d02588c5b951ecc1a0d33583c7f",
+          "image": "studio-33-evier-pierre"
+        },
+        "photos/studio-33-coin-repas.jpg": {
+          "empreinte": "122172fb8b266d2fe47c5d5e182b1d9f25524c5a",
+          "image": "studio-33-coin-repas"
+        },
+        "photos/studio-33-sejour-bureau-canape.jpg": {
+          "empreinte": "1da7e91642f44d3d2c70aba8b1f1de72010a861f",
+          "image": "studio-33-sejour-bureau-canape"
+        },
+        "photos/studio-33-cuisine-en-l.jpg": {
+          "empreinte": "bf0fa627f1b6e3925d52287ea891c66c0b5f2c21",
+          "image": "studio-33-cuisine-en-l"
+        },
+        "photos/studio-33-marches-coin-nuit-pablo.jpg": {
+          "empreinte": "9fd233d816bce55a3d347c3742bc1b48d9cebf6a",
+          "image": "studio-33-marches-coin-nuit-pablo"
+        },
+        "photos/studio-33-pile-marseillaise-coin-repas.jpg": {
+          "empreinte": "a9ad9a705b07b515e7aff3b8f33ffcc51ef49441",
+          "image": "studio-33-pile-marseillaise-coin-repas"
+        }
+      }
+    }
+  }
+}

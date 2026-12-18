@@ -1,0 +1,10 @@
+Écrivez ici le texte du projet, en vrac si vous voulez : Claude le met en forme.
+Effacez ces lignes d'aide avant d'écrire.
+
+Quelques questions pour vous guider :
+- Quelle était la demande des clients ? Qu'est-ce qui n'allait pas ?
+- Qu'avez-vous proposé ? Plusieurs scénarios ?
+- Les idées clés du projet, les détails qui vous tiennent à cœur.
+- Qui a fait les travaux, combien de temps, et le résultat.
+
+Pour placer une photo à un endroit précis : [photo : nom-du-fichier.jpg]
